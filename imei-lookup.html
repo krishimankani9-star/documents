@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rekart — IMEI Lookup</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+        :root{--primary:#4CAF50;--primary-light:#66BB6A;--primary-dark:#388E3C;--accent:#84CC16;--dark:#1A1A1A;--dark-2:#222222;--gray:#94A3B8;--gray-light:#CBD5E1;--white:#FFFFFE;--surface:#F8FAFC;--radius:16px;}
+        html{scroll-behavior:smooth;}
+        body{font-family:'Inter',sans-serif;background:var(--surface);color:var(--dark);min-height:100vh;}
+
+        .topbar{background:var(--dark);padding:16px 0;}
+        .topbar .container{max-width:900px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;}
+        .topbar-brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+        .topbar-logo{width:36px;height:36px;background:linear-gradient(135deg,#4CAF50,#84CC16);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px;font-family:'Space Grotesk',sans-serif;}
+        .topbar-brand span{color:#fff;font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;}
+        .topbar-brand .sep{color:var(--gray);font-weight:400;margin:0 4px;}
+        .topbar-back{color:var(--gray);text-decoration:none;font-size:0.88rem;font-weight:500;transition:color 0.2s;}
+        .topbar-back:hover{color:#fff;}
+
+        .main{max-width:600px;margin:0 auto;padding:48px 24px 80px;}
+
+        .lookup-card{background:#fff;border-radius:var(--radius);box-shadow:0 4px 24px rgba(0,0,0,0.06);overflow:hidden;}
+        .lookup-head{background:linear-gradient(135deg,#4CAF50 0%,#84CC16 100%);padding:32px 36px;text-align:center;}
+        .lookup-head h1{font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:700;color:#fff;margin-bottom:6px;}
+        .lookup-head p{color:rgba(255,255,255,0.85);font-size:0.92rem;}
+        .lookup-body{padding:36px;}
+        .imei-input-wrap{display:flex;gap:12px;margin-bottom:8px;}
+        .imei-input{flex:1;font-family:'Space Grotesk',monospace;font-size:1.2rem;letter-spacing:2px;padding:14px 18px;border:2px solid #E2E8F0;border-radius:12px;background:var(--surface);outline:none;transition:border 0.25s;text-align:center;}
+        .imei-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(76,175,80,0.1);}
+        .imei-input::placeholder{letter-spacing:1px;font-size:0.95rem;color:#CBD5E1;}
+        .lookup-btn{padding:14px 28px;background:var(--primary);color:#fff;border:none;border-radius:12px;font-family:'Inter',sans-serif;font-size:0.95rem;font-weight:700;cursor:pointer;transition:all 0.2s;white-space:nowrap;}
+        .lookup-btn:hover{background:var(--primary-dark);}
+        .lookup-btn:disabled{opacity:0.5;cursor:not-allowed;}
+        .imei-hint{font-size:0.78rem;color:var(--gray);margin-bottom:20px;text-align:center;}
+        .imei-error{font-size:0.85rem;color:#EF4444;text-align:center;margin-bottom:12px;display:none;}
+
+        .result-card{margin-top:24px;border:2px solid #E2E8F0;border-radius:var(--radius);overflow:hidden;display:none;animation:slideUp 0.35s ease;}
+        .result-card.found{border-color:rgba(16,185,129,0.3);}
+        .result-card.notfound{border-color:rgba(76,175,80,0.3);}
+        .result-status{padding:12px 20px;display:flex;align-items:center;gap:8px;font-size:0.85rem;font-weight:700;}
+        .result-card.found .result-status{background:rgba(16,185,129,0.08);color:#059669;}
+        .result-card.notfound .result-status{background:rgba(76,175,80,0.08);color:var(--primary);}
+        .result-status-dot{width:10px;height:10px;border-radius:50%;}
+        .result-card.found .result-status-dot{background:#10B981;}
+        .result-card.notfound .result-status-dot{background:var(--primary);}
+        .result-body{padding:20px;}
+        .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+        .result-item label{font-size:0.72rem;text-transform:uppercase;letter-spacing:1px;color:var(--gray);font-weight:600;display:block;margin-bottom:4px;}
+        .result-item p{font-size:1rem;font-weight:600;color:var(--dark);}
+        .result-notfound-msg{font-size:0.9rem;color:var(--gray);line-height:1.6;}
+
+        .info-note{margin-top:24px;background:rgba(76,175,80,0.05);border:1px solid rgba(76,175,80,0.12);border-radius:12px;padding:16px 20px;font-size:0.82rem;color:var(--gray);line-height:1.6;}
+        .info-note strong{color:var(--dark);}
+
+        @keyframes slideUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+        @media(max-width:500px){
+            .imei-input-wrap{flex-direction:column;}
+            .lookup-body{padding:24px 20px;}
+            .result-grid{grid-template-columns:1fr;}
+        }
+
+        /* Dark Mode Toggle */
+
+        /* Dark Mode */
+    </style>
+
+</head>
+<body>
+
+<div class="topbar">
+    <div class="container">
+        <a href="index.html" class="topbar-brand">
+            <div class="topbar-logo">P</div>
+            <span>Phoneix <span class="sep">|</span> IMEI Lookup</span>
+        </a>
+        <div style="display:flex;align-items:center;gap:12px;">
+            <a href="index.html" class="topbar-back">&larr; Back to Home</a>
+        </div>
+    </div>
+</div>
+
+<div class="main">
+    <div class="lookup-card">
+        <div class="lookup-head">
+            <h1>IMEI Lookup</h1>
+            <p>Enter a 15-digit IMEI number to identify the device</p>
+        </div>
+        <div class="lookup-body">
+            <div class="imei-input-wrap">
+                <input type="text" class="imei-input" id="imeiInput" maxlength="15" placeholder="Enter 15-digit IMEI" oninput="this.value=this.value.replace(/\D/g,'')">
+                <button class="lookup-btn" id="lookupBtn" onclick="doLookup()">Lookup</button>
+            </div>
+            <p class="imei-hint">Dial *#06# on any phone to find the IMEI number</p>
+            <p class="imei-error" id="imeiError">Please enter a valid 15-digit IMEI number.</p>
+
+            <div class="result-card" id="resultCard">
+                <div class="result-status"><div class="result-status-dot"></div><span id="resultStatus"></span></div>
+                <div class="result-body" id="resultBody"></div>
+            </div>
+
+            <div class="info-note">
+                <strong>How it works:</strong> This tool queries the Phoneix India database to identify devices by IMEI. It uses the TAC (Type Allocation Code — first 8 digits) for instant identification.
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Full TAC DB init — loaded async from external file
+const fullTacMap = new Map();
+let _tacDbReady = fetch('tac-db.json').then(r => r.json()).then(raw => {
+    raw.m.forEach(function(m, i) { m[4].split(" ").forEach(function(t) { fullTacMap.set(t, i); }); });
+    window._tacFullData = raw.m;
+}).catch(e => console.warn('TAC DB load failed:', e));
+function lookupFullTac(tac) {
+    const idx = fullTacMap.get(tac);
+    if (idx === undefined || !window._tacFullData) return null;
+    const m = window._tacFullData[idx];
+    return { brand: m[0], model: m[1] || m[2], storage: "N/A", type: "Smartphone" };
+}
+
+const TAC_DB = {
+    // ── Apple iPhone ──
+    '35332907': { brand: 'Apple', model: 'iPhone 13', storage: '128GB', type: 'Smartphone' },
+    '35332908': { brand: 'Apple', model: 'iPhone 13', storage: '256GB', type: 'Smartphone' },
+    '35391812': { brand: 'Apple', model: 'iPhone 13 Mini', storage: '128GB', type: 'Smartphone' },
+    '35391813': { brand: 'Apple', model: 'iPhone 13 Mini', storage: '256GB', type: 'Smartphone' },
+    '35404512': { brand: 'Apple', model: 'iPhone 13 Pro', storage: '128GB', type: 'Smartphone' },
+    '35404513': { brand: 'Apple', model: 'iPhone 13 Pro', storage: '256GB', type: 'Smartphone' },
+    '35404911': { brand: 'Apple', model: 'iPhone 13 Pro Max', storage: '128GB', type: 'Smartphone' },
+    '35404912': { brand: 'Apple', model: 'iPhone 13 Pro Max', storage: '256GB', type: 'Smartphone' },
+    '35407115': { brand: 'Apple', model: 'iPhone 12', storage: '64GB', type: 'Smartphone' },
+    '35407116': { brand: 'Apple', model: 'iPhone 12', storage: '128GB', type: 'Smartphone' },
+    '35392811': { brand: 'Apple', model: 'iPhone 12 Mini', storage: '64GB', type: 'Smartphone' },
+    '35320811': { brand: 'Apple', model: 'iPhone 11', storage: '64GB', type: 'Smartphone' },
+    '35320812': { brand: 'Apple', model: 'iPhone 11', storage: '128GB', type: 'Smartphone' },
+    '35695312': { brand: 'Apple', model: 'iPhone 14 Pro', storage: '128GB', type: 'Smartphone' },
+    '35695313': { brand: 'Apple', model: 'iPhone 14 Pro', storage: '256GB', type: 'Smartphone' },
+    '35699412': { brand: 'Apple', model: 'iPhone 14 Pro Max', storage: '128GB', type: 'Smartphone' },
+    '35699413': { brand: 'Apple', model: 'iPhone 14 Pro Max', storage: '256GB', type: 'Smartphone' },
+    '35694012': { brand: 'Apple', model: 'iPhone 14', storage: '128GB', type: 'Smartphone' },
+    '35694013': { brand: 'Apple', model: 'iPhone 14', storage: '256GB', type: 'Smartphone' },
+    '86788104': { brand: 'Apple', model: 'iPhone 15 Pro Max', storage: '256GB', type: 'Smartphone' },
+    '86788105': { brand: 'Apple', model: 'iPhone 15 Pro Max', storage: '512GB', type: 'Smartphone' },
+    '86787804': { brand: 'Apple', model: 'iPhone 15 Pro', storage: '128GB', type: 'Smartphone' },
+    '86787805': { brand: 'Apple', model: 'iPhone 15 Pro', storage: '256GB', type: 'Smartphone' },
+    '86786904': { brand: 'Apple', model: 'iPhone 15', storage: '128GB', type: 'Smartphone' },
+    '86786905': { brand: 'Apple', model: 'iPhone 15', storage: '256GB', type: 'Smartphone' },
+    '86891404': { brand: 'Apple', model: 'iPhone 16 Pro Max', storage: '256GB', type: 'Smartphone' },
+    '86891405': { brand: 'Apple', model: 'iPhone 16 Pro Max', storage: '512GB', type: 'Smartphone' },
+    '86891204': { brand: 'Apple', model: 'iPhone 16 Pro', storage: '128GB', type: 'Smartphone' },
+    '86891205': { brand: 'Apple', model: 'iPhone 16 Pro', storage: '256GB', type: 'Smartphone' },
+    '86890904': { brand: 'Apple', model: 'iPhone 16', storage: '128GB', type: 'Smartphone' },
+    '86890905': { brand: 'Apple', model: 'iPhone 16', storage: '256GB', type: 'Smartphone' },
+    '35397711': { brand: 'Apple', model: 'iPhone SE (2022)', storage: '64GB', type: 'Smartphone' },
+    '35375005': { brand: 'Apple', model: 'iPhone SE (2020)', storage: '64GB', type: 'Smartphone' },
+
+    // ── Samsung Galaxy ──
+    '35425510': { brand: 'Samsung', model: 'Galaxy S22', storage: '128GB', type: 'Smartphone' },
+    '35425511': { brand: 'Samsung', model: 'Galaxy S22', storage: '256GB', type: 'Smartphone' },
+    '35440111': { brand: 'Samsung', model: 'Galaxy S22 Ultra', storage: '128GB', type: 'Smartphone' },
+    '35440112': { brand: 'Samsung', model: 'Galaxy S22 Ultra', storage: '256GB', type: 'Smartphone' },
+    '35274013': { brand: 'Samsung', model: 'Galaxy A54', storage: '128GB', type: 'Smartphone' },
+    '35274014': { brand: 'Samsung', model: 'Galaxy A54', storage: '256GB', type: 'Smartphone' },
+    '86156404': { brand: 'Samsung', model: 'Galaxy S24 Ultra', storage: '256GB', type: 'Smartphone' },
+    '86156405': { brand: 'Samsung', model: 'Galaxy S24 Ultra', storage: '512GB', type: 'Smartphone' },
+    '86156204': { brand: 'Samsung', model: 'Galaxy S24+', storage: '256GB', type: 'Smartphone' },
+    '86156104': { brand: 'Samsung', model: 'Galaxy S24', storage: '128GB', type: 'Smartphone' },
+    '35850011': { brand: 'Samsung', model: 'Galaxy S23 Ultra', storage: '256GB', type: 'Smartphone' },
+    '35850012': { brand: 'Samsung', model: 'Galaxy S23 Ultra', storage: '512GB', type: 'Smartphone' },
+    '35849911': { brand: 'Samsung', model: 'Galaxy S23+', storage: '256GB', type: 'Smartphone' },
+    '35849811': { brand: 'Samsung', model: 'Galaxy S23', storage: '128GB', type: 'Smartphone' },
+    '35339206': { brand: 'Samsung', model: 'Galaxy S21', storage: '128GB', type: 'Smartphone' },
+    '35339207': { brand: 'Samsung', model: 'Galaxy S21', storage: '256GB', type: 'Smartphone' },
+    '35862511': { brand: 'Samsung', model: 'Galaxy Z Fold 5', storage: '256GB', type: 'Smartphone' },
+    '35862512': { brand: 'Samsung', model: 'Galaxy Z Fold 5', storage: '512GB', type: 'Smartphone' },
+    '35860311': { brand: 'Samsung', model: 'Galaxy Z Flip 5', storage: '256GB', type: 'Smartphone' },
+    '35860312': { brand: 'Samsung', model: 'Galaxy Z Flip 5', storage: '512GB', type: 'Smartphone' },
+    '35282113': { brand: 'Samsung', model: 'Galaxy A55', storage: '128GB', type: 'Smartphone' },
+    '35264013': { brand: 'Samsung', model: 'Galaxy A53', storage: '128GB', type: 'Smartphone' },
+    '35258013': { brand: 'Samsung', model: 'Galaxy A34', storage: '128GB', type: 'Smartphone' },
+    '35253013': { brand: 'Samsung', model: 'Galaxy A14', storage: '64GB', type: 'Smartphone' },
+    '35273213': { brand: 'Samsung', model: 'Galaxy M34', storage: '128GB', type: 'Smartphone' },
+
+    // ── OnePlus ──
+    '86108605': { brand: 'OnePlus', model: 'OnePlus 12', storage: '256GB', type: 'Smartphone' },
+    '86108606': { brand: 'OnePlus', model: 'OnePlus 12', storage: '512GB', type: 'Smartphone' },
+    '86107805': { brand: 'OnePlus', model: 'OnePlus 11', storage: '128GB', type: 'Smartphone' },
+    '86107806': { brand: 'OnePlus', model: 'OnePlus 11', storage: '256GB', type: 'Smartphone' },
+    '86107705': { brand: 'OnePlus', model: 'OnePlus 11R', storage: '128GB', type: 'Smartphone' },
+    '86019005': { brand: 'OnePlus', model: 'OnePlus 10 Pro', storage: '128GB', type: 'Smartphone' },
+    '86019006': { brand: 'OnePlus', model: 'OnePlus 10 Pro', storage: '256GB', type: 'Smartphone' },
+    '86107305': { brand: 'OnePlus', model: 'OnePlus Nord 3', storage: '128GB', type: 'Smartphone' },
+    '86107205': { brand: 'OnePlus', model: 'OnePlus Nord CE 3', storage: '128GB', type: 'Smartphone' },
+    '86013805': { brand: 'OnePlus', model: 'OnePlus 9 Pro', storage: '128GB', type: 'Smartphone' },
+    '86013705': { brand: 'OnePlus', model: 'OnePlus 9', storage: '128GB', type: 'Smartphone' },
+
+    // ── Xiaomi / Redmi / POCO ──
+    '35929712': { brand: 'Xiaomi', model: 'Redmi Note 12 Pro', storage: '128GB', type: 'Smartphone' },
+    '35929713': { brand: 'Xiaomi', model: 'Redmi Note 12 Pro', storage: '256GB', type: 'Smartphone' },
+    '86325704': { brand: 'Xiaomi', model: 'Xiaomi 14', storage: '256GB', type: 'Smartphone' },
+    '86325604': { brand: 'Xiaomi', model: 'Xiaomi 13 Pro', storage: '256GB', type: 'Smartphone' },
+    '86326304': { brand: 'Xiaomi', model: 'Redmi Note 13 Pro+', storage: '256GB', type: 'Smartphone' },
+    '86326204': { brand: 'Xiaomi', model: 'Redmi Note 13 Pro', storage: '128GB', type: 'Smartphone' },
+    '86326104': { brand: 'Xiaomi', model: 'Redmi Note 13', storage: '128GB', type: 'Smartphone' },
+    '86324204': { brand: 'Xiaomi', model: 'Redmi Note 12 Pro+', storage: '256GB', type: 'Smartphone' },
+    '86324104': { brand: 'Xiaomi', model: 'Redmi Note 12', storage: '128GB', type: 'Smartphone' },
+    '86327104': { brand: 'Xiaomi', model: 'POCO F6', storage: '256GB', type: 'Smartphone' },
+    '86327204': { brand: 'Xiaomi', model: 'POCO X6 Pro', storage: '256GB', type: 'Smartphone' },
+    '86327004': { brand: 'Xiaomi', model: 'POCO M6 Pro', storage: '128GB', type: 'Smartphone' },
+
+    // ── Vivo ──
+    '86450204': { brand: 'Vivo', model: 'X100 Pro', storage: '256GB', type: 'Smartphone' },
+    '86450104': { brand: 'Vivo', model: 'V30 Pro', storage: '128GB', type: 'Smartphone' },
+    '86449504': { brand: 'Vivo', model: 'V29', storage: '128GB', type: 'Smartphone' },
+    '86450504': { brand: 'Vivo', model: 'T3 Pro', storage: '128GB', type: 'Smartphone' },
+    '86449804': { brand: 'Vivo', model: 'Y200', storage: '128GB', type: 'Smartphone' },
+
+    // ── Oppo ──
+    '86470304': { brand: 'Oppo', model: 'Find X7 Ultra', storage: '256GB', type: 'Smartphone' },
+    '86470204': { brand: 'Oppo', model: 'Reno 11 Pro', storage: '256GB', type: 'Smartphone' },
+    '86470104': { brand: 'Oppo', model: 'Reno 10 Pro', storage: '256GB', type: 'Smartphone' },
+    '86469504': { brand: 'Oppo', model: 'A79', storage: '128GB', type: 'Smartphone' },
+    '86469404': { brand: 'Oppo', model: 'A78', storage: '128GB', type: 'Smartphone' },
+
+    // ── Realme ──
+    '86480304': { brand: 'Realme', model: 'GT 5 Pro', storage: '256GB', type: 'Smartphone' },
+    '86480204': { brand: 'Realme', model: 'Realme 12 Pro+', storage: '256GB', type: 'Smartphone' },
+    '86480104': { brand: 'Realme', model: 'Realme 12 Pro', storage: '128GB', type: 'Smartphone' },
+    '86479504': { brand: 'Realme', model: 'Narzo 70 Pro', storage: '128GB', type: 'Smartphone' },
+    '86479404': { brand: 'Realme', model: 'Realme C67', storage: '128GB', type: 'Smartphone' },
+
+    // ── Google Pixel ──
+    '86420604': { brand: 'Google', model: 'Pixel 8', storage: '128GB', type: 'Smartphone' },
+    '86420605': { brand: 'Google', model: 'Pixel 8', storage: '256GB', type: 'Smartphone' },
+    '86420704': { brand: 'Google', model: 'Pixel 8 Pro', storage: '128GB', type: 'Smartphone' },
+    '86420705': { brand: 'Google', model: 'Pixel 8 Pro', storage: '256GB', type: 'Smartphone' },
+    '86421104': { brand: 'Google', model: 'Pixel 9 Pro', storage: '128GB', type: 'Smartphone' },
+    '86421004': { brand: 'Google', model: 'Pixel 9', storage: '128GB', type: 'Smartphone' },
+    '86419804': { brand: 'Google', model: 'Pixel 7 Pro', storage: '128GB', type: 'Smartphone' },
+    '86419704': { brand: 'Google', model: 'Pixel 7', storage: '128GB', type: 'Smartphone' },
+    '86419604': { brand: 'Google', model: 'Pixel 7a', storage: '128GB', type: 'Smartphone' },
+
+    // ── Nothing ──
+    '86510204': { brand: 'Nothing', model: 'Phone (2a) Plus', storage: '256GB', type: 'Smartphone' },
+    '86510104': { brand: 'Nothing', model: 'Phone (2)', storage: '256GB', type: 'Smartphone' },
+    '86509904': { brand: 'Nothing', model: 'Phone (1)', storage: '256GB', type: 'Smartphone' },
+
+    // ── Motorola ──
+    '86530304': { brand: 'Motorola', model: 'Edge 50 Pro', storage: '256GB', type: 'Smartphone' },
+    '86530104': { brand: 'Motorola', model: 'Moto G85', storage: '128GB', type: 'Smartphone' },
+    '86530504': { brand: 'Motorola', model: 'Razr 40 Ultra', storage: '256GB', type: 'Smartphone' }
+};
+
+function titleCase(str) {
+    return str.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+}
+
+function parseApiResponse(data) {
+    if (!data || !data.success) return null;
+    let brand = titleCase(data.brand || '');
+    let model = titleCase(data.model || '');
+    if (model.toLowerCase().startsWith(brand.toLowerCase() + ' ')) {
+        model = model.substring(brand.length + 1);
+    }
+    return { brand, model };
+}
+
+function showResult(input, device, source) {
+    const tac = input.substring(0, 8);
+    const resultCard = document.getElementById('resultCard');
+    resultCard.style.display = 'block';
+    resultCard.className = 'result-card';
+    void resultCard.offsetWidth;
+
+    if (device) {
+        resultCard.classList.add('found');
+        document.getElementById('resultStatus').textContent = 'Device Found';
+        document.getElementById('resultBody').innerHTML = `
+            <div class="result-grid">
+                <div class="result-item"><label>Brand</label><p>${device.brand}</p></div>
+                <div class="result-item"><label>Model</label><p>${device.model}</p></div>
+                <div class="result-item"><label>Storage</label><p>${device.storage || 'N/A'}</p></div>
+                <div class="result-item"><label>Device Type</label><p>${device.type || 'Smartphone'}</p></div>
+                <div class="result-item"><label>TAC Code</label><p style="font-family:'Space Grotesk',monospace;">${tac}</p></div>
+                <div class="result-item"><label>IMEI</label><p style="font-family:'Space Grotesk',monospace;font-size:0.9rem;">${input}</p></div>
+            </div>
+            <p style="font-size:0.75rem;color:var(--gray);margin-top:12px;text-align:right;">Source: ${source}</p>`;
+    } else {
+        resultCard.classList.add('notfound');
+        document.getElementById('resultStatus').textContent = 'Not in Database';
+        document.getElementById('resultBody').innerHTML = `
+            <p class="result-notfound-msg">Device not in our database. IMEI appears valid but the model could not be identified.<br><br>
+            <strong>TAC:</strong> <span style="font-family:'Space Grotesk',monospace;">${tac}</span><br>
+            <strong>IMEI:</strong> <span style="font-family:'Space Grotesk',monospace;">${input}</span></p>`;
+    }
+}
+
+async function doLookup() {
+    const input = document.getElementById('imeiInput').value.trim();
+    const errorEl = document.getElementById('imeiError');
+    const resultCard = document.getElementById('resultCard');
+    const btn = document.getElementById('lookupBtn');
+
+    errorEl.style.display = 'none';
+    resultCard.style.display = 'none';
+
+    if (input.length !== 15 || !/^\d{15}$/.test(input)) {
+        errorEl.style.display = 'block';
+        return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Checking...';
+
+    try {
+        const res = await fetch('/api/imei-lookup?imei=' + encodeURIComponent(input), {
+            headers: { 'Accept': 'application/json' }
+        });
+        const data = await res.json();
+        const parsed = parseApiResponse(data);
+        if (parsed) {
+            const tac = input.substring(0, 8);
+            const localDevice = TAC_DB[tac];
+            showResult(input, {
+                brand: parsed.brand,
+                model: parsed.model,
+                storage: localDevice?.storage || 'N/A',
+                type: localDevice?.type || 'Smartphone'
+            }, 'Phoneix India DB');
+            btn.disabled = false;
+            btn.textContent = 'Lookup';
+            return;
+        }
+    } catch (e) {}
+
+    await _tacDbReady;
+    const tac = input.substring(0, 8);
+    const device = TAC_DB[tac] || lookupFullTac(tac);
+    showResult(input, device, device ? 'Phoneix TAC DB' : null);
+    btn.disabled = false;
+    btn.textContent = 'Lookup';
+}
+
+document.getElementById('imeiInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') doLookup();
+});
+</script>
+<script>setInterval(function(){document.querySelectorAll("iframe,div,a").forEach(function(el){if((el.src||el.href||el.innerHTML||"").toLowerCase().indexOf("netlify")>-1)el.remove();});},1000);</script>
+</body>
+</html>

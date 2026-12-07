@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy & Sell Phones — Rekart</title>
+    <meta name="description" content="Quality-checked refurbished phones at unbeatable prices. Every device passes our 4-point quality inspection. 100-day warranty included.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://jmukucapbhlsysinrivy.supabase.co">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"></noscript>
+    <script>window.__inventoryPromise=fetch('https://jmukucapbhlsysinrivy.supabase.co/rest/v1/app_data?key=eq.phoneix_inventory&select=data',{headers:{'apikey':'sb_publishable_0EOJbCRxyd4PiKpvE_RF9w_BQ2KVGX1','Authorization':'Bearer sb_publishable_0EOJbCRxyd4PiKpvE_RF9w_BQ2KVGX1','Accept-Encoding':'gzip'}}).then(function(r){return r.json()}).catch(function(){return null});</script>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #4CAF50; --primary-light: #66BB6A; --primary-dark: #388E3C;
+            --accent: #84CC16; --accent-dark: #65A30D;
+            --dark: #0F172A; --dark-2: #1E293B; --dark-3: #334155;
+            --gray: #94A3B8; --gray-light: #CBD5E1; --white: #FFFFFF; --surface: #F8FAFC; --green: #4CAF50;
+            --gradient-1: linear-gradient(135deg, #4CAF50 0%, #66BB6A 50%, #84CC16 100%);
+            --gradient-2: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.06); --shadow-md: 0 4px 16px rgba(0,0,0,0.06); --shadow-lg: 0 8px 30px rgba(0,0,0,0.1);
+            --radius: 14px;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--dark); background: var(--white); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Space Grotesk', sans-serif; line-height: 1.15; }
+        .section-label { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: var(--primary); margin-bottom: 16px; }
+        .section-label::before { content: ''; width: 28px; height: 2px; background: var(--primary); border-radius: 2px; }
+        .section-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: var(--dark); margin-bottom: 16px; }
+        .section-title span { color: var(--primary); }
+        .section-desc { font-size: 1.05rem; color: var(--gray); max-width: 560px; line-height: 1.7; }
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 32px; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600; border: none; border-radius: 50px; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); text-decoration: none; }
+        .btn-primary { background: var(--primary); color: var(--white); box-shadow: 0 4px 20px rgba(76,175,80,0.3); }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(76,175,80,0.4); }
+        .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: var(--white); transform: translateY(-2px); }
+        .btn-white { background: var(--white); color: var(--dark); }
+        .btn-white:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+        .btn-sm { padding: 10px 24px; font-size: 14px; }
+        .btn svg { width: 18px; height: 18px; }
+
+        /* Navbar */
+        .navbar { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; padding: 16px 0; transition: all 0.35s ease; background: rgba(15,23,42,0.97); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 1px 20px rgba(0,0,0,0.15); }
+        .navbar .container { display: flex; align-items: center; justify-content: space-between; }
+        .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .nav-logo-text { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: var(--white); }
+        .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+        .nav-links a { text-decoration: none; font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.85); padding: 8px 14px; border-radius: 50px; transition: all 0.25s ease; white-space: nowrap; }
+        .nav-links a:hover { background: rgba(255,255,255,0.1); color: var(--white); }
+        .nav-cta { background: var(--primary) !important; color: var(--white) !important; font-weight: 600 !important; }
+        .nav-cta:hover { background: var(--primary-dark) !important; transform: translateY(-1px); }
+        .mobile-toggle { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 8px; }
+        .mobile-toggle span { width: 24px; height: 2.5px; background: var(--white); border-radius: 4px; }
+        .mobile-menu { display: none; position: fixed; top: 0; right: -100%; width: 300px; height: 100vh; background: var(--white); z-index: 2000; padding: 80px 32px 32px; transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: -10px 0 40px rgba(0,0,0,0.1); }
+        .mobile-menu.open { right: 0; }
+        .mobile-menu a { display: block; text-decoration: none; font-size: 17px; font-weight: 500; color: var(--dark); padding: 14px 0; border-bottom: 1px solid #F1F5F9; }
+        .mobile-menu-close { position: absolute; top: 24px; right: 24px; background: none; border: none; font-size: 28px; cursor: pointer; color: var(--dark); }
+        .mobile-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 1999; }
+        .mobile-overlay.open { display: block; }
+
+        /* Category Nav */
+        .category-nav { background: var(--white); border-bottom: 1px solid #F1F5F9; position: sticky; top: 56px; z-index: 91; padding: 12px 0 8px; }
+        .category-tabs { display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; justify-content: center; }
+        .category-tabs::-webkit-scrollbar { display: none; }
+        .category-tab { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 20px; cursor: pointer; border: none; background: none; color: #64748B; font-size: 12px; font-weight: 600; font-family: 'Inter', sans-serif; transition: all 0.2s ease; border-bottom: 2px solid transparent; }
+        .category-tab svg { width: 24px; height: 24px; }
+        .category-tab:hover { color: var(--primary); }
+        .category-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+        /* ===== PRODUCTS LISTING LAYOUT ===== */
+        .listing-wrapper { padding: 24px 0 60px; }
+        .listing-container { max-width: 1280px; margin: 0 auto; padding: 0 24px; display: flex; gap: 32px; }
+
+        /* Sidebar */
+        .filter-sidebar { width: 280px; min-width: 280px; position: sticky; top: 130px; align-self: flex-start; max-height: calc(100vh - 150px); overflow-y: auto; padding-right: 8px; scrollbar-width: thin; scrollbar-color: #E2E8F0 transparent; }
+        .filter-sidebar::-webkit-scrollbar { width: 4px; }
+        .filter-sidebar::-webkit-scrollbar-thumb { background: #E2E8F0; border-radius: 4px; }
+        .filter-section { margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid #F1F5F9; }
+        .filter-section:last-child { border-bottom: none; }
+        .filter-section-title { font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 16px; }
+
+        /* Sort Dropdown */
+        .sort-select { width: 100%; padding: 10px 14px; border: 1.5px solid #E2E8F0; border-radius: 10px; font-size: 14px; font-family: 'Inter', sans-serif; color: var(--dark); background: var(--white); cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%2394A3B8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+        .sort-select:focus { outline: none; border-color: var(--green); }
+
+        /* Price Range */
+        .price-range-display { font-size: 13px; color: var(--gray); margin-bottom: 12px; font-weight: 500; }
+        .price-slider-track { position: relative; height: 6px; background: #E2E8F0; border-radius: 3px; margin: 16px 0; }
+        .price-slider-fill { position: absolute; height: 100%; background: var(--green); border-radius: 3px; }
+        .price-slider-track input[type="range"] { position: absolute; width: 100%; height: 6px; -webkit-appearance: none; appearance: none; background: transparent; pointer-events: none; top: -6px; }
+        .price-slider-track input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; background: var(--white); border: 3px solid var(--green); border-radius: 50%; cursor: pointer; pointer-events: all; box-shadow: 0 1px 4px rgba(0,0,0,0.15); }
+        .price-slider-track input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; background: var(--white); border: 3px solid var(--green); border-radius: 50%; cursor: pointer; pointer-events: all; box-shadow: 0 1px 4px rgba(0,0,0,0.15); }
+
+        /* Price Chips */
+        .price-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .price-chip { padding: 6px 14px; border: 1.5px solid #E2E8F0; border-radius: 50px; font-size: 12px; font-weight: 500; color: var(--dark); background: var(--white); cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+        .price-chip:hover { border-color: var(--green); color: var(--green); }
+        .price-chip.active { border-color: var(--green); background: rgba(76,175,80,0.08); color: var(--green); font-weight: 600; }
+
+        /* Condition Checkboxes */
+        .filter-checkbox { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; cursor: pointer; font-size: 14px; color: var(--dark); font-weight: 500; }
+        .filter-checkbox input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--green); cursor: pointer; border-radius: 4px; }
+
+        /* Main Content */
+        .listing-main { flex: 1; min-width: 0; }
+        .listing-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; }
+        .listing-header h1 { font-size: 1.75rem; font-weight: 700; color: var(--dark); }
+        .listing-header .product-count { font-size: 1rem; font-weight: 400; color: var(--gray); font-family: 'Inter', sans-serif; }
+
+        /* Product Grid */
+        .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .product-card {
+            background: var(--white); border: 1px solid #F1F5F9; border-radius: 14px;
+            overflow: hidden; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer;
+        }
+        .product-card:hover { border-color: transparent; box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+        .product-img {
+            aspect-ratio: 1; background: var(--surface); display: flex; align-items: center;
+            justify-content: center; font-size: 56px; position: relative; overflow: hidden;
+        }
+        .product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+        .product-card:hover .product-img img { transform: scale(1.05); }
+        .condition-badge {
+            position: absolute; top: 10px; left: 10px; padding: 4px 10px;
+            border-radius: 6px; font-size: 11px; font-weight: 600;
+            background: rgba(76,175,80,0.9); color: white; letter-spacing: 0.3px;
+        }
+        .condition-badge.fair { background: rgba(255,152,0,0.9); }
+        .wishlist-btn {
+            position: absolute; top: 10px; right: 10px; width: 32px; height: 32px;
+            background: rgba(255,255,255,0.9); border: none; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; cursor: pointer;
+            transition: all 0.2s; backdrop-filter: blur(4px);
+        }
+        .wishlist-btn:hover { background: white; transform: scale(1.1); }
+        .wishlist-btn svg { width: 16px; height: 16px; color: #94A3B8; }
+        .wishlist-btn.liked svg { color: #EF4444; fill: #EF4444; }
+        .product-info { padding: 14px; }
+        .product-info h3 { font-size: 0.9rem; font-weight: 600; margin-bottom: 8px; color: var(--dark); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-family: 'Inter', sans-serif; }
+        .product-price-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .product-price { font-size: 1.1rem; font-weight: 800; color: var(--dark); font-family: 'Space Grotesk', sans-serif; }
+        .product-mrp { text-decoration: line-through; color: var(--gray); font-size: 0.82rem; }
+        .discount-badge { font-size: 0.72rem; font-weight: 700; color: var(--white); background: var(--green); padding: 2px 8px; border-radius: 4px; }
+        .save-text { font-size: 0.78rem; color: var(--green); font-weight: 600; margin-top: 4px; }
+        .emi-tag { font-size: 0.72rem; color: var(--gray); margin-top: 6px; }
+
+        /* Mobile Filter Button */
+        .mobile-filter-btn { display: none; position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 100; padding: 12px 28px; background: var(--dark); color: white; border: none; border-radius: 50px; font-size: 14px; font-weight: 600; font-family: 'Inter', sans-serif; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,0.3); gap: 8px; align-items: center; }
+        .mobile-filter-btn svg { width: 16px; height: 16px; }
+        .filter-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200; }
+        .filter-overlay.open { display: block; }
+
+        /* Skeleton */
+        .skeleton-card{background:#fff;border-radius:14px;overflow:hidden;border:1px solid #F1F5F9;}
+        .skeleton-img{aspect-ratio:1;background:#e2e8f0;}
+        .skeleton-body{padding:14px;display:flex;flex-direction:column;gap:8px;}
+        .skeleton-line{height:12px;background:#e2e8f0;border-radius:6px;}
+        .skeleton-line.w60{width:60%;}
+        .skeleton-line.w40{width:40%;}
+        .skeleton-line.w80{width:80%;}
+        .skeleton-line.thick{height:18px;width:50%;}
+        .skeleton-card,.skeleton-img,.skeleton-line{animation:skeletonPulse 1.5s ease-in-out infinite;}
+        @keyframes skeletonPulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+
+        /* Why Buy */
+        .why-buy { padding: 80px 0; background: var(--surface); }
+        .why-buy-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 48px; }
+        .why-buy-card { background: var(--white); border: 1px solid #F1F5F9; border-radius: var(--radius); padding: 32px 24px; text-align: center; transition: all 0.3s ease; }
+        .why-buy-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+        .why-buy-icon { width: 60px; height: 60px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; font-size: 28px; }
+        .why-buy-card:nth-child(1) .why-buy-icon { background: rgba(76,175,80,0.1); color: var(--primary); }
+        .why-buy-card:nth-child(2) .why-buy-icon { background: rgba(132,204,22,0.1); color: var(--accent-dark); }
+        .why-buy-card:nth-child(3) .why-buy-icon { background: rgba(132,204,22,0.1); color: #65A30D; }
+        .why-buy-card:nth-child(4) .why-buy-icon { background: rgba(59,130,246,0.1); color: #3B82F6; }
+        .why-buy-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; font-family: 'Inter', sans-serif; }
+        .why-buy-card p { font-size: 0.88rem; color: var(--gray); line-height: 1.6; }
+
+        /* EMI Calculator */
+        .emi-section { padding: 80px 0; }
+        .emi-card { max-width: 600px; margin: 48px auto 0; background: var(--white); border: 1px solid #F1F5F9; border-radius: var(--radius); padding: 40px; box-shadow: var(--shadow-md); }
+        .emi-badge { display: inline-block; background: rgba(76,175,80,0.1); color: var(--green); font-size: 13px; font-weight: 700; padding: 6px 16px; border-radius: 50px; margin-bottom: 24px; }
+        .emi-form { display: flex; flex-direction: column; gap: 20px; }
+        .emi-field label { display: block; font-size: 0.88rem; font-weight: 600; color: var(--dark); margin-bottom: 8px; }
+        .emi-field input, .emi-field select { width: 100%; padding: 14px 18px; border: 2px solid #E2E8F0; border-radius: 12px; font-size: 1rem; font-family: 'Inter', sans-serif; transition: border-color 0.2s; background: var(--white); color: var(--dark); }
+        .emi-field input:focus, .emi-field select:focus { outline: none; border-color: var(--primary); }
+        .emi-result { display: none; margin-top: 28px; background: var(--gradient-2); border-radius: 16px; padding: 32px; text-align: center; animation: emiFadeIn 0.4s ease; }
+        .emi-result.show { display: block; }
+        .emi-amount { font-family: 'Space Grotesk', sans-serif; font-size: 2.5rem; font-weight: 800; color: var(--primary); margin-bottom: 8px; }
+        .emi-amount-label { font-size: 0.88rem; color: var(--gray); margin-bottom: 20px; }
+        .emi-details { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+        .emi-detail-item .val { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--white); }
+        .emi-detail-item .lbl { font-size: 0.78rem; color: var(--gray); margin-top: 4px; }
+        .emi-link { display: inline-block; font-size: 0.78rem; color: var(--primary); font-weight: 600; text-decoration: none; margin-top: 6px; cursor: pointer; }
+        .emi-link:hover { text-decoration: underline; }
+        @keyframes emiFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Sell Section */
+        .sell-section { padding: 80px 0; }
+        .sell-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .sell-visual { background: linear-gradient(135deg, #4CAF50 0%, #84CC16 100%); border-radius: 24px; aspect-ratio: 4/3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; color: white; }
+        .sell-visual .big-icon { font-size: 72px; }
+        .sell-visual h3 { font-size: 1.4rem; font-weight: 700; }
+        .sell-content .section-desc { margin-bottom: 20px; }
+        .sell-benefits { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 32px; }
+        .sell-benefits li { display: flex; align-items: center; gap: 12px; font-size: 1rem; font-weight: 500; }
+        .sell-benefits li .check { width: 28px; height: 28px; min-width: 28px; border-radius: 50%; background: rgba(132,204,22,0.12); color: var(--accent-dark); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; }
+
+        /* CTA */
+        .cta { padding: 80px 0; text-align: center; }
+        .cta-box { background: var(--gradient-1); border-radius: 28px; padding: 80px 60px; position: relative; overflow: hidden; }
+        .cta-box::before { content: ''; position: absolute; top: -100px; right: -100px; width: 300px; height: 300px; background: rgba(255,255,255,0.08); border-radius: 50%; }
+        .cta-box::after { content: ''; position: absolute; bottom: -80px; left: -80px; width: 250px; height: 250px; background: rgba(255,255,255,0.05); border-radius: 50%; }
+        .cta-box h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); color: var(--white); margin-bottom: 16px; position: relative; z-index: 2; }
+        .cta-box p { font-size: 1.05rem; color: rgba(255,255,255,0.8); margin-bottom: 36px; max-width: 500px; margin-left: auto; margin-right: auto; position: relative; z-index: 2; }
+        .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 2; }
+
+        /* Footer */
+        .footer { background: var(--dark); padding: 80px 0 0; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.3fr; gap: 48px; padding-bottom: 60px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+        .footer-brand .nav-logo-text { color: var(--white); margin-bottom: 16px; }
+        .footer-brand p { font-size: 0.92rem; color: var(--gray); line-height: 1.7; margin-top: 16px; margin-bottom: 24px; }
+        .footer-social { display: flex; gap: 10px; }
+        .footer-social a { width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center; color: var(--gray); text-decoration: none; transition: all 0.25s ease; }
+        .footer-social a:hover { background: var(--primary); color: var(--white); }
+        .footer-col h4 { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 24px; font-family: 'Inter', sans-serif; }
+        .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+        .footer-links a { text-decoration: none; color: var(--gray); font-size: 0.92rem; transition: color 0.2s ease; }
+        .footer-links a:hover { color: var(--white); }
+        .footer-contact-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+        .footer-contact-item { display: flex; align-items: flex-start; gap: 12px; }
+        .footer-contact-icon { width: 36px; height: 36px; min-width: 36px; border-radius: 10px; background: rgba(76,175,80,0.12); display: flex; align-items: center; justify-content: center; color: var(--primary-light); }
+        .footer-contact-item p { font-size: 0.9rem; color: var(--gray); line-height: 1.5; }
+        .footer-contact-item a { color: var(--gray); text-decoration: none; transition: color 0.2s ease; }
+        .footer-contact-item a:hover { color: var(--white); }
+        .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding: 24px 0; }
+        .footer-bottom p { font-size: 0.85rem; color: var(--gray); }
+
+        .whatsapp-float { position: fixed; bottom: 28px; left: 28px; width: 60px; height: 60px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; z-index: 999; box-shadow: 0 6px 24px rgba(37,211,102,0.4); transition: all 0.3s ease; animation: wa-pulse 2s infinite; }
+        .whatsapp-float:hover { transform: scale(1.1); }
+        @keyframes wa-pulse { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); } 70% { box-shadow: 0 0 0 18px rgba(37,211,102,0); } 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); } }
+        .scroll-top { position: fixed; bottom: 28px; right: 28px; width: 48px; height: 48px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; z-index: 999; opacity: 0; visibility: hidden; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(76,175,80,0.3); }
+        .scroll-top.visible { opacity: 1; visibility: visible; }
+        .scroll-top:hover { transform: translateY(-3px); }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .products-grid { grid-template-columns: repeat(3, 1fr); }
+            .sell-grid { grid-template-columns: 1fr; gap: 48px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .why-buy-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 900px) {
+            .products-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+            .filter-sidebar { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; min-width: unset; z-index: 201; background: var(--white); padding: 24px; overflow-y: auto; max-height: 100vh; }
+            .filter-sidebar.open { display: block; }
+            .filter-sidebar .filter-close-btn { display: flex; }
+            .mobile-filter-btn { display: flex; }
+            .listing-container { gap: 0; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-toggle { display: flex; }
+            .mobile-menu { display: block; }
+            .why-buy-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+            .cta-box { padding: 48px 24px; }
+            .category-tab { padding: 8px 14px; font-size: 11px; }
+            .category-tab svg { width: 20px; height: 20px; }
+        }
+        @media (max-width: 480px) {
+            .products-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .product-info { padding: 10px; }
+            .product-info h3 { font-size: 0.82rem; }
+            .product-price { font-size: 0.95rem; }
+            .product-mrp { font-size: 0.72rem; }
+            .condition-badge { font-size: 10px; padding: 3px 8px; }
+        }
+
+        .product-card.sold .product-img::after,
+        .product-card.reserved .product-img::after {
+            content: ''; position: absolute; inset: 0;
+            background: rgba(0,0,0,0.35); z-index: 2;
+        }
+        .status-overlay {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%); z-index: 3;
+            padding: 6px 18px; border-radius: 8px; font-size: 12px;
+            font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+        }
+        .status-overlay.sold-badge { background: rgba(239,68,68,0.9); color: white; }
+        .status-overlay.reserved-badge { background: rgba(245,158,11,0.9); color: white; }
+        .no-photo-placeholder {
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: center; gap: 8px; color: var(--gray);
+            font-size: 13px; font-weight: 600;
+        }
+
+        .filter-close-btn { display: none; align-items: center; justify-content: space-between; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #F1F5F9; }
+        .filter-close-btn h3 { font-size: 1.1rem; font-weight: 700; font-family: 'Inter', sans-serif; }
+        .filter-close-btn button { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--dark); padding: 4px; }
+        .filter-apply-btn { display: none; width: 100%; padding: 14px; background: var(--green); color: white; border: none; border-radius: 12px; font-size: 15px; font-weight: 600; font-family: 'Inter', sans-serif; cursor: pointer; margin-top: 16px; }
+        @media (max-width: 900px) {
+            .filter-close-btn { display: flex; }
+            .filter-apply-btn { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+    <div class="container">
+        <a href="index.html" class="nav-logo">
+            <img src="logo.png" alt="Phoneix" style="width:42px;height:42px;border-radius:12px;object-fit:cover;">
+            <span class="nav-logo-text">Rekart</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="repair.html">Repair</a></li>
+            <li><a href="exchange.html">Exchange</a></li>
+            <li><a href="sell.html">Sell</a></li>
+            <li><a href="index.html#contact" class="nav-cta">Contact Us</a></li>
+        </ul>
+        <button class="mobile-toggle" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button>
+    </div>
+</nav>
+<div class="mobile-overlay" id="mobileOverlay" onclick="toggleMobileMenu()"></div>
+<div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu-close" onclick="toggleMobileMenu()">&times;</button>
+    <a href="index.html">Home</a>
+    <a href="repair.html">Repair</a>
+    <a href="products.html">Products</a>
+    <a href="sell.html">Sell Your Phone</a>
+    <a href="index.html#contact">Contact</a>
+</div>
+
+<!-- Category Nav -->
+<div class="category-nav">
+    <div class="container">
+        <div class="category-tabs" id="categoryTabs">
+            <button class="category-tab active" data-category="all" onclick="selectCategory(this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                All
+            </button>
+            <button class="category-tab" data-category="phone" onclick="selectCategory(this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                Phones
+            </button>
+            <button class="category-tab" data-category="laptop" onclick="selectCategory(this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
+                Laptops
+            </button>
+            <button class="category-tab" data-category="watch" onclick="selectCategory(this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><polyline points="12 9 12 12 13.5 13.5"/><path d="M16.51 17.35l-.35 3.83a2 2 0 0 1-2 1.82H9.83a2 2 0 0 1-2-1.82l-.35-3.83m.01-10.7l.35-3.83A2 2 0 0 1 9.83 1h4.35a2 2 0 0 1 2 1.82l.35 3.83"/></svg>
+                Watches
+            </button>
+            <button class="category-tab" data-category="buds" onclick="selectCategory(this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                Earbuds
+            </button>
+            <button class="category-tab" data-category="other" onclick="selectCategory(this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                Others
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Products Listing -->
+<div class="listing-wrapper">
+    <div class="listing-container">
+        <!-- Sidebar -->
+        <aside class="filter-sidebar" id="filterSidebar">
+            <div class="filter-close-btn">
+                <h3>Filters</h3>
+                <button onclick="toggleFilters()">&times;</button>
+            </div>
+
+            <!-- Sort -->
+            <div class="filter-section">
+                <div class="filter-section-title">Sort By</div>
+                <select class="sort-select" id="sortSelect" onchange="renderStorefront()">
+                    <option value="relevance">Relevance (Default)</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="newest">Newest First</option>
+                </select>
+            </div>
+
+            <!-- Price -->
+            <div class="filter-section">
+                <div class="filter-section-title">Price</div>
+                <div class="price-range-display" id="priceDisplay">&#8377;0 &ndash; &#8377;2,00,000+</div>
+                <div class="price-slider-track">
+                    <div class="price-slider-fill" id="priceFill"></div>
+                    <input type="range" id="priceMin" min="0" max="200000" step="1000" value="0" oninput="updatePriceSlider()">
+                    <input type="range" id="priceMax" min="0" max="200000" step="1000" value="200000" oninput="updatePriceSlider()">
+                </div>
+                <div class="price-chips">
+                    <button class="price-chip active" onclick="setPriceRange(this,0,200000)">Any price</button>
+                    <button class="price-chip" onclick="setPriceRange(this,0,5000)">&#8377;0 &ndash; &#8377;5,000</button>
+                    <button class="price-chip" onclick="setPriceRange(this,5000,10000)">&#8377;5,000 &ndash; &#8377;10,000</button>
+                    <button class="price-chip" onclick="setPriceRange(this,10000,25000)">&#8377;10,000 &ndash; &#8377;25,000</button>
+                    <button class="price-chip" onclick="setPriceRange(this,25000,50000)">&#8377;25,000 &ndash; &#8377;50,000</button>
+                    <button class="price-chip" onclick="setPriceRange(this,50000,100000)">&#8377;50,000 &ndash; &#8377;1,00,000</button>
+                    <button class="price-chip" onclick="setPriceRange(this,100000,200000)">&#8377;1,00,000+</button>
+                </div>
+            </div>
+
+            <!-- Condition -->
+            <div class="filter-section" id="conditionFilterSection">
+                <div class="filter-section-title">Condition</div>
+                <label class="filter-checkbox"><input type="checkbox" value="Like New" onchange="renderStorefront()"> Like New</label>
+                <label class="filter-checkbox"><input type="checkbox" value="Open Box" onchange="renderStorefront()"> Open Box</label>
+                <label class="filter-checkbox"><input type="checkbox" value="Excellent" onchange="renderStorefront()"> Excellent</label>
+                <label class="filter-checkbox"><input type="checkbox" value="Good" onchange="renderStorefront()"> Good</label>
+                <label class="filter-checkbox"><input type="checkbox" value="Fair" onchange="renderStorefront()"> Fair</label>
+            </div>
+
+            <!-- Brand -->
+            <div class="filter-section" id="brandFilterSection">
+                <div class="filter-section-title">Brand</div>
+                <label class="filter-checkbox"><input type="checkbox" value="Apple" onchange="renderStorefront()"> Apple</label>
+                <label class="filter-checkbox"><input type="checkbox" value="Samsung" onchange="renderStorefront()"> Samsung</label>
+                <label class="filter-checkbox"><input type="checkbox" value="OnePlus" onchange="renderStorefront()"> OnePlus</label>
+                <label class="filter-checkbox"><input type="checkbox" value="Google" onchange="renderStorefront()"> Google</label>
+                <label class="filter-checkbox"><input type="checkbox" value="Xiaomi" onchange="renderStorefront()"> Xiaomi</label>
+                <label class="filter-checkbox"><input type="checkbox" value="Vivo" onchange="renderStorefront()"> Vivo</label>
+                <label class="filter-checkbox"><input type="checkbox" value="Oppo" onchange="renderStorefront()"> Oppo</label>
+                <label class="filter-checkbox"><input type="checkbox" value="Realme" onchange="renderStorefront()"> Realme</label>
+                <label class="filter-checkbox"><input type="checkbox" value="Motorola" onchange="renderStorefront()"> Motorola</label>
+            </div>
+
+            <!-- Status -->
+            <div class="filter-section" id="statusFilterSection">
+                <div class="filter-section-title">Status</div>
+                <label class="filter-checkbox"><input type="checkbox" value="available" onchange="renderStorefront()" checked> Available (Live)</label>
+                <label class="filter-checkbox"><input type="checkbox" value="sold" onchange="renderStorefront()"> Sold</label>
+                <label class="filter-checkbox"><input type="checkbox" value="reserved" onchange="renderStorefront()"> Reserved</label>
+                <label class="filter-checkbox"><input type="checkbox" value="noPhotos" onchange="renderStorefront()"> In Stock (No Photos)</label>
+            </div>
+
+            <button class="filter-apply-btn" onclick="toggleFilters()">Show Results</button>
+        </aside>
+
+        <!-- Main -->
+        <div class="listing-main">
+            <div class="listing-header">
+                <h1 id="categoryTitle">All Products</h1>
+                <span class="product-count" id="productCount"></span>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line w80"></div><div class="skeleton-line thick"></div><div class="skeleton-line w40"></div></div></div>
+                <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line w80"></div><div class="skeleton-line thick"></div><div class="skeleton-line w40"></div></div></div>
+                <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line w80"></div><div class="skeleton-line thick"></div><div class="skeleton-line w40"></div></div></div>
+                <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line w80"></div><div class="skeleton-line thick"></div><div class="skeleton-line w40"></div></div></div>
+                <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line w80"></div><div class="skeleton-line thick"></div><div class="skeleton-line w40"></div></div></div>
+                <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line w80"></div><div class="skeleton-line thick"></div><div class="skeleton-line w40"></div></div></div>
+                <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line w80"></div><div class="skeleton-line thick"></div><div class="skeleton-line w40"></div></div></div>
+                <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line w80"></div><div class="skeleton-line thick"></div><div class="skeleton-line w40"></div></div></div>
+            </div>
+            <p id="noProducts" style="display:none;text-align:center;color:var(--gray);padding:60px 20px;font-size:1.05rem;">No products available at the moment. Check back soon!</p>
+        </div>
+    </div>
+</div>
+
+<!-- Mobile Filter Button -->
+<button class="mobile-filter-btn" onclick="toggleFilters()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V14M4 10V3M12 21V12M12 8V3M20 21V16M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+    Filters
+</button>
+<div class="filter-overlay" id="filterOverlay" onclick="toggleFilters()"></div>
+
+<!-- Why Buy From Us -->
+<section class="why-buy">
+    <div class="container">
+        <div style="text-align:center;">
+            <div class="section-label">Why Buy From Us</div>
+            <h2 class="section-title">Quality You Can <span>Trust</span></h2>
+            <p class="section-desc" style="margin:0 auto;">Every phone passes our rigorous 4-point quality check before it reaches you.</p>
+        </div>
+        <div class="why-buy-grid">
+            <div class="why-buy-card">
+                <div class="why-buy-icon">&#9881;</div>
+                <h4>Motherboard Check</h4>
+                <p>Verified for stability, connection safety, and board-level performance.</p>
+            </div>
+            <div class="why-buy-card">
+                <div class="why-buy-icon">&#128242;</div>
+                <h4>Screen Check</h4>
+                <p>Tested for brightness, touch response, and display clarity before delivery.</p>
+            </div>
+            <div class="why-buy-card">
+                <div class="why-buy-icon">&#128267;</div>
+                <h4>Battery Check</h4>
+                <p>Checked for backup quality, charging safety, and power efficiency.</p>
+            </div>
+            <div class="why-buy-card">
+                <div class="why-buy-icon">&#128737;</div>
+                <h4>100-Day Warranty</h4>
+                <p>Every phone comes with our 100-day warranty for total peace of mind.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EMI Calculator -->
+<section class="emi-section" id="emi">
+    <div class="container">
+        <div style="text-align:center;">
+            <div class="section-label">EMI Calculator</div>
+            <h2 class="section-title">Easy <span>EMI Options</span></h2>
+            <p class="section-desc" style="margin:0 auto;">Buy your dream phone with 0% interest EMI. Calculate your monthly payments instantly.</p>
+        </div>
+        <div class="emi-card">
+            <div class="emi-badge">0% Interest EMI</div>
+            <div class="emi-form">
+                <div class="emi-field"><label>Phone Price (&#8377;)</label><input type="number" id="emiPrice" placeholder="Enter phone price" min="1000" step="100"></div>
+                <div class="emi-field"><label>Down Payment (&#8377;)</label><input type="number" id="emiDown" placeholder="Enter down payment (optional)" min="0" step="100" value="0"></div>
+                <div class="emi-field"><label>Tenure</label><select id="emiTenure"><option value="3">3 Months</option><option value="6" selected>6 Months</option><option value="9">9 Months</option><option value="12">12 Months</option></select></div>
+                <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="calculateEMI()">Calculate EMI <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+            </div>
+            <div class="emi-result" id="emiResult">
+                <div class="emi-amount" id="emiAmount"></div>
+                <div class="emi-amount-label">per month</div>
+                <div class="emi-details">
+                    <div class="emi-detail-item"><div class="val" id="emiTotal"></div><div class="lbl">Total Amount</div></div>
+                    <div class="emi-detail-item"><div class="val" id="emiDownDisplay"></div><div class="lbl">Down Payment</div></div>
+                    <div class="emi-detail-item"><div class="val" id="emiMonths"></div><div class="lbl">Months</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Sell Your Phone -->
+<section class="sell-section">
+    <div class="container">
+        <div class="sell-grid">
+            <div class="sell-visual">
+                <div class="big-icon">&#128178;</div>
+                <h3>Get the Best Value</h3>
+            </div>
+            <div class="sell-content">
+                <div class="section-label">Sell Your Phone</div>
+                <h2 class="section-title">Upgrade? <span>Sell to Us</span></h2>
+                <p class="section-desc">Got an old phone lying around? Sell it to Phoneix and get instant cash or credit towards a refurbished device.</p>
+                <ul class="sell-benefits">
+                    <li><span class="check">&#10003;</span> Best market rates</li>
+                    <li><span class="check">&#10003;</span> Instant evaluation</li>
+                    <li><span class="check">&#10003;</span> Immediate payment</li>
+                    <li><span class="check">&#10003;</span> Free pickup</li>
+                </ul>
+                <a href="https://wa.me/917888014440?text=Hi%2C%20I%20want%20to%20sell%20my%20phone" target="_blank" class="btn btn-primary">Sell Your Phone <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <div class="container">
+        <div class="cta-box">
+            <h2>Looking for a Specific Phone?</h2>
+            <p>Can't find what you need? Contact us — we source quality refurbished devices on demand.</p>
+            <div class="cta-buttons">
+                <a href="tel:+917888014440" class="btn btn-white">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    +91 7888014440
+                </a>
+                <a href="https://wa.me/917888014440" target="_blank" class="btn" style="background:rgba(255,255,255,0.15);color:white;border:1px solid rgba(255,255,255,0.3);">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.638l4.687-1.228A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.239 0-4.332-.726-6.033-1.96l-.424-.312-2.77.726.74-2.702-.342-.543A9.953 9.953 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+                    WhatsApp Us
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="nav-logo" style="margin-bottom:16px;"><img src="logo.png" alt="Phoneix" style="width:42px;height:42px;border-radius:12px;object-fit:cover;"><span class="nav-logo-text">Rekart</span></a>
+                <p>Mumbai's trusted destination for mobile repair, refurbished phones, and doorstep service. 8+ years of keeping your devices running.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                    <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+                    <a href="#" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="index.html#about">About Us</a></li><li><a href="index.html#services">Services</a></li><li><a href="products.html">Products</a></li><li><a href="index.html#testimonials">Reviews</a></li></ul>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul class="footer-links"><li><a href="repair.html">Repair Service</a></li><li><a href="pickup.html">Pickup Service</a></li><li><a href="products.html">Buy & Sell Phones</a></li><li><a href="exchange.html">Exchange Calculator</a></li><li><a href="index.html#contact">Get a Quote</a></li></ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul class="footer-contact-list">
+                    <li class="footer-contact-item"><div class="footer-contact-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><p><a href="tel:+917888014440">+91 7888014440</a></p></li>
+                    <li class="footer-contact-item"><div class="footer-contact-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div><p><a href="mailto:phoneixindiacare@gmail.com">phoneixindiacare@gmail.com</a></p></li>
+                    <li class="footer-contact-item"><div class="footer-contact-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><p>Mumbai, India</p></li>
+                    <li class="footer-contact-item"><div class="footer-contact-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><p>Sun - Fri: 8AM - 10PM</p></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 Phoneix India. All rights reserved.</p><p>Powered by <strong>Rekart</strong></p></div>
+    </div>
+</footer>
+
+<a href="https://wa.me/917888014440" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.638l4.687-1.228A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.239 0-4.332-.726-6.033-1.96l-.424-.312-2.77.726.74-2.702-.342-.543A9.953 9.953 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+</a>
+<a href="#" class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+</a>
+
+<script>
+window.addEventListener('scroll', function() { document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 400); });
+function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('open'); document.getElementById('mobileOverlay').classList.toggle('open'); }
+
+function toggleFilters() {
+    var sb = document.getElementById('filterSidebar');
+    var ov = document.getElementById('filterOverlay');
+    sb.classList.toggle('open');
+    ov.classList.toggle('open');
+    document.body.style.overflow = sb.classList.contains('open') ? 'hidden' : '';
+}
+
+let cachedInventory = [];
+let activeCategory = 'all';
+let likedItems = JSON.parse(localStorage.getItem('rekart_wishlist') || '[]');
+
+var categoryNames = { all: 'All Products', phone: 'Phones', laptop: 'Laptops', watch: 'Watches', buds: 'Earbuds', tablet: 'Tablets', other: 'Others' };
+
+function getDeviceCategory(p) {
+    if (p.deviceCategory) {
+        var dc = p.deviceCategory.toLowerCase();
+        if (dc === 'phone') return 'phone';
+        if (dc === 'laptop') return 'laptop';
+        if (dc === 'watch') return 'watch';
+        if (dc === 'buds') return 'buds';
+    }
+    var name = ((p.device || '') + ' ' + (p.brand || '') + ' ' + (p.notes || '')).toLowerCase();
+    if (/laptop|macbook|chromebook|notebook|thinkpad/.test(name)) return 'laptop';
+    if (/watch|band|smartwatch/.test(name)) return 'watch';
+    if (/buds|earbuds|airpods|earphone|headphone|headset|earpod/.test(name)) return 'buds';
+    if (/tablet|ipad|tab\b/.test(name)) return 'tablet';
+    if (/phone|iphone|samsung|oneplus|google pixel|xiaomi|redmi|poco|vivo|oppo|realme|motorola|moto|nokia|nothing/.test(name)) return 'phone';
+    return 'other';
+}
+
+function selectCategory(el) {
+    document.querySelectorAll('.category-tab').forEach(function(c) { c.classList.remove('active'); });
+    el.classList.add('active');
+    activeCategory = el.dataset.category;
+    var brandSection = document.getElementById('brandFilterSection');
+    if (brandSection) brandSection.style.display = (activeCategory === 'phone' || activeCategory === 'all') ? '' : 'none';
+    renderStorefront();
+}
+
+// Price slider
+function updatePriceSlider() {
+    var min = parseInt(document.getElementById('priceMin').value);
+    var max = parseInt(document.getElementById('priceMax').value);
+    if (min > max) { var t = min; min = max; max = t; }
+    var pct1 = (min / 200000) * 100;
+    var pct2 = (max / 200000) * 100;
+    document.getElementById('priceFill').style.left = pct1 + '%';
+    document.getElementById('priceFill').style.width = (pct2 - pct1) + '%';
+    var maxLabel = max >= 200000 ? '2,00,000+' : Number(max).toLocaleString('en-IN');
+    document.getElementById('priceDisplay').textContent = '₹' + Number(min).toLocaleString('en-IN') + ' – ₹' + maxLabel;
+    document.querySelectorAll('.price-chip').forEach(function(c) { c.classList.remove('active'); });
+    renderStorefront();
+}
+
+function setPriceRange(el, min, max) {
+    document.getElementById('priceMin').value = min;
+    document.getElementById('priceMax').value = max;
+    document.querySelectorAll('.price-chip').forEach(function(c) { c.classList.remove('active'); });
+    el.classList.add('active');
+    updatePriceSlider();
+}
+
+function toggleWishlist(id, btn) {
+    var idx = likedItems.indexOf(id);
+    if (idx > -1) { likedItems.splice(idx, 1); btn.classList.remove('liked'); }
+    else { likedItems.push(id); btn.classList.add('liked'); }
+    localStorage.setItem('rekart_wishlist', JSON.stringify(likedItems));
+}
+
+function getActiveConditions() {
+    var checked = [];
+    document.querySelectorAll('#conditionFilterSection input[type="checkbox"]:checked').forEach(function(cb) { checked.push(cb.value.toLowerCase()); });
+    return checked;
+}
+
+function getActiveStatuses() {
+    var checked = [];
+    document.querySelectorAll('#statusFilterSection input[type="checkbox"]:checked').forEach(function(cb) { checked.push(cb.value); });
+    return checked;
+}
+
+function getActiveBrands() {
+    var checked = [];
+    document.querySelectorAll('#brandFilterSection input[type="checkbox"]:checked').forEach(function(cb) { checked.push(cb.value.toLowerCase()); });
+    return checked;
+}
+
+function renderStorefront() {
+    var inventory = cachedInventory;
+    var statuses = getActiveStatuses();
+    var available = [];
+    if (!statuses.length || statuses.indexOf('available') > -1) {
+        available = available.concat(inventory.filter(function(p) { return p.status === 'Available' && p.published !== false && p.photos && p.photos.length >= 1; }));
+    }
+    if (statuses.indexOf('sold') > -1) {
+        available = available.concat(inventory.filter(function(p) { return p.status === 'Sold'; }));
+    }
+    if (statuses.indexOf('reserved') > -1) {
+        available = available.concat(inventory.filter(function(p) { return p.status === 'Reserved'; }));
+    }
+    if (statuses.indexOf('noPhotos') > -1) {
+        available = available.concat(inventory.filter(function(p) { return p.status === 'Available' && (!p.photos || p.photos.length < 1); }));
+    }
+    var seen = {};
+    available = available.filter(function(p) { if (seen[p.id]) return false; seen[p.id] = true; return true; });
+
+    if (activeCategory !== 'all') {
+        available = available.filter(function(p) { return getDeviceCategory(p) === activeCategory; });
+    }
+
+    // Price filter
+    var minPrice = parseInt(document.getElementById('priceMin').value) || 0;
+    var maxPrice = parseInt(document.getElementById('priceMax').value) || 200000;
+    if (minPrice > maxPrice) { var t = minPrice; minPrice = maxPrice; maxPrice = t; }
+    available = available.filter(function(p) {
+        var price = p.websitePrice != null ? Number(p.websitePrice) : Number(p.price);
+        return price >= minPrice && (maxPrice >= 200000 || price <= maxPrice);
+    });
+
+    // Condition filter
+    var conditions = getActiveConditions();
+    if (conditions.length > 0) {
+        available = available.filter(function(p) { return conditions.indexOf((p.condition || '').toLowerCase()) > -1; });
+    }
+
+    // Brand filter
+    var brands = getActiveBrands();
+    if (brands.length > 0) {
+        available = available.filter(function(p) {
+            var b = (p.brand || '').toLowerCase();
+            if (!b) {
+                var name = (p.device || '').toLowerCase();
+                if (/iphone|ipad|ipod|macbook|airpods|apple/.test(name)) b = 'apple';
+                else if (/samsung|galaxy/.test(name)) b = 'samsung';
+                else if (/oneplus/.test(name)) b = 'oneplus';
+                else if (/google|pixel/.test(name)) b = 'google';
+                else if (/xiaomi|redmi|poco/.test(name)) b = 'xiaomi';
+                else if (/vivo/.test(name)) b = 'vivo';
+                else if (/oppo/.test(name)) b = 'oppo';
+                else if (/realme/.test(name)) b = 'realme';
+                else if (/motorola|moto\b/.test(name)) b = 'motorola';
+            }
+            return brands.indexOf(b) > -1;
+        });
+    }
+
+    // Sort
+    var sortVal = document.getElementById('sortSelect').value;
+    if (sortVal === 'price-low') {
+        available.sort(function(a, b) { return (a.websitePrice || a.price) - (b.websitePrice || b.price); });
+    } else if (sortVal === 'price-high') {
+        available.sort(function(a, b) { return (b.websitePrice || b.price) - (a.websitePrice || a.price); });
+    } else if (sortVal === 'newest') {
+        available.sort(function(a, b) { return new Date(b.createdAt || 0) - new Date(a.createdAt || 0); });
+    }
+
+    // Update header
+    var title = categoryNames[activeCategory] || 'All Products';
+    document.getElementById('categoryTitle').textContent = title;
+    document.getElementById('productCount').textContent = '(' + available.length + ' product' + (available.length !== 1 ? 's' : '') + ')';
+
+    var grid = document.getElementById('productsGrid');
+    var noMsg = document.getElementById('noProducts');
+
+    if (!available.length) {
+        grid.style.display = 'none';
+        noMsg.style.display = 'block';
+        return;
+    }
+
+    grid.style.display = '';
+    noMsg.style.display = 'none';
+
+    grid.innerHTML = available.map(function(p) {
+        var livePrice = p.websitePrice != null ? Number(p.websitePrice) : Number(p.price);
+        var discount = p.originalPrice ? Math.round((1 - livePrice / p.originalPrice) * 100) : 0;
+        var savings = p.originalPrice ? Number(p.originalPrice) - livePrice : 0;
+        var firstPhoto = (p.photos || []).find(function(ph) { return ph && ph !== 'null' && ph !== 'undefined'; });
+        var isLiked = likedItems.indexOf(p.id) > -1;
+        var condClass = (p.condition === 'Fair' || p.condition === 'Good') ? ' fair' : '';
+        var condLabel = p.condition || 'Good';
+        var isSold = p.status === 'Sold';
+        var isReserved = p.status === 'Reserved';
+        var cardClass = 'product-card' + (isSold ? ' sold' : '') + (isReserved ? ' reserved' : '');
+        var statusOverlay = '';
+        if (isSold) statusOverlay = '<span class="status-overlay sold-badge">Sold</span>';
+        else if (isReserved) statusOverlay = '<span class="status-overlay reserved-badge">Reserved</span>';
+        var imgHtml = firstPhoto ? '<img src="' + firstPhoto + '" alt="' + (p.device || '') + '" loading="lazy" onerror="this.style.display=\'none\';this.parentElement.innerHTML=\'&#128241;\'">' : '<div class="no-photo-placeholder"><span style="font-size:40px;">&#128247;</span>No Photos Yet</div>';
+
+        return '<div class="' + cardClass + '">' +
+            '<a href="product-detail.html?id=' + p.id + '" style="text-decoration:none;color:inherit;">' +
+            '<div class="product-img">' + imgHtml +
+                '<span class="condition-badge' + condClass + '">' + condLabel + '</span>' +
+                statusOverlay +
+            '</div></a>' +
+            '<button class="wishlist-btn' + (isLiked ? ' liked' : '') + '" onclick="event.stopPropagation();toggleWishlist(\'' + p.id + '\',this)">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>' +
+            '</button>' +
+            '<div class="product-info">' +
+                '<a href="product-detail.html?id=' + p.id + '" style="text-decoration:none;color:inherit;"><h3>' + (p.device || '') + ' (' + (p.storage || '') + ')</h3></a>' +
+                '<div class="product-price-row">' +
+                    '<span class="product-price">₹' + livePrice.toLocaleString('en-IN') + '</span>' +
+                    (p.originalPrice ? '<span class="product-mrp">₹' + Number(p.originalPrice).toLocaleString('en-IN') + '</span>' : '') +
+                    (discount > 0 ? '<span class="discount-badge">' + discount + '% off</span>' : '') +
+                '</div>' +
+                (savings > 0 ? '<div class="save-text">Save ₹' + savings.toLocaleString('en-IN') + '</div>' : '') +
+            '</div>' +
+        '</div>';
+    }).join('');
+}
+
+// Cloud sync with cache
+var SUPABASE_URL = 'https://jmukucapbhlsysinrivy.supabase.co';
+var SUPABASE_KEY = 'sb_publishable_0EOJbCRxyd4PiKpvE_RF9w_BQ2KVGX1';
+(function(){
+    var _c = sessionStorage.getItem('rkrt_inv');
+    var _t = parseInt(sessionStorage.getItem('rkrt_inv_ts') || '0');
+    if (_c && Date.now() - _t < 120000) {
+        try { cachedInventory = JSON.parse(_c); renderStorefront(); updatePriceSlider(); } catch(e) {}
+    }
+})();
+(async function(){
+    try {
+        var rows = await window.__inventoryPromise;
+        if (rows && rows.length > 0 && rows[0].data) {
+            cachedInventory = rows[0].data;
+            try { sessionStorage.setItem('rkrt_inv', JSON.stringify(rows[0].data)); sessionStorage.setItem('rkrt_inv_ts', Date.now().toString()); } catch(e) {}
+        }
+    } catch(e) { console.warn('Cloud fetch failed', e); }
+    renderStorefront();
+    updatePriceSlider();
+})();
+
+function calculateEMI() {
+    var price = parseFloat(document.getElementById('emiPrice').value);
+    var down = parseFloat(document.getElementById('emiDown').value) || 0;
+    var months = parseInt(document.getElementById('emiTenure').value);
+    if (!price || price <= 0) { alert('Please enter a valid phone price'); return; }
+    if (down >= price) { alert('Down payment must be less than phone price'); return; }
+    var loanAmt = price - down;
+    var emi = Math.ceil(loanAmt / months);
+    document.getElementById('emiAmount').textContent = '₹' + emi.toLocaleString('en-IN');
+    document.getElementById('emiTotal').textContent = '₹' + Number(price).toLocaleString('en-IN');
+    document.getElementById('emiDownDisplay').textContent = '₹' + Number(down).toLocaleString('en-IN');
+    document.getElementById('emiMonths').textContent = months;
+    document.getElementById('emiResult').classList.add('show');
+}
+
+function prefillEMI(price) {
+    document.getElementById('emiPrice').value = price;
+    document.getElementById('emiDown').value = 0;
+    document.getElementById('emi').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(calculateEMI, 400);
+}
+
+// URL params
+(function() {
+    var params = new URLSearchParams(window.location.search);
+    var cat = params.get('category');
+    if (cat) {
+        var tab = document.querySelector('.category-tab[data-category="' + cat + '"]');
+        if (tab) selectCategory(tab);
+    }
+    var emiPrice = params.get('emi');
+    if (emiPrice) { setTimeout(function() { prefillEMI(parseInt(emiPrice)); }, 500); }
+})();
+</script>
+<script>(function(){function removeNetlify(){document.querySelectorAll("iframe,div,a").forEach(function(el){if((el.src||el.href||el.innerHTML||"").toLowerCase().indexOf("netlify")>-1)el.remove();});}removeNetlify();new MutationObserver(removeNetlify).observe(document.body,{childList:true,subtree:true});})();</script>
+</body>
+</html>

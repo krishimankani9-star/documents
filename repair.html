@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repair Service — Rekart</title>
+    <meta name="description" content="Professional mobile repair service in Mumbai. Screen, battery, motherboard repairs with genuine parts and 100-day warranty.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #4CAF50;
+            --primary-light: #66BB6A;
+            --primary-dark: #388E3C;
+            --accent: #84CC16;
+            --accent-dark: #65A30D;
+            --dark: #1A1A1A;
+            --dark-2: #222222;
+            --dark-3: #2A2A2A;
+            --gray: #94A3B8;
+            --gray-light: #CBD5E1;
+            --white: #FFFFFE;
+            --surface: #F8FAFC;
+            --gradient-1: linear-gradient(135deg, #4CAF50 0%, #66BB6A 50%, #84CC16 100%);
+            --gradient-2: linear-gradient(135deg, #1A1A1A 0%, #2A2A2A 100%);
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: rgba(255,255,255,0.85);
+            background: var(--white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Space Grotesk', sans-serif; line-height: 1.15; }
+        .section-label {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 13px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 2px; color: var(--primary); margin-bottom: 16px;
+        }
+        .section-label::before { content: ''; width: 28px; height: 2px; background: var(--primary); border-radius: 2px; }
+        .section-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: var(--dark); margin-bottom: 16px; }
+        .section-title span { color: var(--primary); }
+        .section-desc { font-size: 1.05rem; color: var(--gray); max-width: 560px; line-height: 1.7; }
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex; align-items: center; gap: 10px; padding: 14px 32px;
+            font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600;
+            border: none; border-radius: 50px; cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); text-decoration: none;
+        }
+        .btn-primary { background: var(--primary); color: var(--white); box-shadow: 0 4px 20px rgba(76,175,80,0.35); }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(76,175,80,0.45); }
+        .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: var(--white); transform: translateY(-2px); }
+        .btn-white { background: var(--white); color: var(--dark); }
+        .btn-white:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+        .btn svg { width: 18px; height: 18px; }
+
+        /* Navbar */
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            padding: 16px 0; transition: all 0.35s ease;
+            background: rgba(15,23,42,0.97); backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px); box-shadow: 0 1px 20px rgba(0,0,0,0.15);
+        }
+        .navbar .container { display: flex; align-items: center; justify-content: space-between; }
+        .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .nav-logo-icon {
+            width: 42px; height: 42px; background: var(--gradient-1); border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 800; font-size: 18px; font-family: 'Space Grotesk', sans-serif;
+        }
+        .nav-logo-text { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: var(--white); }
+        .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+        .nav-links a {
+            text-decoration: none; font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.85);
+            padding: 8px 14px; border-radius: 50px; transition: all 0.25s ease; white-space: nowrap;
+        }
+        .nav-links a:hover { background: rgba(255,255,255,0.1); color: var(--white); }
+        .nav-cta { background: var(--primary) !important; color: var(--white) !important; font-weight: 600 !important; }
+        .nav-cta:hover { background: var(--primary-dark) !important; transform: translateY(-1px); }
+        .mobile-toggle { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 8px; }
+        .mobile-toggle span { width: 24px; height: 2.5px; background: var(--white); border-radius: 4px; transition: all 0.3s ease; }
+        .mobile-menu {
+            display: none; position: fixed; top: 0; right: -100%; width: 300px; height: 100vh;
+            background: var(--white); z-index: 2000; padding: 80px 32px 32px;
+            transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: -10px 0 40px rgba(0,0,0,0.1);
+        }
+        .mobile-menu.open { right: 0; }
+        .mobile-menu a { display: block; text-decoration: none; font-size: 17px; font-weight: 500; color: var(--dark); padding: 14px 0; border-bottom: 1px solid #F1F5F9; }
+        .mobile-menu-close { position: absolute; top: 24px; right: 24px; background: none; border: none; font-size: 28px; cursor: pointer; color: var(--dark); }
+        .mobile-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 1999; }
+        .mobile-overlay.open { display: block; }
+
+        /* Page Hero */
+        .page-hero {
+            padding: 160px 0 80px;
+            background: var(--gradient-2);
+            position: relative;
+            overflow: hidden;
+        }
+        .page-hero::before {
+            content: ''; position: absolute; top: -150px; right: -150px;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(76,175,80,0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .page-hero .container { position: relative; z-index: 2; }
+        .page-hero h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 800; color: var(--white); margin-bottom: 12px; }
+        .page-hero h1 .gradient-text {
+            background: var(--gradient-1); -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .breadcrumb { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--gray); }
+        .breadcrumb a { color: var(--gray-light); text-decoration: none; transition: color 0.2s; }
+        .breadcrumb a:hover { color: var(--white); }
+        .breadcrumb span { color: var(--gray); }
+
+        /* Repair Grid */
+        .repair-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+        }
+        .repair-card {
+            background: var(--white); border: 1px solid #F1F5F9; border-radius: var(--radius);
+            padding: 36px 28px; transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative; overflow: hidden; text-align: center;
+        }
+        .repair-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: var(--gradient-1); transform: scaleX(0); transition: transform 0.35s ease;
+        }
+        .repair-card:hover::before { transform: scaleX(1); }
+        .repair-card:hover { border-color: transparent; box-shadow: var(--shadow-lg); transform: translateY(-6px); }
+        .repair-card-icon {
+            width: 72px; height: 72px; border-radius: 18px;
+            background: rgba(76,175,80,0.08); display: flex; align-items: center;
+            justify-content: center; margin: 0 auto 20px; font-size: 32px;
+            color: var(--primary); transition: all 0.3s ease;
+        }
+        .repair-card:hover .repair-card-icon { background: var(--primary); color: var(--white); }
+        .repair-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
+        .repair-card p { font-size: 0.92rem; color: var(--gray); line-height: 1.7; }
+
+        /* Steps */
+        .steps-section { padding: 120px 0; background: var(--surface); }
+        .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 48px; }
+        .step-card { text-align: center; position: relative; }
+        .step-number {
+            width: 64px; height: 64px; border-radius: 50%;
+            background: var(--gradient-1); display: flex; align-items: center;
+            justify-content: center; margin: 0 auto 20px;
+            font-size: 24px; font-weight: 800; color: var(--white);
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .step-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; }
+        .step-card p { font-size: 0.95rem; color: var(--gray); line-height: 1.7; max-width: 300px; margin: 0 auto; }
+        .step-connector {
+            position: absolute; top: 32px; left: calc(50% + 44px); width: calc(100% - 88px);
+            height: 2px; background: repeating-linear-gradient(90deg, var(--primary) 0, var(--primary) 6px, transparent 6px, transparent 12px);
+        }
+        .step-card:last-child .step-connector { display: none; }
+
+        /* Why Choose */
+        .why-section { padding: 120px 0; }
+        .why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 48px; }
+        .why-card {
+            display: flex; gap: 20px; align-items: flex-start;
+            background: var(--white); border: 1px solid #F1F5F9;
+            border-radius: var(--radius); padding: 32px 28px; transition: all 0.3s ease;
+        }
+        .why-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+        .why-card-icon {
+            width: 56px; height: 56px; min-width: 56px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center; font-size: 26px;
+        }
+        .why-card:nth-child(1) .why-card-icon { background: rgba(76,175,80,0.1); color: var(--primary); }
+        .why-card:nth-child(2) .why-card-icon { background: rgba(132,204,22,0.1); color: var(--accent-dark); }
+        .why-card:nth-child(3) .why-card-icon { background: rgba(251,146,60,0.1); color: #F97316; }
+        .why-card:nth-child(4) .why-card-icon { background: rgba(59,130,246,0.1); color: #3B82F6; }
+        .why-card h4 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; font-family: 'Inter', sans-serif; }
+        .why-card p { font-size: 0.92rem; color: var(--gray); line-height: 1.6; }
+
+        /* CTA */
+        .cta { padding: 120px 0; text-align: center; }
+        .cta-box {
+            background: var(--gradient-1); border-radius: 28px; padding: 80px 60px;
+            position: relative; overflow: hidden;
+        }
+        .cta-box::before {
+            content: ''; position: absolute; top: -100px; right: -100px;
+            width: 300px; height: 300px; background: rgba(255,255,255,0.08); border-radius: 50%;
+        }
+        .cta-box::after {
+            content: ''; position: absolute; bottom: -80px; left: -80px;
+            width: 250px; height: 250px; background: rgba(255,255,255,0.05); border-radius: 50%;
+        }
+        .cta-box h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); color: var(--white); margin-bottom: 16px; position: relative; z-index: 2; }
+        .cta-box p { font-size: 1.05rem; color: rgba(255,255,255,0.8); margin-bottom: 36px; max-width: 500px; margin-left: auto; margin-right: auto; position: relative; z-index: 2; }
+        .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 2; }
+
+        /* Footer */
+        .footer { background: var(--dark); padding: 80px 0 0; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.3fr; gap: 48px; padding-bottom: 60px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+        .footer-brand .nav-logo-text { color: var(--white); margin-bottom: 16px; }
+        .footer-brand p { font-size: 0.92rem; color: var(--gray); line-height: 1.7; margin-top: 16px; margin-bottom: 24px; }
+        .footer-social { display: flex; gap: 10px; }
+        .footer-social a { width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center; color: var(--gray); text-decoration: none; font-size: 16px; transition: all 0.25s ease; }
+        .footer-social a:hover { background: var(--primary); color: var(--white); }
+        .footer-col h4 { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 24px; font-family: 'Inter', sans-serif; }
+        .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+        .footer-links a { text-decoration: none; color: var(--gray); font-size: 0.92rem; transition: color 0.2s ease; }
+        .footer-links a:hover { color: var(--white); }
+        .footer-contact-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+        .footer-contact-item { display: flex; align-items: flex-start; gap: 12px; }
+        .footer-contact-icon { width: 36px; height: 36px; min-width: 36px; border-radius: 10px; background: rgba(76,175,80,0.12); display: flex; align-items: center; justify-content: center; color: var(--primary-light); font-size: 14px; }
+        .footer-contact-item p { font-size: 0.9rem; color: var(--gray); line-height: 1.5; }
+        .footer-contact-item a { color: var(--gray); text-decoration: none; transition: color 0.2s ease; }
+        .footer-contact-item a:hover { color: var(--white); }
+        .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding: 24px 0; }
+        .footer-bottom p { font-size: 0.85rem; color: var(--gray); }
+
+        /* WhatsApp */
+        .whatsapp-float {
+            position: fixed; bottom: 28px; left: 28px; width: 60px; height: 60px;
+            background: #25D366; border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; color: white; text-decoration: none; z-index: 999;
+            box-shadow: 0 6px 24px rgba(37,211,102,0.4); transition: all 0.3s ease;
+            animation: wa-pulse 2s infinite;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(37,211,102,0.5); }
+        @keyframes wa-pulse { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); } 70% { box-shadow: 0 0 0 18px rgba(37,211,102,0); } 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); } }
+
+        .scroll-top {
+            position: fixed; bottom: 28px; right: 28px; width: 48px; height: 48px;
+            background: var(--primary); border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; color: white; text-decoration: none; z-index: 999;
+            opacity: 0; visibility: hidden; transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(76,175,80,0.3);
+        }
+        .scroll-top.visible { opacity: 1; visibility: visible; }
+        .scroll-top:hover { transform: translateY(-3px); }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* ── Booking Form ── */
+        .booking-section { padding: 120px 0; background: var(--surface); }
+        .booking-header { text-align: center; margin-bottom: 48px; }
+        .booking-header .section-desc { margin: 0 auto; }
+        .booking-card {
+            max-width: 720px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 24px;
+            border: 1px solid #E2E8F0;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+        .booking-card-head {
+            background: var(--gradient-1);
+            padding: 28px 36px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .booking-card-head-icon {
+            width: 52px; height: 52px; border-radius: 14px;
+            background: rgba(255,255,255,0.18); display: flex;
+            align-items: center; justify-content: center; font-size: 24px; color: #fff;
+        }
+        .booking-card-head h3 { color: #fff; font-size: 1.25rem; font-weight: 700; }
+        .booking-card-head p { color: rgba(255,255,255,0.8); font-size: 0.88rem; margin-top: 2px; font-family: 'Inter', sans-serif; }
+        .booking-body { padding: 36px; }
+        .form-group-title {
+            font-size: 0.82rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 1.5px; color: var(--primary); margin-bottom: 20px;
+            padding-bottom: 10px; border-bottom: 2px solid rgba(76,175,80,0.08);
+            display: flex; align-items: center; gap: 8px;
+        }
+        .form-group-title svg { width: 16px; height: 16px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+        .form-row.single { grid-template-columns: 1fr; }
+        .form-field { display: flex; flex-direction: column; gap: 6px; }
+        .form-field label {
+            font-size: 0.85rem; font-weight: 600; color: rgba(255,255,255,0.85);
+        }
+        .form-field label .req { color: #EF4444; }
+        .form-field input,
+        .form-field select,
+        .form-field textarea {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.92rem;
+            padding: 12px 16px;
+            border: 1.5px solid #E2E8F0;
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+            color: rgba(255,255,255,0.85);
+            transition: all 0.25s ease;
+            outline: none;
+            width: 100%;
+        }
+        .form-field input:focus,
+        .form-field select:focus,
+        .form-field textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(76,175,80,0.08);
+            background: var(--white);
+        }
+        .form-field textarea { resize: vertical; min-height: 100px; }
+        .form-field select { cursor: pointer; appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2394A3B8' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right 14px center;
+            padding-right: 40px;
+        }
+        .phone-input-wrap {
+            display: flex; gap: 0;
+        }
+        .phone-prefix {
+            padding: 12px 14px; font-size: 0.92rem; font-weight: 600;
+            background: #E2E8F0; color: var(--dark); border: 1.5px solid #E2E8F0;
+            border-right: none; border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+            display: flex; align-items: center; white-space: nowrap;
+        }
+        .phone-input-wrap input {
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+        }
+        .form-divider { height: 1px; background: #F1F5F9; margin: 28px 0; }
+        .upi-highlight {
+            display: flex; align-items: center; gap: 12px;
+            background: rgba(132,204,22,0.08); border: 1px solid rgba(132,204,22,0.2);
+            border-radius: var(--radius-sm); padding: 14px 18px; margin-bottom: 20px;
+        }
+        .upi-highlight-icon {
+            width: 40px; height: 40px; min-width: 40px; border-radius: 10px;
+            background: rgba(132,204,22,0.15); display: flex; align-items: center;
+            justify-content: center; font-size: 18px; color: var(--accent-dark);
+        }
+        .upi-highlight p { font-size: 0.88rem; color: var(--dark); }
+        .upi-highlight strong { color: var(--accent-dark); font-weight: 700; }
+        .upi-id-box {
+            display: flex; align-items: center; gap: 10px;
+            background: var(--dark); border-radius: var(--radius-sm);
+            padding: 14px 18px; margin-bottom: 20px;
+        }
+        .upi-id-box code {
+            font-size: 1.05rem; font-weight: 700; color: var(--accent);
+            font-family: 'Space Grotesk', monospace; letter-spacing: 0.5px;
+        }
+        .upi-id-box .copy-btn {
+            margin-left: auto; background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.15); color: #fff;
+            padding: 6px 14px; border-radius: 8px; font-size: 0.8rem;
+            font-weight: 600; cursor: pointer; transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+        }
+        .upi-id-box .copy-btn:hover { background: rgba(255,255,255,0.2); }
+        .file-upload {
+            position: relative; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; gap: 8px;
+            border: 2px dashed #D1D5DB; border-radius: var(--radius-sm);
+            padding: 28px 20px; cursor: pointer; transition: all 0.25s ease;
+            background: var(--surface); text-align: center;
+        }
+        .file-upload:hover { border-color: var(--primary); background: rgba(76,175,80,0.03); }
+        .file-upload input[type="file"] {
+            position: absolute; inset: 0; opacity: 0; cursor: pointer;
+            width: 100%; height: 100%; padding: 0;
+        }
+        .file-upload-icon { font-size: 28px; color: var(--gray); }
+        .file-upload p { font-size: 0.85rem; color: var(--gray); }
+        .file-upload p strong { color: var(--primary); }
+        .file-name {
+            font-size: 0.82rem; color: var(--accent-dark); font-weight: 600;
+            margin-top: 4px; display: none;
+        }
+        .submit-btn {
+            width: 100%; padding: 16px; font-family: 'Inter', sans-serif;
+            font-size: 1rem; font-weight: 700; color: var(--white);
+            background: var(--gradient-1); border: none; border-radius: var(--radius-sm);
+            cursor: pointer; transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(76,175,80,0.3);
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(76,175,80,0.4); }
+        .booking-amount-display {
+            display: flex; align-items: center; justify-content: space-between;
+            background: var(--surface); border: 1.5px solid #E2E8F0;
+            border-radius: var(--radius-sm); padding: 12px 16px;
+        }
+        .booking-amount-display span { font-size: 0.92rem; color: var(--gray); }
+        .booking-amount-display strong {
+            font-size: 1.25rem; font-weight: 800; color: var(--primary);
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        @media (max-width: 768px) {
+            .form-row { grid-template-columns: 1fr; }
+            .booking-body { padding: 24px 20px; }
+            .booking-card-head { padding: 20px 24px; }
+        }
+
+        /* ── Price Estimator ── */
+        .estimator-section { padding: 100px 0 0; }
+        .estimator-header { text-align: center; margin-bottom: 48px; }
+        .estimator-header .section-desc { margin: 0 auto; }
+        .estimator-card {
+            max-width: 640px; margin: 0 auto;
+            background: var(--white); border-radius: 24px;
+            border: 1px solid #E2E8F0; box-shadow: var(--shadow-lg);
+            padding: 40px 36px; position: relative; overflow: hidden;
+        }
+        .estimator-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: var(--gradient-1);
+        }
+        .estimator-selects { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+        .estimator-field { display: flex; flex-direction: column; gap: 6px; }
+        .estimator-field label {
+            font-size: 0.85rem; font-weight: 600; color: rgba(255,255,255,0.85);
+        }
+        .estimator-field select {
+            font-family: 'Inter', sans-serif; font-size: 0.92rem; padding: 13px 16px;
+            border: 1.5px solid #E2E8F0; border-radius: var(--radius-sm);
+            background: var(--surface); color: var(--dark); outline: none;
+            cursor: pointer; appearance: none; transition: all 0.25s ease;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2394A3B8' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px;
+        }
+        .estimator-field select:focus {
+            border-color: var(--primary); box-shadow: 0 0 0 3px rgba(76,175,80,0.08);
+        }
+        .estimator-result {
+            display: none; border-radius: var(--radius); padding: 28px 24px;
+            background: var(--gradient-2); text-align: center;
+            animation: fadeSlideUp 0.4s ease;
+        }
+        .estimator-result.show { display: block; }
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .estimator-result-label {
+            font-size: 0.82rem; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 1.5px; color: var(--gray); margin-bottom: 8px;
+        }
+        .estimator-result-price {
+            font-family: 'Space Grotesk', sans-serif; font-size: 2.2rem;
+            font-weight: 800; margin-bottom: 6px;
+            background: var(--gradient-1); -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .estimator-result-detail {
+            font-size: 0.88rem; color: var(--gray); margin-bottom: 20px;
+        }
+        .estimator-book-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 28px; font-family: 'Inter', sans-serif;
+            font-size: 0.92rem; font-weight: 600; color: var(--white);
+            background: var(--primary); border: none; border-radius: 50px;
+            cursor: pointer; transition: all 0.3s ease; text-decoration: none;
+            box-shadow: 0 4px 16px rgba(76,175,80,0.3);
+        }
+        .estimator-book-btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .estimator-disclaimer {
+            text-align: center; font-size: 0.8rem; color: var(--gray);
+            margin-top: 16px; font-style: italic;
+        }
+        @media (max-width: 768px) {
+            .estimator-selects { grid-template-columns: 1fr; }
+            .estimator-card { padding: 28px 20px; }
+            .estimator-result-price { font-size: 1.7rem; }
+        }
+
+        @media (max-width: 1024px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-toggle { display: flex; }
+            .mobile-menu { display: block; }
+            .repair-grid { grid-template-columns: 1fr; }
+            .steps-grid { grid-template-columns: 1fr; }
+            .step-connector { display: none !important; }
+            .why-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+            .cta-box { padding: 48px 24px; }
+        }
+
+        /* Dark Mode Toggle */
+
+        /* Dark Mode */
+    </style>
+
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+    <div class="container">
+        <a href="index.html" class="nav-logo">
+            <img src="logo.png" alt="Phoneix" style="width:42px;height:42px;border-radius:12px;object-fit:cover;">
+            <span class="nav-logo-text">Rekart</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="repair.html">Repair</a></li>
+            <li><a href="exchange.html">Exchange</a></li>
+            <li><a href="sell.html">Sell</a></li>
+            <li><a href="index.html#contact" class="nav-cta">Contact Us</a></li>
+        </ul>
+        <button class="mobile-toggle" onclick="toggleMobileMenu()">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+<div class="mobile-overlay" id="mobileOverlay" onclick="toggleMobileMenu()"></div>
+<div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu-close" onclick="toggleMobileMenu()">&times;</button>
+    <a href="index.html" onclick="toggleMobileMenu()">Home</a>
+    <a href="repair.html" onclick="toggleMobileMenu()">Repair</a>
+    <a href="exchange.html" onclick="toggleMobileMenu()">Exchange</a>
+    <a href="sell.html" onclick="toggleMobileMenu()">Sell Your Phone</a>
+    <a href="index.html#contact" onclick="toggleMobileMenu()">Contact</a>
+</div>
+
+<!-- Page Hero -->
+<section class="page-hero">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <span>Repair Service</span>
+        </div>
+        <h1 style="margin-top:16px;">Professional <span class="gradient-text">Repair Service</span></h1>
+        <p style="color:var(--gray);font-size:1.05rem;max-width:520px;margin-top:12px;">Expert diagnostics and repairs for all phone brands. Genuine parts, same-day service, and a 100-day warranty on every repair.</p>
+    </div>
+</section>
+
+<!-- Price Estimator -->
+<section class="estimator-section" id="price-estimator">
+    <div class="container">
+        <div class="estimator-header reveal">
+            <div class="section-label">Quick Estimate</div>
+            <h2 class="section-title">Repair <span>Price Estimator</span></h2>
+            <p class="section-desc">Get an instant cost estimate for your repair. Select your brand and issue below.</p>
+        </div>
+        <div class="estimator-card reveal">
+            <div class="estimator-selects">
+                <div class="estimator-field">
+                    <label>Select Brand</label>
+                    <select id="estBrand" onchange="updateEstimate()">
+                        <option value="" disabled selected>Choose Brand</option>
+                        <option value="apple">Apple</option>
+                        <option value="samsung">Samsung</option>
+                        <option value="oneplus">OnePlus</option>
+                        <option value="xiaomi">Xiaomi / Redmi</option>
+                        <option value="vivo">Vivo</option>
+                        <option value="oppo">Oppo</option>
+                        <option value="realme">Realme</option>
+                        <option value="pixel">Google Pixel</option>
+                        <option value="motorola">Motorola</option>
+                    </select>
+                </div>
+                <div class="estimator-field">
+                    <label>Select Issue</label>
+                    <select id="estIssue" onchange="updateEstimate()">
+                        <option value="" disabled selected>Choose Issue</option>
+                        <option value="screen">Screen Repair</option>
+                        <option value="battery">Battery Replacement</option>
+                        <option value="charging">Charging Port Fix</option>
+                        <option value="motherboard">Motherboard Repair</option>
+                        <option value="speaker">Speaker / Mic Repair</option>
+                        <option value="water">Water Damage Recovery</option>
+                        <option value="software">Software Issue</option>
+                        <option value="camera">Camera Repair</option>
+                    </select>
+                </div>
+            </div>
+            <div class="estimator-result" id="estResult">
+                <div class="estimator-result-label">Estimated Cost</div>
+                <div class="estimator-result-price" id="estPrice"></div>
+                <div class="estimator-result-detail" id="estDetail"></div>
+                <a href="#book-repair" class="estimator-book-btn">
+                    Book This Repair
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+            </div>
+            <p class="estimator-disclaimer">* Prices are indicative. Final cost after diagnosis.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Device Repair Booking -->
+<section class="booking-section" id="book-repair">
+    <div class="container">
+        <div class="booking-header reveal">
+            <div class="section-label">Book a Repair</div>
+            <h2 class="section-title">Device <span>Repair Service</span></h2>
+            <p class="section-desc">Book device repair with service type, issue selection, date-time slot, and UPI confirmation.</p>
+        </div>
+
+        <div class="booking-card reveal">
+            <div class="booking-card-head">
+                <div class="booking-card-head-icon">&#128295;</div>
+                <div>
+                    <h3>Normal Repair</h3>
+                    <p>Get Your Mobile repaired in 15 Mins</p>
+                </div>
+            </div>
+            <div class="booking-body">
+                <form id="repairForm" onsubmit="handleRepairSubmit(event)">
+
+                    <!-- Customer Details -->
+                    <div class="form-group-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        Customer Details
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label>Customer Name <span class="req">*</span></label>
+                            <input type="text" id="custName" placeholder="Enter customer full name" required>
+                        </div>
+                        <div class="form-field">
+                            <label>Customer Phone <span class="req">*</span></label>
+                            <div class="phone-input-wrap">
+                                <span class="phone-prefix">+91</span>
+                                <input type="tel" id="custPhone" placeholder="Enter mobile number" pattern="[0-9]{10}" maxlength="10" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-divider"></div>
+
+                    <!-- Device Details -->
+                    <div class="form-group-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                        Device Details
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label>Select Brand <span class="req">*</span></label>
+                            <select id="brand" required>
+                                <option value="" disabled selected>Choose Brand</option>
+                                <option>Apple</option>
+                                <option>Samsung</option>
+                                <option>OnePlus</option>
+                                <option>Xiaomi / Redmi</option>
+                                <option>Vivo</option>
+                                <option>Oppo</option>
+                                <option>Realme</option>
+                                <option>Google Pixel</option>
+                                <option>Motorola</option>
+                                <option>Nothing</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label>Select Model <span class="req">*</span></label>
+                            <select id="model" required>
+                                <option value="" disabled selected>Choose Model</option>
+                                <option>Enter manually below</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label>Issue Type <span class="req">*</span></label>
+                            <select id="issueType" required>
+                                <option value="" disabled selected>Choose Issue</option>
+                                <option>Screen Damage / Crack</option>
+                                <option>Battery Replacement</option>
+                                <option>Charging Port Issue</option>
+                                <option>Motherboard Repair</option>
+                                <option>Speaker / Mic Problem</option>
+                                <option>Water Damage</option>
+                                <option>Software Issue</option>
+                                <option>Camera Problem</option>
+                                <option>Button Not Working</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <input type="hidden" id="deviceImei" value="">
+                    <div id="imeiDetectMsg" style="display:none;"></div>
+                    <div class="form-row single">
+                        <div class="form-field">
+                            <label>Problem Description <span class="req">*</span></label>
+                            <textarea id="problemDesc" placeholder="Describe issue, condition, scratches, dead condition, water damage, accessories, or anything important..." required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-divider"></div>
+
+                    <!-- Book Slot -->
+                    <div class="form-group-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        Book Slot
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label>Preferred Date <span class="req">*</span></label>
+                            <input type="date" id="prefDate" required>
+                        </div>
+                        <div class="form-field">
+                            <label>Preferred Time Slot <span class="req">*</span></label>
+                            <select id="timeSlot" required>
+                                <option value="" disabled selected>Choose Time Slot</option>
+                                <option>08:00 AM - 10:00 AM</option>
+                                <option>10:00 AM - 12:00 PM</option>
+                                <option>12:00 PM - 02:00 PM</option>
+                                <option>02:00 PM - 04:00 PM</option>
+                                <option>04:00 PM - 06:00 PM</option>
+                                <option>06:00 PM - 08:00 PM</option>
+                                <option>08:00 PM - 10:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-divider"></div>
+
+                    <!-- UPI Booking Details -->
+                    <div class="form-group-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                        UPI Booking Details
+                    </div>
+                    <div class="upi-highlight">
+                        <div class="upi-highlight-icon">&#128179;</div>
+                        <p>Pay <strong>Booking Amount</strong> via UPI to confirm your slot</p>
+                    </div>
+                    <div class="upi-id-box">
+                        <code id="upiId">phoneix@upi</code>
+                        <button type="button" class="copy-btn" onclick="copyUPI()">Copy</button>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label>Booking Amount <span class="req">*</span></label>
+                            <div class="booking-amount-display">
+                                <span>Amount to Pay</span>
+                                <strong>&#8377; 1,000</strong>
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label>UPI Transaction ID <span class="req">*</span></label>
+                            <input type="text" id="txnId" placeholder="Enter transaction ID" required>
+                        </div>
+                    </div>
+                    <div class="form-row single" style="margin-top:4px;">
+                        <div class="form-field">
+                            <label>Payment Screenshot <span class="req">*</span></label>
+                            <div class="file-upload" id="paymentUpload">
+                                <div class="file-upload-icon">&#128247;</div>
+                                <p>Click to upload or drag & drop<br><strong>JPG, PNG</strong> up to 5MB</p>
+                                <input type="file" accept="image/*" onchange="showFileName(this, 'paymentFileName')">
+                                <span class="file-name" id="paymentFileName"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-divider"></div>
+
+                    <!-- Uploads & Remarks -->
+                    <div class="form-group-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                        Uploads & Remarks
+                    </div>
+                    <div class="form-row single">
+                        <div class="form-field">
+                            <label>360 Photo / Video</label>
+                            <div class="file-upload" id="mediaUpload">
+                                <div class="file-upload-icon">&#127909;</div>
+                                <p>Upload a 360&deg; photo or video of the device<br><strong>JPG, PNG, MP4</strong></p>
+                                <input type="file" accept="image/*,video/*" onchange="showFileName(this, 'mediaFileName')">
+                                <span class="file-name" id="mediaFileName"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row single" style="margin-top:4px;">
+                        <div class="form-field">
+                            <label>Remarks</label>
+                            <textarea id="remarks" placeholder="Enter extra notes, customer instructions, delivery note, or internal comments" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-divider"></div>
+
+                    <button type="submit" class="submit-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                        Submit Repair Booking
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- What We Repair -->
+<section style="padding:120px 0;">
+    <div class="container">
+        <div style="text-align:center;margin-bottom:64px;" class="reveal">
+            <div class="section-label">What We Repair</div>
+            <h2 class="section-title">We Fix <span>Everything</span></h2>
+            <p class="section-desc" style="margin:0 auto;">No matter the issue, our trained technicians can diagnose and repair it with precision.</p>
+        </div>
+        <div class="repair-grid">
+            <div class="repair-card reveal">
+                <div class="repair-card-icon">&#128242;</div>
+                <h3>Screen Repair</h3>
+                <p>Cracked or unresponsive display? We replace screens with OEM-quality panels for perfect clarity and touch response.</p>
+            </div>
+            <div class="repair-card reveal">
+                <div class="repair-card-icon">&#128267;</div>
+                <h3>Battery Replacement</h3>
+                <p>Phone dying fast? We install high-capacity genuine batteries so your phone lasts all day again.</p>
+            </div>
+            <div class="repair-card reveal">
+                <div class="repair-card-icon">&#9881;</div>
+                <h3>Motherboard Repair</h3>
+                <p>Board-level micro-soldering for complex issues. We repair what others say can't be fixed.</p>
+            </div>
+            <div class="repair-card reveal">
+                <div class="repair-card-icon">&#128268;</div>
+                <h3>Charging Port Fix</h3>
+                <p>Loose or dead charging port? We clean, repair or replace it so your phone charges reliably every time.</p>
+            </div>
+            <div class="repair-card reveal">
+                <div class="repair-card-icon">&#127908;</div>
+                <h3>Speaker &amp; Mic Repair</h3>
+                <p>Can't hear or be heard on calls? We fix earpiece, loudspeaker and microphone issues quickly.</p>
+            </div>
+            <div class="repair-card reveal">
+                <div class="repair-card-icon">&#128167;</div>
+                <h3>Water Damage Recovery</h3>
+                <p>Dropped your phone in water? Our ultrasonic cleaning and component-level repair can save it.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="steps-section">
+    <div class="container">
+        <div style="text-align:center;" class="reveal">
+            <div class="section-label">How It Works</div>
+            <h2 class="section-title">3 Simple <span>Steps</span></h2>
+            <p class="section-desc" style="margin:0 auto;">Getting your phone repaired is easy. Here's how it works.</p>
+        </div>
+        <div class="steps-grid">
+            <div class="step-card reveal">
+                <div class="step-number">1</div>
+                <h3>Diagnose</h3>
+                <p>Bring your phone in or schedule a pickup. Our experts run a full diagnostic to identify every issue.</p>
+                <div class="step-connector"></div>
+            </div>
+            <div class="step-card reveal">
+                <div class="step-number">2</div>
+                <h3>Repair</h3>
+                <p>We fix the problem using genuine parts. Most repairs are completed the same day you drop off.</p>
+                <div class="step-connector"></div>
+            </div>
+            <div class="step-card reveal">
+                <div class="step-number">3</div>
+                <h3>Quality Check &amp; Return</h3>
+                <p>Every repair passes our 4-point quality check. Then we return your phone, good as new, with a warranty.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="why-section">
+    <div class="container">
+        <div style="text-align:center;" class="reveal">
+            <div class="section-label">Why Choose Us</div>
+            <h2 class="section-title">The Phoneix <span>Advantage</span></h2>
+            <p class="section-desc" style="margin:0 auto;">25+ years of trusted repairs. Here's why Mumbai chooses Phoneix.</p>
+        </div>
+        <div class="why-grid">
+            <div class="why-card reveal">
+                <div class="why-card-icon">&#128737;</div>
+                <div>
+                    <h4>Genuine Parts</h4>
+                    <p>We only use OEM-quality or original parts sourced from trusted suppliers. No cheap knock-offs, ever.</p>
+                </div>
+            </div>
+            <div class="why-card reveal">
+                <div class="why-card-icon">&#9889;</div>
+                <div>
+                    <h4>Same-Day Repairs</h4>
+                    <p>Most repairs are completed within hours, not days. Walk in and walk out with a working phone.</p>
+                </div>
+            </div>
+            <div class="why-card reveal">
+                <div class="why-card-icon">&#128203;</div>
+                <div>
+                    <h4>100-Day Warranty</h4>
+                    <p>Every repair comes with our 100-day warranty. If something goes wrong, we'll fix it for free.</p>
+                </div>
+            </div>
+            <div class="why-card reveal">
+                <div class="why-card-icon">&#128176;</div>
+                <div>
+                    <h4>Transparent Pricing</h4>
+                    <p>No surprises. We give you the exact cost before starting any work. Pay only for what you need.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <div class="container">
+        <div class="cta-box reveal">
+            <h2>Need a Repair? Let's Fix It Today.</h2>
+            <p>Call us now or reach out on WhatsApp for a free quote. Open Sun-Fri, 8 AM to 10 PM.</p>
+            <div class="cta-buttons">
+                <a href="tel:+917888014440" class="btn btn-white">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    +91 7888014440
+                </a>
+                <a href="https://wa.me/917888014440" target="_blank" class="btn" style="background:rgba(255,255,255,0.15);color:white;border:1px solid rgba(255,255,255,0.3);">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.638l4.687-1.228A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.239 0-4.332-.726-6.033-1.96l-.424-.312-2.77.726.74-2.702-.342-.543A9.953 9.953 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+                    WhatsApp Us
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="nav-logo" style="margin-bottom:16px;">
+                    <img src="logo.png" alt="Phoneix" style="width:42px;height:42px;border-radius:12px;object-fit:cover;">
+                    <span class="nav-logo-text">Rekart</span>
+                </a>
+                <p>Mumbai's trusted destination for mobile repair, refurbished phones, and doorstep service. 25+ years of keeping your devices running.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                    <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+                    <a href="#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                    <a href="#" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about">About Us</a></li>
+                    <li><a href="index.html#services">Services</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="index.html#testimonials">Reviews</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul class="footer-links">
+                    <li><a href="repair.html">Repair Service</a></li>
+                    <li><a href="pickup.html">Pickup Service</a></li>
+                    <li><a href="products.html">Buy & Sell Phones</a></li>
+                    <li><a href="exchange.html">Exchange Calculator</a></li>
+                    <li><a href="index.html#contact">Get a Quote</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul class="footer-contact-list">
+                    <li class="footer-contact-item">
+                        <div class="footer-contact-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+                        <p><a href="tel:+917888014440">+91 7888014440</a></p>
+                    </li>
+                    <li class="footer-contact-item">
+                        <div class="footer-contact-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
+                        <p><a href="mailto:phoneixindiacare@gmail.com">phoneixindiacare@gmail.com</a></p>
+                    </li>
+                    <li class="footer-contact-item">
+                        <div class="footer-contact-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                        <p>Mumbai, India</p>
+                    </li>
+                    <li class="footer-contact-item">
+                        <div class="footer-contact-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                        <p>Sun - Fri: 8AM - 10PM</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Phoneix India. All rights reserved.</p>
+            <p>Powered by <strong>Rekart</strong></p>
+        </div>
+    </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/917888014440" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.638l4.687-1.228A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.239 0-4.332-.726-6.033-1.96l-.424-.312-2.77.726.74-2.702-.342-.543A9.953 9.953 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+</a>
+<a href="#" class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+</a>
+
+<script>
+const SUPABASE_URL = 'https://jmukucapbhlsysinrivy.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_0EOJbCRxyd4PiKpvE_RF9w_BQ2KVGX1';
+
+async function cloudSet(key, data) {
+    try {
+        await fetch(SUPABASE_URL + '/rest/v1/app_data', {
+            method: 'POST',
+            headers: {
+                'apikey': SUPABASE_KEY,
+                'Authorization': 'Bearer ' + SUPABASE_KEY,
+                'Content-Type': 'application/json',
+                'Prefer': 'resolution=merge-duplicates'
+            },
+            body: JSON.stringify({ key, data, updated_at: new Date().toISOString() })
+        });
+    } catch(e) { console.warn('Cloud save failed:', e); }
+}
+
+async function cloudGet(key) {
+    try {
+        const res = await fetch(SUPABASE_URL + '/rest/v1/app_data?key=eq.' + key + '&select=data', {
+            headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY }
+        });
+        const rows = await res.json();
+        if (rows && rows.length > 0 && rows[0].data) return rows[0].data;
+    } catch(e) { console.warn('Cloud fetch failed:', e); }
+    return null;
+}
+
+(async function syncRepairsFromCloud() {
+    const cloud = await cloudGet('phoneix_repairs');
+    if (cloud && Array.isArray(cloud) && cloud.length > 0) {
+        const local = JSON.parse(localStorage.getItem('phoneix_repairs') || '[]');
+        if (cloud.length > local.length) {
+            localStorage.setItem('phoneix_repairs', JSON.stringify(cloud));
+            console.log('Repairs synced from cloud');
+        }
+    }
+})();
+
+const repairPrices = {
+    apple:    { screen:[2500,8000], battery:[1200,3500], charging:[800,2000], motherboard:[4000,10000], speaker:[700,2000], water:[2000,6000], software:[500,1500], camera:[1500,4500] },
+    samsung:  { screen:[1500,6000], battery:[800,2500],  charging:[600,1500], motherboard:[3000,8000],  speaker:[500,1500], water:[1500,5000], software:[400,1200], camera:[1200,3500] },
+    oneplus:  { screen:[1800,5500], battery:[900,2200],  charging:[600,1400], motherboard:[3000,7500],  speaker:[500,1400], water:[1500,4500], software:[400,1000], camera:[1000,3000] },
+    xiaomi:   { screen:[800,3000],  battery:[500,1500],  charging:[400,1000], motherboard:[2000,5000],  speaker:[400,1000], water:[1000,3500], software:[300,800],  camera:[700,2000] },
+    vivo:     { screen:[900,3200],  battery:[500,1500],  charging:[400,1000], motherboard:[2000,5500],  speaker:[400,1100], water:[1000,3500], software:[300,800],  camera:[700,2200] },
+    oppo:     { screen:[900,3200],  battery:[500,1500],  charging:[400,1000], motherboard:[2000,5500],  speaker:[400,1100], water:[1000,3500], software:[300,800],  camera:[700,2200] },
+    realme:   { screen:[700,2500],  battery:[450,1200],  charging:[350,900],  motherboard:[1800,4500],  speaker:[350,900],  water:[900,3000],  software:[300,700],  camera:[600,1800] },
+    pixel:    { screen:[2000,6500], battery:[1000,2800], charging:[700,1800], motherboard:[3500,9000],  speaker:[600,1600], water:[1800,5500], software:[400,1200], camera:[1300,4000] },
+    motorola: { screen:[1000,3500], battery:[600,1600],  charging:[450,1100], motherboard:[2200,5500],  speaker:[400,1100], water:[1200,3800], software:[300,800],  camera:[800,2500] }
+};
+const brandLabels = { apple:'Apple', samsung:'Samsung', oneplus:'OnePlus', xiaomi:'Xiaomi / Redmi', vivo:'Vivo', oppo:'Oppo', realme:'Realme', pixel:'Google Pixel', motorola:'Motorola' };
+const issueLabels = { screen:'Screen Repair', battery:'Battery Replacement', charging:'Charging Port Fix', motherboard:'Motherboard Repair', speaker:'Speaker / Mic Repair', water:'Water Damage Recovery', software:'Software Issue', camera:'Camera Repair' };
+
+function updateEstimate() {
+    const brand = document.getElementById('estBrand').value;
+    const issue = document.getElementById('estIssue').value;
+    const result = document.getElementById('estResult');
+    if (!brand || !issue) { result.classList.remove('show'); return; }
+    const range = repairPrices[brand][issue];
+    document.getElementById('estPrice').textContent = '₹' + range[0].toLocaleString('en-IN') + ' – ₹' + range[1].toLocaleString('en-IN');
+    document.getElementById('estDetail').textContent = brandLabels[brand] + ' • ' + issueLabels[issue];
+    result.classList.remove('show');
+    void result.offsetWidth;
+    result.classList.add('show');
+}
+
+window.addEventListener('scroll', () => {
+    document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 400);
+});
+function toggleMobileMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+    document.getElementById('mobileOverlay').classList.toggle('open');
+}
+const revealElements = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+revealElements.forEach(el => revealObserver.observe(el));
+
+const brandModels = {
+    'Apple': ['iPhone 16 Pro Max','iPhone 16 Pro','iPhone 16','iPhone 15 Pro Max','iPhone 15 Pro','iPhone 15','iPhone 14 Pro Max','iPhone 14 Pro','iPhone 14','iPhone 13 Pro Max','iPhone 13 Pro','iPhone 13','iPhone 13 Mini','iPhone 12 Pro Max','iPhone 12 Pro','iPhone 12','iPhone 12 Mini','iPhone 11 Pro Max','iPhone 11 Pro','iPhone 11','iPhone SE (2022)','iPhone SE (2020)','iPhone XS Max','iPhone XS','iPhone XR','iPhone X','iPhone 8 Plus','iPhone 8','iPhone 7 Plus','iPhone 7'],
+    'Samsung': ['Galaxy S24 Ultra','Galaxy S24+','Galaxy S24','Galaxy S23 Ultra','Galaxy S23+','Galaxy S23','Galaxy S22 Ultra','Galaxy S22+','Galaxy S22','Galaxy S21 Ultra','Galaxy S21+','Galaxy S21','Galaxy Z Fold 5','Galaxy Z Fold 4','Galaxy Z Flip 5','Galaxy Z Flip 4','Galaxy A55','Galaxy A54','Galaxy A53','Galaxy A34','Galaxy A24','Galaxy A15','Galaxy A14','Galaxy M54','Galaxy M34','Galaxy M14','Galaxy F54','Galaxy Note 20 Ultra','Galaxy Note 20','Galaxy Note 10+'],
+    'OnePlus': ['OnePlus 12','OnePlus 12R','OnePlus 11','OnePlus 11R','OnePlus 10 Pro','OnePlus 10T','OnePlus 10R','OnePlus 9 Pro','OnePlus 9','OnePlus 9R','OnePlus Nord 4','OnePlus Nord 3','OnePlus Nord CE 3','OnePlus Nord CE 2','OnePlus Nord 2T','OnePlus 8 Pro','OnePlus 8T','OnePlus 8','OnePlus 7T Pro','OnePlus 7T','OnePlus 7 Pro'],
+    'Xiaomi / Redmi': ['Xiaomi 14','Xiaomi 13 Pro','Xiaomi 13','Xiaomi 12 Pro','Redmi Note 13 Pro+','Redmi Note 13 Pro','Redmi Note 13','Redmi Note 12 Pro+','Redmi Note 12 Pro','Redmi Note 12','Redmi Note 11 Pro+','Redmi Note 11','Redmi 13','Redmi 12','Redmi 11 Prime','POCO F6 Pro','POCO F6','POCO F5','POCO X6 Pro','POCO X6','POCO M6 Pro','POCO C65'],
+    'Vivo': ['Vivo X100 Pro','Vivo X100','Vivo X90 Pro','Vivo X80 Pro','Vivo V30 Pro','Vivo V30','Vivo V29 Pro','Vivo V29','Vivo V27 Pro','Vivo V27','Vivo T3 Pro','Vivo T3','Vivo T2 Pro','Vivo T2','Vivo Y200 Pro','Vivo Y200','Vivo Y100','Vivo Y56','iQOO 12','iQOO Neo 9 Pro','iQOO Neo 7 Pro'],
+    'Oppo': ['Oppo Find X7 Ultra','Oppo Find X6 Pro','Oppo Reno 11 Pro','Oppo Reno 11','Oppo Reno 10 Pro+','Oppo Reno 10 Pro','Oppo Reno 10','Oppo F25 Pro','Oppo F23','Oppo A80','Oppo A79','Oppo A78','Oppo A58','Oppo A38','Oppo A18','Oppo K12'],
+    'Realme': ['Realme GT 5 Pro','Realme GT Neo 5','Realme GT Neo 3','Realme 12 Pro+','Realme 12 Pro','Realme 12','Realme 11 Pro+','Realme 11 Pro','Realme Narzo 70 Pro','Realme Narzo 70','Realme Narzo 60 Pro','Realme C67','Realme C55','Realme C53'],
+    'Google Pixel': ['Pixel 9 Pro XL','Pixel 9 Pro','Pixel 9','Pixel 8 Pro','Pixel 8','Pixel 8a','Pixel 7 Pro','Pixel 7','Pixel 7a','Pixel 6 Pro','Pixel 6','Pixel 6a'],
+    'Motorola': ['Moto Edge 50 Pro','Moto Edge 50','Moto Edge 40 Pro','Moto Edge 40','Moto G85','Moto G84','Moto G73','Moto G64','Moto G54','Moto G34','Moto Razr 40 Ultra','Moto Razr 40'],
+    'Nothing': ['Nothing Phone (2a) Plus','Nothing Phone (2a)','Nothing Phone (2)','Nothing Phone (1)'],
+    'Other': ['Other (describe in problem description)']
+};
+
+document.getElementById('brand').addEventListener('change', function() {
+    const modelSelect = document.getElementById('model');
+    const models = brandModels[this.value] || [];
+    modelSelect.innerHTML = '<option value="" disabled selected>Choose Model</option>';
+    models.forEach(m => {
+        const opt = document.createElement('option');
+        opt.value = m;
+        opt.textContent = m;
+        modelSelect.appendChild(opt);
+    });
+});
+
+const TAC_DB={
+'35332907':{brand:'Apple',model:'iPhone 13',storage:'128GB'},'35332908':{brand:'Apple',model:'iPhone 13',storage:'256GB'},
+'35391812':{brand:'Apple',model:'iPhone 13 Mini',storage:'128GB'},'35404512':{brand:'Apple',model:'iPhone 13 Pro',storage:'128GB'},
+'35404911':{brand:'Apple',model:'iPhone 13 Pro Max',storage:'128GB'},'35407115':{brand:'Apple',model:'iPhone 12',storage:'64GB'},
+'35407116':{brand:'Apple',model:'iPhone 12',storage:'128GB'},'35392811':{brand:'Apple',model:'iPhone 12 Mini',storage:'64GB'},
+'35320811':{brand:'Apple',model:'iPhone 11',storage:'64GB'},'35320812':{brand:'Apple',model:'iPhone 11',storage:'128GB'},
+'35695312':{brand:'Apple',model:'iPhone 14 Pro',storage:'128GB'},'35695313':{brand:'Apple',model:'iPhone 14 Pro',storage:'256GB'},
+'35699412':{brand:'Apple',model:'iPhone 14 Pro Max',storage:'128GB'},'35694012':{brand:'Apple',model:'iPhone 14',storage:'128GB'},
+'86788104':{brand:'Apple',model:'iPhone 15 Pro Max',storage:'256GB'},'86787804':{brand:'Apple',model:'iPhone 15 Pro',storage:'128GB'},
+'86786904':{brand:'Apple',model:'iPhone 15',storage:'128GB'},'86891404':{brand:'Apple',model:'iPhone 16 Pro Max',storage:'256GB'},
+'86891204':{brand:'Apple',model:'iPhone 16 Pro',storage:'128GB'},'86890904':{brand:'Apple',model:'iPhone 16',storage:'128GB'},
+'35397711':{brand:'Apple',model:'iPhone SE (2022)',storage:'64GB'},'35375005':{brand:'Apple',model:'iPhone SE (2020)',storage:'64GB'},
+'35425510':{brand:'Samsung',model:'Galaxy S22',storage:'128GB'},'35440111':{brand:'Samsung',model:'Galaxy S22 Ultra',storage:'128GB'},
+'35274013':{brand:'Samsung',model:'Galaxy A54',storage:'128GB'},'86156404':{brand:'Samsung',model:'Galaxy S24 Ultra',storage:'256GB'},
+'86156204':{brand:'Samsung',model:'Galaxy S24+',storage:'256GB'},'86156104':{brand:'Samsung',model:'Galaxy S24',storage:'128GB'},
+'35850011':{brand:'Samsung',model:'Galaxy S23 Ultra',storage:'256GB'},'35849911':{brand:'Samsung',model:'Galaxy S23+',storage:'256GB'},
+'35849811':{brand:'Samsung',model:'Galaxy S23',storage:'128GB'},'35339206':{brand:'Samsung',model:'Galaxy S21',storage:'128GB'},
+'35862511':{brand:'Samsung',model:'Galaxy Z Fold 5',storage:'256GB'},'35860311':{brand:'Samsung',model:'Galaxy Z Flip 5',storage:'256GB'},
+'35282113':{brand:'Samsung',model:'Galaxy A55',storage:'128GB'},'35264013':{brand:'Samsung',model:'Galaxy A53',storage:'128GB'},
+'35258013':{brand:'Samsung',model:'Galaxy A34',storage:'128GB'},'35253013':{brand:'Samsung',model:'Galaxy A14',storage:'64GB'},
+'86108605':{brand:'OnePlus',model:'OnePlus 12',storage:'256GB'},'86107805':{brand:'OnePlus',model:'OnePlus 11',storage:'128GB'},
+'86107705':{brand:'OnePlus',model:'OnePlus 11R',storage:'128GB'},'86019005':{brand:'OnePlus',model:'OnePlus 10 Pro',storage:'128GB'},
+'86107305':{brand:'OnePlus',model:'OnePlus Nord 3',storage:'128GB'},'86107205':{brand:'OnePlus',model:'OnePlus Nord CE 3',storage:'128GB'},
+'86013805':{brand:'OnePlus',model:'OnePlus 9 Pro',storage:'128GB'},'86013705':{brand:'OnePlus',model:'OnePlus 9',storage:'128GB'},
+'35929712':{brand:'Xiaomi',model:'Redmi Note 12 Pro',storage:'128GB'},'86325704':{brand:'Xiaomi',model:'Xiaomi 14',storage:'256GB'},
+'86325604':{brand:'Xiaomi',model:'Xiaomi 13 Pro',storage:'256GB'},'86326304':{brand:'Xiaomi',model:'Redmi Note 13 Pro+',storage:'256GB'},
+'86326204':{brand:'Xiaomi',model:'Redmi Note 13 Pro',storage:'128GB'},'86326104':{brand:'Xiaomi',model:'Redmi Note 13',storage:'128GB'},
+'86327104':{brand:'Xiaomi',model:'POCO F6',storage:'256GB'},'86327204':{brand:'Xiaomi',model:'POCO X6 Pro',storage:'256GB'},
+'86450204':{brand:'Vivo',model:'X100 Pro',storage:'256GB'},'86450104':{brand:'Vivo',model:'V30 Pro',storage:'128GB'},
+'86449504':{brand:'Vivo',model:'V29',storage:'128GB'},'86450504':{brand:'Vivo',model:'T3 Pro',storage:'128GB'},
+'86470304':{brand:'Oppo',model:'Find X7 Ultra',storage:'256GB'},'86470204':{brand:'Oppo',model:'Reno 11 Pro',storage:'256GB'},
+'86470104':{brand:'Oppo',model:'Reno 10 Pro',storage:'256GB'},'86469504':{brand:'Oppo',model:'A79',storage:'128GB'},
+'86480304':{brand:'Realme',model:'GT 5 Pro',storage:'256GB'},'86480204':{brand:'Realme',model:'Realme 12 Pro+',storage:'256GB'},
+'86480104':{brand:'Realme',model:'Realme 12 Pro',storage:'128GB'},'86479504':{brand:'Realme',model:'Narzo 70 Pro',storage:'128GB'},
+'86420604':{brand:'Google',model:'Pixel 8',storage:'128GB'},'86420704':{brand:'Google',model:'Pixel 8 Pro',storage:'128GB'},
+'86421104':{brand:'Google',model:'Pixel 9 Pro',storage:'128GB'},'86421004':{brand:'Google',model:'Pixel 9',storage:'128GB'},
+'86419804':{brand:'Google',model:'Pixel 7 Pro',storage:'128GB'},'86419704':{brand:'Google',model:'Pixel 7',storage:'128GB'},
+'86510204':{brand:'Nothing',model:'Phone (2a) Plus',storage:'256GB'},'86510104':{brand:'Nothing',model:'Phone (2)',storage:'256GB'},
+'86530304':{brand:'Motorola',model:'Edge 50 Pro',storage:'256GB'},'86530104':{brand:'Motorola',model:'Moto G85',storage:'128GB'}
+};
+
+let repairImeiTimeout;
+function autoDetectRepairIMEI() {
+    const imei = document.getElementById('deviceImei').value.trim();
+    const msg = document.getElementById('imeiDetectMsg');
+    if (imei.length < 8) { msg.style.display = 'none'; return; }
+
+    clearTimeout(repairImeiTimeout);
+    repairImeiTimeout = setTimeout(() => doRepairImeiLookup(imei), 400);
+}
+
+async function doRepairImeiLookup(imei) {
+    const msg = document.getElementById('imeiDetectMsg');
+    const brandMap = {'Apple':'Apple','Samsung':'Samsung','Oneplus':'OnePlus','OnePlus':'OnePlus','Xiaomi':'Xiaomi / Redmi','Vivo':'Vivo','Oppo':'Oppo','Realme':'Realme','Google':'Google Pixel','Nothing':'Nothing','Motorola':'Motorola'};
+
+    function applyDetection(brand, model, storage) {
+        msg.style.display = 'block'; msg.style.color = 'var(--primary)';
+        msg.textContent = '✓ Detected: ' + brand + ' ' + model + (storage ? ' (' + storage + ')' : '');
+        const brandSelect = document.getElementById('brand');
+        const mappedBrand = brandMap[brand] || brand;
+        if (brandSelect.value !== mappedBrand) {
+            brandSelect.value = mappedBrand;
+            brandSelect.dispatchEvent(new Event('change'));
+        }
+        setTimeout(() => {
+            const modelSelect = document.getElementById('model');
+            const modelLower = model.toLowerCase();
+            for (let i = 0; i < modelSelect.options.length; i++) {
+                if (modelSelect.options[i].value.toLowerCase() === modelLower ||
+                    modelSelect.options[i].value.toLowerCase().includes(modelLower) ||
+                    modelLower.includes(modelSelect.options[i].value.toLowerCase())) {
+                    modelSelect.selectedIndex = i; break;
+                }
+            }
+        }, 50);
+    }
+
+    msg.style.display = 'block'; msg.style.color = 'var(--gray)'; msg.textContent = 'Looking up...';
+
+    try {
+        const res = await fetch('/api/imei-lookup?imei=' + encodeURIComponent(imei), { headers: { 'Accept': 'application/json' } });
+        const data = await res.json();
+        if (data && data.success) {
+            let brand = (data.brand || '').toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+            let model = (data.model || '').toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+            if (model.toLowerCase().startsWith(brand.toLowerCase() + ' ')) model = model.substring(brand.length + 1);
+            const tac = imei.substring(0, 8);
+            const local = TAC_DB[tac];
+            applyDetection(brand, model, local?.storage || '');
+            return;
+        }
+    } catch (e) {}
+
+    const tac = imei.substring(0, 8);
+    const device = TAC_DB[tac];
+    if (!device) { msg.style.display = 'block'; msg.style.color = 'var(--gray)'; msg.textContent = 'Device not in database'; return; }
+    applyDetection(device.brand, device.model, device.storage);
+}
+
+function copyUPI() {
+    const upi = document.getElementById('upiId').textContent;
+    navigator.clipboard.writeText(upi).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = 'Copy', 2000);
+    });
+}
+
+function showFileName(input, spanId) {
+    const span = document.getElementById(spanId);
+    if (input.files.length > 0) {
+        span.textContent = input.files[0].name;
+        span.style.display = 'block';
+    }
+}
+
+// Gupshup WhatsApp API
+async function sendWhatsApp(phone, message, type) {
+    try {
+        const res = await fetch('/send-whatsapp', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ phone, message, type })
+        });
+        const data = await res.json();
+        return data;
+    } catch (err) {
+        console.error('WhatsApp API error:', err);
+        return { success: false };
+    }
+}
+
+function handleRepairSubmit(e) {
+    e.preventDefault();
+
+    const name = document.getElementById('custName').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    const brand = document.getElementById('brand').value;
+    const model = document.getElementById('model').value;
+    const issue = document.getElementById('issueType').value;
+    const desc = document.getElementById('problemDesc').value.trim();
+    const date = document.getElementById('prefDate').value;
+    const slot = document.getElementById('timeSlot').value;
+    const txn = document.getElementById('txnId').value.trim();
+    const remarks = document.getElementById('remarks').value.trim();
+    const imeiVal = document.getElementById('deviceImei').value.trim();
+
+    const repairId = 'R-' + Date.now();
+
+    const repair = {
+        id: repairId,
+        date: date || new Date().toISOString().split('T')[0],
+        name, phone, brand, model, imei: imeiVal, issue, desc, slot, txn, remarks,
+        status: 'Pending',
+        createdAt: new Date().toISOString()
+    };
+    const repairs = JSON.parse(localStorage.getItem('phoneix_repairs') || '[]');
+    repairs.unshift(repair);
+    localStorage.setItem('phoneix_repairs', JSON.stringify(repairs));
+    cloudSet('phoneix_repairs', repairs);
+
+    // Send admin notification via Gupshup
+    const adminMsg =
+`*📱 New Repair Booking — Phoneix India*
+━━━━━━━━━━━━━━━━━━
+
+*👤 Customer Details*
+Name: ${name}
+Phone: +91 ${phone}
+
+*📱 Device Details*
+Brand: ${brand}
+Model: ${model}
+Issue: ${issue}
+Description: ${desc}
+
+*📅 Preferred Slot*
+Date: ${date}
+Time: ${slot}
+
+*💳 UPI Payment*
+Booking Amount: ₹1,000
+UPI ID Used: phoneix@upi
+Transaction ID: ${txn}
+
+${remarks ? `*📝 Remarks*\n${remarks}\n` : ''}━━━━━━━━━━━━━━━━━━
+Booking ID: ${repairId}`;
+    sendWhatsApp('7888014440', adminMsg, 'repair_admin_notify');
+
+    // Send confirmation to customer via Gupshup
+    const customerMsg = `Hi ${name}! 👋\n\n` +
+        `Your repair booking with *Phoneix* has been confirmed! ✅\n\n` +
+        `📋 *Booking ID:* ${repairId}\n` +
+        `📱 *Device:* ${brand} ${model}\n` +
+        `🔧 *Issue:* ${issue}\n` +
+        `📅 *Scheduled:* ${date} — ${slot}\n` +
+        `💳 *Payment:* ₹1,000 (Txn: ${txn})\n\n` +
+        `We'll keep you updated on your repair status via WhatsApp.\n\n` +
+        `— Team Phoneix`;
+    sendWhatsApp(phone, customerMsg, 'repair_confirmation');
+
+    const btn = e.target.querySelector('.submit-btn');
+    btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Booking Confirmed!';
+    btn.style.background = '#25D366';
+    btn.style.boxShadow = '0 4px 20px rgba(37,211,102,0.35)';
+    setTimeout(() => {
+        btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg> Submit Repair Booking';
+        btn.style.background = '';
+        btn.style.boxShadow = '';
+    }, 4000);
+}
+</script>
+<script>setInterval(function(){document.querySelectorAll("iframe,div,a").forEach(function(el){if((el.src||el.href||el.innerHTML||"").toLowerCase().indexOf("netlify")>-1)el.remove();});},1000);</script>
+</body>
+</html>

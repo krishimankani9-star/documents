@@ -1,0 +1,48 @@
+functionsDirectory = "/Users/krishimankani/Documents/test-phoneix/netlify/functions"
+functionsDirectoryOrigin = "config-v1"
+headersOrigin = "config"
+redirectsOrigin = "config"
+plugins = []
+
+[build]
+publish = "/Users/krishimankani/Documents/test-phoneix"
+publishOrigin = "config"
+functions = "/Users/krishimankani/Documents/test-phoneix/netlify/functions"
+
+[build.environment]
+
+[build.processing]
+
+[build.processing.css]
+
+[build.processing.html]
+
+[build.processing.images]
+
+[build.processing.js]
+
+[build.services]
+
+[functions]
+
+[functions."*"]
+
+[[headers]]
+for = "/*"
+
+[headers.values]
+X-Frame-Options = "DENY"
+X-Content-Type-Options = "nosniff"
+Cache-Control = "no-cache, no-store, must-revalidate"
+
+[[redirects]]
+from = "/api/imei-lookup"
+to = "https://phoneixindia.com/ajax/imei_lookup.php"
+status = 200.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]

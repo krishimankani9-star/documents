@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exchange / Buyback — Rekart</title>
+    <meta name="description" content="Get instant exchange value for your old phone. Trade in your used phone and upgrade at Phoneix India, Mumbai.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #4CAF50;
+            --primary-light: #66BB6A;
+            --primary-dark: #388E3C;
+            --accent: #84CC16;
+            --accent-dark: #65A30D;
+            --dark: #1A1A1A;
+            --dark-2: #222222;
+            --dark-3: #2A2A2A;
+            --gray: #94A3B8;
+            --gray-light: #CBD5E1;
+            --white: #FFFFFE;
+            --surface: #F8FAFC;
+            --gradient-1: linear-gradient(135deg, #4CAF50 0%, #66BB6A 50%, #84CC16 100%);
+            --gradient-2: linear-gradient(135deg, #1A1A1A 0%, #2A2A2A 100%);
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --green: #22C55E;
+            --green-bg: rgba(34,197,94,0.08);
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: rgba(255,255,255,0.85);
+            background: var(--white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Space Grotesk', sans-serif; line-height: 1.15; }
+        .section-label {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 13px; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 2px; color: var(--primary); margin-bottom: 16px;
+        }
+        .section-label::before { content: ''; width: 28px; height: 2px; background: var(--primary); border-radius: 2px; }
+        .section-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: var(--dark); margin-bottom: 16px; }
+        .section-title span { color: var(--primary); }
+        .section-desc { font-size: 1.05rem; color: var(--gray); max-width: 560px; line-height: 1.7; }
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        .btn {
+            display: inline-flex; align-items: center; gap: 10px; padding: 14px 32px;
+            font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600;
+            border: none; border-radius: 50px; cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); text-decoration: none;
+        }
+        .btn-primary { background: var(--primary); color: var(--white); box-shadow: 0 4px 20px rgba(76,175,80,0.35); }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(76,175,80,0.45); }
+        .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: var(--white); transform: translateY(-2px); }
+        .btn-white { background: var(--white); color: var(--dark); }
+        .btn-white:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+        .btn svg { width: 18px; height: 18px; }
+
+        /* Navbar */
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            padding: 16px 0; transition: all 0.35s ease;
+            background: rgba(15,23,42,0.97); backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px); box-shadow: 0 1px 20px rgba(0,0,0,0.15);
+        }
+        .navbar .container { display: flex; align-items: center; justify-content: space-between; }
+        .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .nav-logo-icon {
+            width: 42px; height: 42px; background: var(--gradient-1); border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 800; font-size: 18px; font-family: 'Space Grotesk', sans-serif;
+        }
+        .nav-logo-text { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: var(--white); }
+        .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+        .nav-links a {
+            text-decoration: none; font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.85);
+            padding: 8px 14px; border-radius: 50px; transition: all 0.25s ease; white-space: nowrap;
+        }
+        .nav-links a:hover { background: rgba(255,255,255,0.1); color: var(--white); }
+        .nav-cta { background: var(--primary) !important; color: var(--white) !important; font-weight: 600 !important; }
+        .nav-cta:hover { background: var(--primary-dark) !important; transform: translateY(-1px); }
+        .mobile-toggle { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 8px; }
+        .mobile-toggle span { width: 24px; height: 2.5px; background: var(--white); border-radius: 4px; transition: all 0.3s ease; }
+        .mobile-menu {
+            display: none; position: fixed; top: 0; right: -100%; width: 300px; height: 100vh;
+            background: var(--white); z-index: 2000; padding: 80px 32px 32px;
+            transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: -10px 0 40px rgba(0,0,0,0.1);
+        }
+        .mobile-menu.open { right: 0; }
+        .mobile-menu a { display: block; text-decoration: none; font-size: 17px; font-weight: 500; color: var(--dark); padding: 14px 0; border-bottom: 1px solid #F1F5F9; }
+        .mobile-menu-close { position: absolute; top: 24px; right: 24px; background: none; border: none; font-size: 28px; cursor: pointer; color: var(--dark); }
+        .mobile-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 1999; }
+        .mobile-overlay.open { display: block; }
+
+        /* Page Hero */
+        .page-hero {
+            padding: 160px 0 80px;
+            background: var(--gradient-2);
+            position: relative; overflow: hidden;
+        }
+        .page-hero::before {
+            content: ''; position: absolute; top: -150px; right: -150px;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(76,175,80,0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .page-hero .container { position: relative; z-index: 2; }
+        .page-hero h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 800; color: var(--white); margin-bottom: 12px; }
+        .page-hero h1 .gradient-text {
+            background: var(--gradient-1); -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .breadcrumb { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--gray); }
+        .breadcrumb a { color: var(--gray-light); text-decoration: none; transition: color 0.2s; }
+        .breadcrumb a:hover { color: var(--white); }
+
+        /* Exchange Calculator Section */
+        .exchange-section { padding: 100px 0 60px; }
+        .exchange-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+
+        .calc-card {
+            background: var(--white); border-radius: 24px;
+            border: 1px solid #E2E8F0; box-shadow: var(--shadow-lg);
+            padding: 40px 36px; position: relative; overflow: hidden;
+        }
+        .calc-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: var(--gradient-1);
+        }
+        .calc-card h3 {
+            font-size: 1.4rem; font-weight: 700; margin-bottom: 8px;
+        }
+        .calc-card p.subtitle {
+            font-size: 0.92rem; color: var(--gray); margin-bottom: 28px;
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label {
+            display: block; font-size: 0.85rem; font-weight: 600;
+            color: var(--dark); margin-bottom: 6px;
+        }
+        .form-group select, .form-group input {
+            width: 100%; font-family: 'Inter', sans-serif; font-size: 0.92rem;
+            padding: 13px 16px; border: 1.5px solid #E2E8F0; border-radius: var(--radius-sm);
+            background: var(--surface); color: var(--dark); outline: none;
+            transition: all 0.25s ease;
+        }
+        .form-group select {
+            cursor: pointer; appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2394A3B8' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px;
+        }
+        .form-group select:focus, .form-group input:focus {
+            border-color: var(--primary); box-shadow: 0 0 0 3px rgba(76,175,80,0.08);
+        }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+        /* Condition Selector */
+        .condition-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 6px; }
+        .condition-option {
+            text-align: center; padding: 14px 8px; border-radius: var(--radius-sm);
+            border: 1.5px solid #E2E8F0; cursor: pointer;
+            transition: all 0.25s ease; background: var(--surface);
+        }
+        .condition-option:hover { border-color: var(--primary); background: rgba(76,175,80,0.04); }
+        .condition-option.selected { border-color: var(--primary); background: rgba(76,175,80,0.08); }
+        .condition-option .cond-icon { font-size: 24px; margin-bottom: 4px; }
+        .condition-option .cond-label { font-size: 0.78rem; font-weight: 600; color: var(--dark); }
+        .condition-option .cond-mult { font-size: 0.72rem; color: var(--gray); margin-top: 2px; }
+
+        /* Accessory Checks */
+        .accessory-checks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+        .acc-check {
+            display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+            border-radius: var(--radius-sm); border: 1.5px solid #E2E8F0;
+            cursor: pointer; transition: all 0.25s ease; background: var(--surface);
+            font-size: 0.88rem; font-weight: 500; color: rgba(255,255,255,0.85);
+        }
+        .acc-check:hover { border-color: var(--primary); }
+        .acc-check.checked { border-color: var(--green); background: var(--green-bg); }
+        .acc-check input { display: none; }
+        .acc-check .check-box {
+            width: 20px; height: 20px; min-width: 20px; border-radius: 5px;
+            border: 2px solid #CBD5E1; display: flex; align-items: center;
+            justify-content: center; transition: all 0.2s ease;
+        }
+        .acc-check.checked .check-box {
+            background: var(--green); border-color: var(--green);
+        }
+        .acc-check .check-box svg { opacity: 0; transition: opacity 0.2s; }
+        .acc-check.checked .check-box svg { opacity: 1; }
+
+        /* Result Card */
+        .result-card {
+            background: var(--white); border-radius: 24px;
+            border: 1px solid #E2E8F0; box-shadow: var(--shadow-lg);
+            overflow: hidden; position: sticky; top: 100px;
+        }
+        .result-header {
+            background: var(--gradient-2); padding: 32px 36px;
+        }
+        .result-header h3 { color: var(--white); font-size: 1.2rem; font-weight: 700; margin-bottom: 4px; }
+        .result-header p { color: var(--gray); font-size: 0.88rem; }
+
+        .result-empty {
+            padding: 60px 36px; text-align: center;
+        }
+        .result-empty .empty-icon { font-size: 56px; margin-bottom: 16px; opacity: 0.4; }
+        .result-empty p { color: var(--gray); font-size: 0.95rem; }
+
+        .result-body {
+            display: none; padding: 0;
+        }
+        .result-body.show { display: block; }
+
+        .result-device {
+            padding: 28px 36px; border-bottom: 1px solid #F1F5F9;
+            display: flex; align-items: center; gap: 16px;
+        }
+        .result-device-icon {
+            width: 56px; height: 56px; border-radius: 14px;
+            background: rgba(76,175,80,0.08); display: flex; align-items: center;
+            justify-content: center; font-size: 28px;
+        }
+        .result-device-info h4 { font-size: 1.05rem; font-weight: 700; }
+        .result-device-info p { font-size: 0.85rem; color: var(--gray); }
+
+        .result-breakdown { padding: 0 36px 24px; }
+        .breakdown-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 0; border-bottom: 1px solid #F8FAFC;
+            font-size: 0.9rem;
+        }
+        .breakdown-row .label { color: var(--gray); }
+        .breakdown-row .value { font-weight: 600; color: var(--dark); }
+        .breakdown-row .value.negative { color: #EF4444; }
+        .breakdown-row .value.positive { color: var(--green); }
+
+        .result-total {
+            margin: 0 36px; padding: 24px; border-radius: var(--radius);
+            background: var(--gradient-2); text-align: center;
+        }
+        .result-total-label {
+            font-size: 0.82rem; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 1.5px; color: var(--gray); margin-bottom: 8px;
+        }
+        .result-total-price {
+            font-family: 'Space Grotesk', sans-serif; font-size: 2.4rem;
+            font-weight: 800; margin-bottom: 4px;
+            background: var(--gradient-1); -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .result-total-note {
+            font-size: 0.82rem; color: var(--gray); font-style: italic;
+        }
+
+        .result-actions { padding: 24px 36px 32px; display: flex; flex-direction: column; gap: 12px; }
+        .result-actions .btn { justify-content: center; width: 100%; }
+        .btn-whatsapp { background: #25D366; color: white; box-shadow: 0 4px 16px rgba(37,211,102,0.3); }
+        .btn-whatsapp:hover { background: #1DA851; transform: translateY(-2px); box-shadow: 0 6px 24px rgba(37,211,102,0.4); }
+
+        /* How It Works */
+        .how-section { padding: 100px 0; background: var(--surface); }
+        .how-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 48px; }
+        .how-card { text-align: center; position: relative; }
+        .how-number {
+            width: 56px; height: 56px; border-radius: 50%;
+            background: var(--gradient-1); display: flex; align-items: center;
+            justify-content: center; margin: 0 auto 16px;
+            font-size: 20px; font-weight: 800; color: var(--white);
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .how-card h4 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+        .how-card p { font-size: 0.88rem; color: var(--gray); line-height: 1.7; max-width: 240px; margin: 0 auto; }
+        .how-connector {
+            position: absolute; top: 28px; left: calc(50% + 36px); width: calc(100% - 72px);
+            height: 2px; background: repeating-linear-gradient(90deg, var(--primary) 0, var(--primary) 6px, transparent 6px, transparent 12px);
+        }
+        .how-card:last-child .how-connector { display: none; }
+
+        /* Benefits */
+        .benefits-section { padding: 100px 0; }
+        .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 48px; }
+        .benefit-card {
+            background: var(--white); border: 1px solid #F1F5F9; border-radius: var(--radius);
+            padding: 36px 28px; transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center; position: relative; overflow: hidden;
+        }
+        .benefit-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: var(--gradient-1); transform: scaleX(0); transition: transform 0.35s ease;
+        }
+        .benefit-card:hover::before { transform: scaleX(1); }
+        .benefit-card:hover { border-color: transparent; box-shadow: var(--shadow-lg); transform: translateY(-6px); }
+        .benefit-icon {
+            width: 64px; height: 64px; border-radius: 16px;
+            background: rgba(76,175,80,0.08); display: flex; align-items: center;
+            justify-content: center; margin: 0 auto 20px; font-size: 28px;
+            color: var(--primary); transition: all 0.3s ease;
+        }
+        .benefit-card:hover .benefit-icon { background: var(--primary); color: var(--white); }
+        .benefit-card h4 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+        .benefit-card p { font-size: 0.88rem; color: var(--gray); line-height: 1.7; }
+
+        /* CTA */
+        .cta-section { padding: 100px 0; text-align: center; }
+        .cta-box {
+            background: var(--gradient-1); border-radius: 28px; padding: 80px 60px;
+            position: relative; overflow: hidden;
+        }
+        .cta-box::before {
+            content: ''; position: absolute; top: -100px; right: -100px;
+            width: 300px; height: 300px; background: rgba(255,255,255,0.08); border-radius: 50%;
+        }
+        .cta-box::after {
+            content: ''; position: absolute; bottom: -80px; left: -80px;
+            width: 250px; height: 250px; background: rgba(255,255,255,0.05); border-radius: 50%;
+        }
+        .cta-box h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); color: var(--white); margin-bottom: 16px; position: relative; z-index: 2; }
+        .cta-box p { font-size: 1.05rem; color: rgba(255,255,255,0.8); margin-bottom: 36px; max-width: 500px; margin-left: auto; margin-right: auto; position: relative; z-index: 2; }
+        .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 2; }
+
+        /* Footer */
+        .footer { background: var(--dark); padding: 80px 0 0; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.3fr; gap: 48px; padding-bottom: 60px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+        .footer-brand .nav-logo-text { color: var(--white); margin-bottom: 16px; }
+        .footer-brand p { font-size: 0.92rem; color: var(--gray); line-height: 1.7; margin-top: 16px; margin-bottom: 24px; }
+        .footer-social { display: flex; gap: 10px; }
+        .footer-social a { width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center; color: var(--gray); text-decoration: none; font-size: 16px; transition: all 0.25s ease; }
+        .footer-social a:hover { background: var(--primary); color: var(--white); }
+        .footer-col h4 { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 24px; font-family: 'Inter', sans-serif; }
+        .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+        .footer-links a { text-decoration: none; color: var(--gray); font-size: 0.92rem; transition: color 0.2s ease; }
+        .footer-links a:hover { color: var(--white); }
+        .footer-contact-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+        .footer-contact-item { display: flex; align-items: flex-start; gap: 12px; }
+        .footer-contact-icon { width: 36px; height: 36px; min-width: 36px; border-radius: 10px; background: rgba(76,175,80,0.12); display: flex; align-items: center; justify-content: center; color: var(--primary-light); font-size: 14px; }
+        .footer-contact-item p { font-size: 0.9rem; color: var(--gray); line-height: 1.5; }
+        .footer-contact-item a { color: var(--gray); text-decoration: none; transition: color 0.2s ease; }
+        .footer-contact-item a:hover { color: var(--white); }
+        .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding: 24px 0; }
+        .footer-bottom p { font-size: 0.85rem; color: var(--gray); }
+
+        /* WhatsApp & Scroll */
+        .whatsapp-float {
+            position: fixed; bottom: 28px; left: 28px; width: 60px; height: 60px;
+            background: #25D366; border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; color: white; text-decoration: none; z-index: 999;
+            box-shadow: 0 6px 24px rgba(37,211,102,0.4); transition: all 0.3s ease;
+            animation: wa-pulse 2s infinite;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(37,211,102,0.5); }
+        @keyframes wa-pulse { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); } 70% { box-shadow: 0 0 0 18px rgba(37,211,102,0); } 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); } }
+
+        .scroll-top {
+            position: fixed; bottom: 28px; right: 28px; width: 48px; height: 48px;
+            background: var(--primary); border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; color: white; text-decoration: none; z-index: 999;
+            opacity: 0; visibility: hidden; transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(76,175,80,0.3);
+        }
+        .scroll-top.visible { opacity: 1; visibility: visible; }
+        .scroll-top:hover { transform: translateY(-3px); }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .exchange-layout { grid-template-columns: 1fr; }
+            .result-card { position: static; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-toggle { display: flex; }
+            .mobile-menu { display: block; }
+            .condition-grid { grid-template-columns: repeat(2, 1fr); }
+            .accessory-checks { grid-template-columns: 1fr; }
+            .how-grid { grid-template-columns: 1fr 1fr; }
+            .how-connector { display: none !important; }
+            .benefits-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+            .calc-card { padding: 28px 20px; }
+            .result-header { padding: 24px 20px; }
+            .result-device { padding: 20px; }
+            .result-breakdown { padding: 0 20px 16px; }
+            .result-total { margin: 0 20px; }
+            .result-actions { padding: 20px; }
+            .form-row { grid-template-columns: 1fr; }
+            .result-total-price { font-size: 1.8rem; }
+            .cta-box { padding: 48px 24px; }
+        }
+        @media (max-width: 480px) {
+            .how-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+    <div class="container">
+        <a href="index.html" class="nav-logo">
+            <img src="logo.png" alt="Phoneix" style="width:42px;height:42px;border-radius:12px;object-fit:cover;">
+            <span class="nav-logo-text">Rekart</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="repair.html">Repair</a></li>
+            <li><a href="exchange.html">Exchange</a></li>
+            <li><a href="sell.html">Sell</a></li>
+            <li><a href="index.html#contact" class="nav-cta">Contact Us</a></li>
+        </ul>
+        <button class="mobile-toggle" onclick="toggleMobileMenu()">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+<div class="mobile-overlay" id="mobileOverlay" onclick="toggleMobileMenu()"></div>
+<div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu-close" onclick="toggleMobileMenu()">&times;</button>
+    <a href="index.html" onclick="toggleMobileMenu()">Home</a>
+    <a href="repair.html" onclick="toggleMobileMenu()">Repair</a>
+    <a href="exchange.html" onclick="toggleMobileMenu()">Exchange</a>
+    <a href="sell.html" onclick="toggleMobileMenu()">Sell Your Phone</a>
+    <a href="index.html#contact" onclick="toggleMobileMenu()">Contact</a>
+</div>
+
+<!-- Page Hero -->
+<section class="page-hero">
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <span>Exchange / Buyback</span>
+        </div>
+        <h1 style="margin-top:16px;">Exchange & <span class="gradient-text">Buyback Calculator</span></h1>
+        <p style="color:var(--gray);font-size:1.05rem;max-width:520px;margin-top:12px;">Get an instant estimate for your old phone. Trade it in for the best value or sell it directly to us.</p>
+    </div>
+</section>
+
+<!-- Exchange Calculator -->
+<section class="exchange-section">
+    <div class="container">
+        <div class="exchange-layout">
+            <!-- Left: Form -->
+            <div>
+                <div class="calc-card reveal">
+                    <h3>Your Device Details</h3>
+                    <p class="subtitle">Select your phone and its condition to get an instant valuation.</p>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="exBrand">Brand</label>
+                            <select id="exBrand">
+                                <option value="" disabled selected>Select Brand</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="exModel">Model</label>
+                            <select id="exModel" disabled>
+                                <option value="" disabled selected>Choose Brand First</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="exStorage">Storage</label>
+                            <select id="exStorage" disabled>
+                                <option value="" disabled selected>Select Storage</option>
+                                <option value="32">32 GB</option>
+                                <option value="64">64 GB</option>
+                                <option value="128">128 GB</option>
+                                <option value="256">256 GB</option>
+                                <option value="512">512 GB</option>
+                                <option value="1024">1 TB</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="exAge">Phone Age</label>
+                            <select id="exAge" disabled>
+                                <option value="" disabled selected>Select Age</option>
+                                <option value="0.5">Less than 6 months</option>
+                                <option value="1">6 months - 1 year</option>
+                                <option value="2">1 - 2 years</option>
+                                <option value="3">2 - 3 years</option>
+                                <option value="4">3 - 4 years</option>
+                                <option value="5">4+ years</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Device Condition</label>
+                        <div class="condition-grid">
+                            <div class="condition-option" data-condition="like-new" onclick="selectCondition(this)">
+                                <div class="cond-icon">✨</div>
+                                <div class="cond-label">Like New</div>
+                                <div class="cond-mult">100%</div>
+                            </div>
+                            <div class="condition-option" data-condition="good" onclick="selectCondition(this)">
+                                <div class="cond-icon">👍</div>
+                                <div class="cond-label">Good</div>
+                                <div class="cond-mult">80%</div>
+                            </div>
+                            <div class="condition-option" data-condition="fair" onclick="selectCondition(this)">
+                                <div class="cond-icon">👌</div>
+                                <div class="cond-label">Fair</div>
+                                <div class="cond-mult">60%</div>
+                            </div>
+                            <div class="condition-option" data-condition="poor" onclick="selectCondition(this)">
+                                <div class="cond-icon">⚠️</div>
+                                <div class="cond-label">Poor</div>
+                                <div class="cond-mult">35%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Included Accessories</label>
+                        <div class="accessory-checks">
+                            <label class="acc-check" onclick="toggleAccessory(this)">
+                                <input type="checkbox" value="charger">
+                                <div class="check-box"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                                Original Charger
+                            </label>
+                            <label class="acc-check" onclick="toggleAccessory(this)">
+                                <input type="checkbox" value="box">
+                                <div class="check-box"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                                Original Box
+                            </label>
+                            <label class="acc-check" onclick="toggleAccessory(this)">
+                                <input type="checkbox" value="earphones">
+                                <div class="check-box"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                                Earphones
+                            </label>
+                            <label class="acc-check" onclick="toggleAccessory(this)">
+                                <input type="checkbox" value="bill">
+                                <div class="check-box"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                                Purchase Bill
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Screen Condition</label>
+                        <div class="form-row">
+                            <select id="exScreen">
+                                <option value="perfect" selected>No scratches / cracks</option>
+                                <option value="minor">Minor scratches</option>
+                                <option value="cracked">Screen cracked</option>
+                                <option value="dead">Display dead / lines</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Battery Health</label>
+                        <div class="form-row">
+                            <select id="exBattery">
+                                <option value="good" selected>Above 80%</option>
+                                <option value="average">60% - 80%</option>
+                                <option value="poor">Below 60%</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px;" onclick="calculateExchange()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="10"/></svg>
+                        Get Exchange Value
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right: Result -->
+            <div>
+                <div class="result-card reveal">
+                    <div class="result-header">
+                        <h3>Your Exchange Value</h3>
+                        <p>Fill in the details to see your estimate</p>
+                    </div>
+
+                    <div class="result-empty" id="resultEmpty">
+                        <div class="empty-icon">📱</div>
+                        <p>Select your phone brand, model and condition to get an instant exchange value estimate.</p>
+                    </div>
+
+                    <div class="result-body" id="resultBody">
+                        <div class="result-device">
+                            <div class="result-device-icon">📱</div>
+                            <div class="result-device-info">
+                                <h4 id="resultDevice">—</h4>
+                                <p id="resultSpecs">—</p>
+                            </div>
+                        </div>
+
+                        <div class="result-breakdown">
+                            <div class="breakdown-row">
+                                <span class="label">Base Value</span>
+                                <span class="value" id="resBase">—</span>
+                            </div>
+                            <div class="breakdown-row">
+                                <span class="label">Condition Adjustment</span>
+                                <span class="value" id="resCondition">—</span>
+                            </div>
+                            <div class="breakdown-row">
+                                <span class="label">Age Depreciation</span>
+                                <span class="value negative" id="resAge">—</span>
+                            </div>
+                            <div class="breakdown-row">
+                                <span class="label">Screen Penalty</span>
+                                <span class="value" id="resScreen">—</span>
+                            </div>
+                            <div class="breakdown-row">
+                                <span class="label">Battery Penalty</span>
+                                <span class="value" id="resBattery">—</span>
+                            </div>
+                            <div class="breakdown-row">
+                                <span class="label">Accessories Bonus</span>
+                                <span class="value positive" id="resAccessories">—</span>
+                            </div>
+                        </div>
+
+                        <div class="result-total" style="animation: fadeSlideUp 0.5s ease;">
+                            <div class="result-total-label">Estimated Exchange Value</div>
+                            <div class="result-total-price" id="resultPrice">—</div>
+                            <div class="result-total-note">*Final value after physical inspection at shop</div>
+                        </div>
+
+                        <div class="result-actions">
+                            <a class="btn btn-whatsapp" id="whatsappExchange" href="#" target="_blank">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.638l4.687-1.228A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.239 0-4.332-.726-6.033-1.96l-.424-.312-2.77.726.74-2.702-.342-.543A9.953 9.953 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+                                WhatsApp for Exchange
+                            </a>
+                            <a class="btn btn-outline" href="products.html">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                                Browse Phones to Upgrade
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-section">
+    <div class="container" style="text-align:center;">
+        <div class="section-label reveal">How It Works</div>
+        <h2 class="section-title reveal">Exchange in <span>4 Simple Steps</span></h2>
+        <p class="section-desc reveal" style="margin:0 auto;">Get the best value for your old phone and upgrade to a better device.</p>
+        <div class="how-grid">
+            <div class="how-card reveal">
+                <div class="how-connector"></div>
+                <div class="how-number">1</div>
+                <h4>Check Value</h4>
+                <p>Use our calculator above to get an instant estimate for your old device.</p>
+            </div>
+            <div class="how-card reveal">
+                <div class="how-connector"></div>
+                <div class="how-number">2</div>
+                <h4>Visit Shop</h4>
+                <p>Bring your phone to our Kalyan West shop for a quick physical inspection.</p>
+            </div>
+            <div class="how-card reveal">
+                <div class="how-connector"></div>
+                <div class="how-number">3</div>
+                <h4>Get Best Price</h4>
+                <p>We offer the best exchange value in Mumbai. Transparent pricing, no hidden deductions.</p>
+            </div>
+            <div class="how-card reveal">
+                <div class="how-number">4</div>
+                <h4>Upgrade</h4>
+                <p>Exchange value is adjusted against your new phone purchase. Instant swap!</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Benefits -->
+<section class="benefits-section">
+    <div class="container" style="text-align:center;">
+        <div class="section-label reveal">Why Exchange With Us</div>
+        <h2 class="section-title reveal">Best Exchange <span>Deals in Mumbai</span></h2>
+        <div class="benefits-grid">
+            <div class="benefit-card reveal">
+                <div class="benefit-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+                </div>
+                <h4>Best Market Value</h4>
+                <p>We offer the highest exchange value compared to online buyback platforms. No lowball offers.</p>
+            </div>
+            <div class="benefit-card reveal">
+                <div class="benefit-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <h4>Instant Payment</h4>
+                <p>Get paid immediately via UPI, cash or bank transfer. No waiting periods or processing delays.</p>
+            </div>
+            <div class="benefit-card reveal">
+                <div class="benefit-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z"/></svg>
+                </div>
+                <h4>Transparent Pricing</h4>
+                <p>No hidden deductions. We show you exactly how the exchange value is calculated.</p>
+            </div>
+            <div class="benefit-card reveal">
+                <div class="benefit-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                </div>
+                <h4>25+ Years Trust</h4>
+                <p>Trusted by thousands of customers in Mumbai. We've been in the business since 2001.</p>
+            </div>
+            <div class="benefit-card reveal">
+                <div class="benefit-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22 6 12 13 2 6"/></svg>
+                </div>
+                <h4>Data Safety</h4>
+                <p>We factory reset your device in front of you. Your data stays yours — 100% secure handoff.</p>
+            </div>
+            <div class="benefit-card reveal">
+                <div class="benefit-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                </div>
+                <h4>Upgrade Discount</h4>
+                <p>Exchange value is directly adjusted against your new purchase. Extra discount on upgrades!</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-box reveal">
+            <h2>Ready to Exchange Your Phone?</h2>
+            <p>Visit our Kalyan West shop or contact us on WhatsApp for the best exchange deals in Mumbai.</p>
+            <div class="cta-buttons">
+                <a href="https://wa.me/917888014440?text=Hi%20Phoneix!%20I%20want%20to%20exchange%20my%20old%20phone." class="btn btn-white" target="_blank">
+                    <svg viewBox="0 0 24 24" fill="#25D366" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.638l4.687-1.228A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.239 0-4.332-.726-6.033-1.96l-.424-.312-2.77.726.74-2.702-.342-.543A9.953 9.953 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+                    Chat on WhatsApp
+                </a>
+                <a href="products.html" class="btn btn-outline" style="border-color:white;color:white;">
+                    Browse Phones
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="nav-logo" style="margin-bottom:16px;">
+                    <img src="logo.png" alt="Phoneix" style="width:42px;height:42px;border-radius:12px;object-fit:cover;">
+                    <span class="nav-logo-text">Rekart</span>
+                </a>
+                <p>Mumbai's trusted destination for mobile repair, refurbished phones, and doorstep service. 25+ years of keeping your devices running.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                    <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+                    <a href="#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+                    <a href="#" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about">About Us</a></li>
+                    <li><a href="index.html#services">Services</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="index.html#testimonials">Reviews</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul class="footer-links">
+                    <li><a href="repair.html">Repair Service</a></li>
+                    <li><a href="pickup.html">Pickup Service</a></li>
+                    <li><a href="products.html">Buy & Sell Phones</a></li>
+                    <li><a href="exchange.html">Exchange Calculator</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul class="footer-contact-list">
+                    <li class="footer-contact-item">
+                        <div class="footer-contact-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+                        <p><a href="tel:+917888014440">+91 7888014440</a></p>
+                    </li>
+                    <li class="footer-contact-item">
+                        <div class="footer-contact-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
+                        <p><a href="mailto:phoneixindiacare@gmail.com">phoneixindiacare@gmail.com</a></p>
+                    </li>
+                    <li class="footer-contact-item">
+                        <div class="footer-contact-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                        <p>Mumbai, India</p>
+                    </li>
+                    <li class="footer-contact-item">
+                        <div class="footer-contact-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                        <p>Sun - Fri: 8AM - 10PM</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Phoneix India. All rights reserved.</p>
+            <p>Powered by <strong>Rekart</strong></p>
+        </div>
+    </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/917888014440" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.612.638l4.687-1.228A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.239 0-4.332-.726-6.033-1.96l-.424-.312-2.77.726.74-2.702-.342-.543A9.953 9.953 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+</a>
+<a href="#" class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+</a>
+
+<script>
+const brandModels = {
+    'Apple': ['iPhone 16 Pro Max','iPhone 16 Pro','iPhone 16','iPhone 15 Pro Max','iPhone 15 Pro','iPhone 15','iPhone 14 Pro Max','iPhone 14 Pro','iPhone 14','iPhone 13 Pro Max','iPhone 13 Pro','iPhone 13','iPhone 13 Mini','iPhone 12 Pro Max','iPhone 12 Pro','iPhone 12','iPhone 12 Mini','iPhone 11 Pro Max','iPhone 11 Pro','iPhone 11','iPhone SE (2022)','iPhone SE (2020)','iPhone XS Max','iPhone XS','iPhone XR','iPhone X','iPhone 8 Plus','iPhone 8','iPhone 7 Plus','iPhone 7'],
+    'Samsung': ['Galaxy S24 Ultra','Galaxy S24+','Galaxy S24','Galaxy S23 Ultra','Galaxy S23+','Galaxy S23','Galaxy S22 Ultra','Galaxy S22+','Galaxy S22','Galaxy S21 Ultra','Galaxy S21+','Galaxy S21','Galaxy Z Fold 5','Galaxy Z Fold 4','Galaxy Z Flip 5','Galaxy Z Flip 4','Galaxy A55','Galaxy A54','Galaxy A53','Galaxy A34','Galaxy A24','Galaxy A15','Galaxy A14','Galaxy M54','Galaxy M34','Galaxy M14','Galaxy F54','Galaxy Note 20 Ultra','Galaxy Note 20','Galaxy Note 10+'],
+    'OnePlus': ['OnePlus 12','OnePlus 12R','OnePlus 11','OnePlus 11R','OnePlus 10 Pro','OnePlus 10T','OnePlus 10R','OnePlus 9 Pro','OnePlus 9','OnePlus 9R','OnePlus Nord 4','OnePlus Nord 3','OnePlus Nord CE 3','OnePlus Nord CE 2','OnePlus Nord 2T','OnePlus 8 Pro','OnePlus 8T','OnePlus 8','OnePlus 7T Pro','OnePlus 7T','OnePlus 7 Pro'],
+    'Xiaomi / Redmi': ['Xiaomi 14','Xiaomi 13 Pro','Xiaomi 13','Xiaomi 12 Pro','Redmi Note 13 Pro+','Redmi Note 13 Pro','Redmi Note 13','Redmi Note 12 Pro+','Redmi Note 12 Pro','Redmi Note 12','Redmi Note 11 Pro+','Redmi Note 11','Redmi 13','Redmi 12','Redmi 11 Prime','POCO F6 Pro','POCO F6','POCO F5','POCO X6 Pro','POCO X6','POCO M6 Pro','POCO C65'],
+    'Vivo': ['Vivo X100 Pro','Vivo X100','Vivo X90 Pro','Vivo X80 Pro','Vivo V30 Pro','Vivo V30','Vivo V29 Pro','Vivo V29','Vivo V27 Pro','Vivo V27','Vivo T3 Pro','Vivo T3','Vivo T2 Pro','Vivo T2','Vivo Y200 Pro','Vivo Y200','Vivo Y100','Vivo Y56','iQOO 12','iQOO Neo 9 Pro','iQOO Neo 7 Pro'],
+    'Oppo': ['Oppo Find X7 Ultra','Oppo Find X6 Pro','Oppo Reno 11 Pro','Oppo Reno 11','Oppo Reno 10 Pro+','Oppo Reno 10 Pro','Oppo Reno 10','Oppo F25 Pro','Oppo F23','Oppo A80','Oppo A79','Oppo A78','Oppo A58','Oppo A38','Oppo A18','Oppo K12'],
+    'Realme': ['Realme GT 5 Pro','Realme GT Neo 5','Realme GT Neo 3','Realme 12 Pro+','Realme 12 Pro','Realme 12','Realme 11 Pro+','Realme 11 Pro','Realme Narzo 70 Pro','Realme Narzo 70','Realme Narzo 60 Pro','Realme C67','Realme C55','Realme C53'],
+    'Google Pixel': ['Pixel 9 Pro XL','Pixel 9 Pro','Pixel 9','Pixel 8 Pro','Pixel 8','Pixel 8a','Pixel 7 Pro','Pixel 7','Pixel 7a','Pixel 6 Pro','Pixel 6','Pixel 6a'],
+    'Motorola': ['Moto Edge 50 Pro','Moto Edge 50','Moto Edge 40 Pro','Moto Edge 40','Moto G85','Moto G84','Moto G73','Moto G64','Moto G54','Moto G34','Moto Razr 40 Ultra','Moto Razr 40'],
+    'Nothing': ['Nothing Phone (2a) Plus','Nothing Phone (2a)','Nothing Phone (2)','Nothing Phone (1)']
+};
+
+const baseValues = {
+    'Apple': {
+        'iPhone 16 Pro Max':95000,'iPhone 16 Pro':82000,'iPhone 16':62000,
+        'iPhone 15 Pro Max':78000,'iPhone 15 Pro':65000,'iPhone 15':50000,
+        'iPhone 14 Pro Max':60000,'iPhone 14 Pro':50000,'iPhone 14':38000,
+        'iPhone 13 Pro Max':48000,'iPhone 13 Pro':40000,'iPhone 13':32000,'iPhone 13 Mini':26000,
+        'iPhone 12 Pro Max':38000,'iPhone 12 Pro':32000,'iPhone 12':25000,'iPhone 12 Mini':18000,
+        'iPhone 11 Pro Max':28000,'iPhone 11 Pro':24000,'iPhone 11':18000,
+        'iPhone SE (2022)':16000,'iPhone SE (2020)':10000,
+        'iPhone XS Max':16000,'iPhone XS':14000,'iPhone XR':12000,'iPhone X':10000,
+        'iPhone 8 Plus':8000,'iPhone 8':6000,'iPhone 7 Plus':5000,'iPhone 7':4000
+    },
+    'Samsung': {
+        'Galaxy S24 Ultra':80000,'Galaxy S24+':60000,'Galaxy S24':50000,
+        'Galaxy S23 Ultra':60000,'Galaxy S23+':45000,'Galaxy S23':38000,
+        'Galaxy S22 Ultra':45000,'Galaxy S22+':32000,'Galaxy S22':28000,
+        'Galaxy S21 Ultra':32000,'Galaxy S21+':24000,'Galaxy S21':20000,
+        'Galaxy Z Fold 5':90000,'Galaxy Z Fold 4':65000,'Galaxy Z Flip 5':40000,'Galaxy Z Flip 4':28000,
+        'Galaxy A55':18000,'Galaxy A54':15000,'Galaxy A53':12000,'Galaxy A34':11000,
+        'Galaxy A24':9000,'Galaxy A15':7000,'Galaxy A14':6000,
+        'Galaxy M54':14000,'Galaxy M34':10000,'Galaxy M14':7000,'Galaxy F54':13000,
+        'Galaxy Note 20 Ultra':30000,'Galaxy Note 20':22000,'Galaxy Note 10+':18000
+    },
+    'OnePlus': {
+        'OnePlus 12':48000,'OnePlus 12R':30000,'OnePlus 11':32000,'OnePlus 11R':22000,
+        'OnePlus 10 Pro':26000,'OnePlus 10T':20000,'OnePlus 10R':16000,
+        'OnePlus 9 Pro':18000,'OnePlus 9':14000,'OnePlus 9R':12000,
+        'OnePlus Nord 4':20000,'OnePlus Nord 3':16000,'OnePlus Nord CE 3':12000,
+        'OnePlus Nord CE 2':9000,'OnePlus Nord 2T':10000,
+        'OnePlus 8 Pro':12000,'OnePlus 8T':10000,'OnePlus 8':8000,
+        'OnePlus 7T Pro':8000,'OnePlus 7T':6000,'OnePlus 7 Pro':7000
+    },
+    'Xiaomi / Redmi': {
+        'Xiaomi 14':42000,'Xiaomi 13 Pro':35000,'Xiaomi 13':28000,'Xiaomi 12 Pro':22000,
+        'Redmi Note 13 Pro+':18000,'Redmi Note 13 Pro':15000,'Redmi Note 13':11000,
+        'Redmi Note 12 Pro+':14000,'Redmi Note 12 Pro':12000,'Redmi Note 12':9000,
+        'Redmi Note 11 Pro+':10000,'Redmi Note 11':7000,
+        'Redmi 13':8000,'Redmi 12':6000,'Redmi 11 Prime':5000,
+        'POCO F6 Pro':24000,'POCO F6':20000,'POCO F5':16000,
+        'POCO X6 Pro':16000,'POCO X6':13000,'POCO M6 Pro':10000,'POCO C65':5000
+    },
+    'Vivo': {
+        'Vivo X100 Pro':48000,'Vivo X100':35000,'Vivo X90 Pro':30000,'Vivo X80 Pro':24000,
+        'Vivo V30 Pro':22000,'Vivo V30':18000,'Vivo V29 Pro':18000,'Vivo V29':14000,
+        'Vivo V27 Pro':15000,'Vivo V27':12000,
+        'Vivo T3 Pro':16000,'Vivo T3':12000,'Vivo T2 Pro':12000,'Vivo T2':9000,
+        'Vivo Y200 Pro':14000,'Vivo Y200':10000,'Vivo Y100':8000,'Vivo Y56':6000,
+        'iQOO 12':32000,'iQOO Neo 9 Pro':20000,'iQOO Neo 7 Pro':14000
+    },
+    'Oppo': {
+        'Oppo Find X7 Ultra':55000,'Oppo Find X6 Pro':38000,
+        'Oppo Reno 11 Pro':22000,'Oppo Reno 11':16000,
+        'Oppo Reno 10 Pro+':18000,'Oppo Reno 10 Pro':15000,'Oppo Reno 10':12000,
+        'Oppo F25 Pro':14000,'Oppo F23':10000,
+        'Oppo A80':10000,'Oppo A79':9000,'Oppo A78':8000,'Oppo A58':7000,
+        'Oppo A38':6000,'Oppo A18':4500,'Oppo K12':12000
+    },
+    'Realme': {
+        'Realme GT 5 Pro':28000,'Realme GT Neo 5':20000,'Realme GT Neo 3':14000,
+        'Realme 12 Pro+':18000,'Realme 12 Pro':15000,'Realme 12':10000,
+        'Realme 11 Pro+':14000,'Realme 11 Pro':12000,
+        'Realme Narzo 70 Pro':13000,'Realme Narzo 70':10000,'Realme Narzo 60 Pro':11000,
+        'Realme C67':7000,'Realme C55':6000,'Realme C53':5000
+    },
+    'Google Pixel': {
+        'Pixel 9 Pro XL':72000,'Pixel 9 Pro':60000,'Pixel 9':48000,
+        'Pixel 8 Pro':42000,'Pixel 8':32000,'Pixel 8a':24000,
+        'Pixel 7 Pro':30000,'Pixel 7':22000,'Pixel 7a':16000,
+        'Pixel 6 Pro':20000,'Pixel 6':14000,'Pixel 6a':10000
+    },
+    'Motorola': {
+        'Moto Edge 50 Pro':22000,'Moto Edge 50':18000,'Moto Edge 40 Pro':18000,'Moto Edge 40':14000,
+        'Moto G85':12000,'Moto G84':10000,'Moto G73':8000,'Moto G64':8000,
+        'Moto G54':7000,'Moto G34':5000,'Moto Razr 40 Ultra':35000,'Moto Razr 40':22000
+    },
+    'Nothing': {
+        'Nothing Phone (2a) Plus':16000,'Nothing Phone (2a)':14000,
+        'Nothing Phone (2)':20000,'Nothing Phone (1)':12000
+    }
+};
+
+const conditionMultipliers = { 'like-new': 1.0, 'good': 0.80, 'fair': 0.60, 'poor': 0.35 };
+const ageMultipliers = { 0.5: 0.95, 1: 0.88, 2: 0.75, 3: 0.60, 4: 0.45, 5: 0.30 };
+const storageBonus = { 32: -0.05, 64: 0, 128: 0.05, 256: 0.12, 512: 0.18, 1024: 0.22 };
+const screenPenalty = { 'perfect': 0, 'minor': -0.05, 'cracked': -0.20, 'dead': -0.40 };
+const batteryPenalty = { 'good': 0, 'average': -0.08, 'poor': -0.18 };
+
+let selectedCondition = null;
+
+const brandSelect = document.getElementById('exBrand');
+Object.keys(brandModels).forEach(b => {
+    const opt = document.createElement('option');
+    opt.value = b; opt.textContent = b;
+    brandSelect.appendChild(opt);
+});
+
+brandSelect.addEventListener('change', function() {
+    const modelSelect = document.getElementById('exModel');
+    const models = brandModels[this.value] || [];
+    modelSelect.innerHTML = '<option value="" disabled selected>Choose Model</option>';
+    models.forEach(m => {
+        const opt = document.createElement('option');
+        opt.value = m; opt.textContent = m;
+        modelSelect.appendChild(opt);
+    });
+    modelSelect.disabled = false;
+    document.getElementById('exStorage').disabled = false;
+    document.getElementById('exAge').disabled = false;
+});
+
+function selectCondition(el) {
+    document.querySelectorAll('.condition-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedCondition = el.dataset.condition;
+}
+
+function toggleAccessory(el) {
+    const cb = el.querySelector('input');
+    cb.checked = !cb.checked;
+    el.classList.toggle('checked', cb.checked);
+}
+
+function formatINR(n) {
+    const s = Math.round(n).toString();
+    let result = '';
+    let count = 0;
+    for (let i = s.length - 1; i >= 0; i--) {
+        if (count === 3 || (count > 3 && (count - 3) % 2 === 0)) result = ',' + result;
+        result = s[i] + result;
+        count++;
+    }
+    return result;
+}
+
+function calculateExchange() {
+    const brand = document.getElementById('exBrand').value;
+    const model = document.getElementById('exModel').value;
+    const storage = parseInt(document.getElementById('exStorage').value);
+    const age = parseFloat(document.getElementById('exAge').value);
+    const screen = document.getElementById('exScreen').value;
+    const battery = document.getElementById('exBattery').value;
+
+    if (!brand || !model || !storage || !age || !selectedCondition) {
+        alert('Please fill in all fields and select device condition.');
+        return;
+    }
+
+    const brandValues = baseValues[brand];
+    if (!brandValues || !brandValues[model]) {
+        alert('Exchange value not available for this model. Please contact us on WhatsApp for a custom quote.');
+        return;
+    }
+
+    const base = brandValues[model];
+    const condMult = conditionMultipliers[selectedCondition];
+    const ageMult = ageMultipliers[age] || 0.30;
+    const storageMult = 1 + (storageBonus[storage] || 0);
+    const screenMult = 1 + (screenPenalty[screen] || 0);
+    const batteryMult = 1 + (batteryPenalty[battery] || 0);
+
+    const checkedAcc = document.querySelectorAll('.acc-check input:checked');
+    const accBonus = checkedAcc.length * 0.02;
+
+    const condAdj = base * condMult - base;
+    const ageAdj = base * condMult * (1 - ageMult);
+    const screenAdj = base * condMult * ageMult * screenPenalty[screen];
+    const batteryAdj = base * condMult * ageMult * batteryPenalty[battery];
+    const accAdj = base * accBonus;
+
+    let finalValue = base * condMult * ageMult * storageMult * screenMult * batteryMult + accAdj;
+    finalValue = Math.max(Math.round(finalValue / 100) * 100, 500);
+
+    document.getElementById('resultEmpty').style.display = 'none';
+    document.getElementById('resultBody').classList.add('show');
+    document.getElementById('resultBody').style.animation = 'fadeSlideUp 0.5s ease';
+
+    document.getElementById('resultDevice').textContent = brand + ' ' + model;
+    const storageLabel = storage >= 1024 ? '1 TB' : storage + ' GB';
+    const ageLabel = age < 1 ? 'Less than 6 months old' : age + ' year' + (age > 1 ? 's' : '') + ' old';
+    document.getElementById('resultSpecs').textContent = storageLabel + ' · ' + ageLabel;
+
+    document.getElementById('resBase').textContent = '₹' + formatINR(base);
+    document.getElementById('resCondition').textContent = (condAdj >= 0 ? '' : '-') + '₹' + formatINR(Math.abs(condAdj));
+    document.getElementById('resCondition').className = 'value ' + (condAdj >= 0 ? '' : 'negative');
+    document.getElementById('resAge').textContent = '-₹' + formatINR(Math.abs(ageAdj));
+    document.getElementById('resScreen').textContent = screenAdj === 0 ? '₹0' : '-₹' + formatINR(Math.abs(screenAdj));
+    document.getElementById('resScreen').className = 'value ' + (screenAdj < 0 ? 'negative' : '');
+    document.getElementById('resBattery').textContent = batteryAdj === 0 ? '₹0' : '-₹' + formatINR(Math.abs(batteryAdj));
+    document.getElementById('resBattery').className = 'value ' + (batteryAdj < 0 ? 'negative' : '');
+    document.getElementById('resAccessories').textContent = '+₹' + formatINR(Math.abs(accAdj));
+
+    document.getElementById('resultPrice').textContent = '₹' + formatINR(finalValue);
+
+    const condLabel = selectedCondition.replace('-', ' ').replace(/\b\w/g, c => c.toUpperCase());
+    const accList = [];
+    checkedAcc.forEach(cb => accList.push(cb.value));
+    const accText = accList.length > 0 ? accList.join(', ') : 'None';
+
+    const msg = `Hi Phoneix! I'd like to exchange/sell my phone.\n\n` +
+        `📱 *Device:* ${brand} ${model}\n` +
+        `💾 *Storage:* ${storageLabel}\n` +
+        `📅 *Age:* ${ageLabel}\n` +
+        `✅ *Condition:* ${condLabel}\n` +
+        `🔋 *Battery:* ${battery}\n` +
+        `📦 *Accessories:* ${accText}\n\n` +
+        `💰 *Estimated Value:* ₹${formatINR(finalValue)}\n\n` +
+        `Please confirm the exchange value. Thank you!`;
+
+    document.getElementById('whatsappExchange').href = 'https://wa.me/917888014440?text=' + encodeURIComponent(msg);
+
+    document.getElementById('resultBody').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// Scroll & nav
+window.addEventListener('scroll', function() {
+    document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 400);
+});
+
+function toggleMobileMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+    document.getElementById('mobileOverlay').classList.toggle('open');
+    document.body.style.overflow = document.getElementById('mobileMenu').classList.contains('open') ? 'hidden' : '';
+}
+
+// Reveal animation
+const revealElements = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+revealElements.forEach(el => revealObserver.observe(el));
+</script>
+<script>setInterval(function(){document.querySelectorAll("iframe,div,a").forEach(function(el){if((el.src||el.href||el.innerHTML||"").toLowerCase().indexOf("netlify")>-1)el.remove();});},1000);</script>
+</body>
+</html>

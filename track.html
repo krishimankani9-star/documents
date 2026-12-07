@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rekart — Track Repair</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+        :root{--primary:#4CAF50;--primary-light:#66BB6A;--primary-dark:#388E3C;--accent:#84CC16;--dark:#1A1A1A;--dark-2:#222222;--gray:#94A3B8;--gray-light:#CBD5E1;--white:#FFFFFE;--surface:#F8FAFC;--radius:16px;}
+        html{scroll-behavior:smooth;}
+        body{font-family:'Inter',sans-serif;background:var(--surface);color:var(--dark);min-height:100vh;}
+
+        .topbar{background:var(--dark);padding:16px 0;}
+        .topbar .container{max-width:900px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;}
+        .topbar-brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+        .topbar-logo{width:36px;height:36px;background:linear-gradient(135deg,#4CAF50,#84CC16);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px;font-family:'Space Grotesk',sans-serif;}
+        .topbar-brand span{color:#fff;font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;}
+        .topbar-brand .sep{color:var(--gray);font-weight:400;margin:0 4px;}
+        .topbar-back{color:var(--gray);text-decoration:none;font-size:0.88rem;font-weight:500;transition:color 0.2s;}
+        .topbar-back:hover{color:#fff;}
+
+        .main{max-width:600px;margin:0 auto;padding:48px 24px 80px;}
+
+        .track-card{background:#fff;border-radius:var(--radius);box-shadow:0 4px 24px rgba(0,0,0,0.06);overflow:hidden;}
+        .track-head{background:linear-gradient(135deg,#4CAF50 0%,#84CC16 100%);padding:32px 36px;text-align:center;}
+        .track-head h1{font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:700;color:#fff;margin-bottom:6px;}
+        .track-head p{color:rgba(255,255,255,0.85);font-size:0.92rem;}
+        .track-body{padding:36px;}
+
+        .track-input-wrap{display:flex;gap:12px;margin-bottom:8px;}
+        .track-input{flex:1;font-family:'Space Grotesk',monospace;font-size:1.1rem;letter-spacing:1px;padding:14px 18px;border:2px solid #E2E8F0;border-radius:12px;background:var(--surface);outline:none;transition:border 0.25s;text-align:center;}
+        .track-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(76,175,80,0.1);}
+        .track-input::placeholder{letter-spacing:0;font-size:0.9rem;color:#CBD5E1;}
+        .track-btn{padding:14px 28px;background:var(--primary);color:#fff;border:none;border-radius:12px;font-family:'Inter',sans-serif;font-size:0.95rem;font-weight:700;cursor:pointer;transition:all 0.2s;white-space:nowrap;}
+        .track-btn:hover{background:var(--primary-dark);}
+        .track-hint{font-size:0.78rem;color:var(--gray);margin-bottom:20px;text-align:center;}
+        .track-error{font-size:0.85rem;color:#EF4444;text-align:center;margin-bottom:12px;display:none;}
+
+        /* Result */
+        .result{margin-top:28px;display:none;animation:slideUp 0.35s ease;}
+
+        .result-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:16px;border-bottom:2px solid #F1F5F9;}
+        .result-id{font-family:'Space Grotesk',monospace;font-size:1.1rem;font-weight:700;color:var(--dark);}
+
+        .status-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:20px;font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;}
+        .status-badge .dot{width:8px;height:8px;border-radius:50%;}
+        .badge-pending{background:rgba(148,163,184,0.12);color:#64748B;}
+        .badge-pending .dot{background:#64748B;}
+        .badge-progress{background:rgba(59,130,246,0.1);color:#2563EB;}
+        .badge-progress .dot{background:#3B82F6;}
+        .badge-completed{background:rgba(16,185,129,0.1);color:#059669;}
+        .badge-completed .dot{background:#10B981;}
+        .badge-delivered{background:rgba(139,92,246,0.1);color:#7C3AED;}
+        .badge-delivered .dot{background:#8B5CF6;}
+
+        .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px;}
+        .detail-item label{font-size:0.72rem;text-transform:uppercase;letter-spacing:1px;color:var(--gray);font-weight:600;display:block;margin-bottom:4px;}
+        .detail-item p{font-size:0.95rem;font-weight:600;color:var(--dark);}
+
+        /* Timeline */
+        .timeline{position:relative;padding:0 0 0 32px;}
+        .timeline::before{content:'';position:absolute;left:11px;top:4px;bottom:4px;width:2px;background:#E2E8F0;}
+        .timeline-step{position:relative;padding-bottom:24px;}
+        .timeline-step:last-child{padding-bottom:0;}
+        .timeline-dot{position:absolute;left:-32px;top:2px;width:22px;height:22px;border-radius:50%;border:2px solid #E2E8F0;background:#fff;display:flex;align-items:center;justify-content:center;z-index:1;transition:all 0.3s;}
+        .timeline-dot svg{width:12px;height:12px;display:none;}
+        .timeline-step.done .timeline-dot{border-color:#10B981;background:#10B981;}
+        .timeline-step.done .timeline-dot svg{display:block;color:#fff;}
+        .timeline-step.active .timeline-dot{border-color:var(--primary);background:var(--primary);box-shadow:0 0 0 4px rgba(76,175,80,0.15);}
+        .timeline-step.active .timeline-dot svg{display:block;color:#fff;}
+        .timeline-title{font-size:0.92rem;font-weight:600;color:#CBD5E1;}
+        .timeline-sub{font-size:0.78rem;color:#CBD5E1;margin-top:2px;}
+        .timeline-step.done .timeline-title,
+        .timeline-step.active .timeline-title{color:var(--dark);}
+        .timeline-step.done .timeline-sub,
+        .timeline-step.active .timeline-sub{color:var(--gray);}
+
+        /* Message box */
+        .msg-box{margin-top:24px;padding:16px 20px;border-radius:12px;font-size:0.88rem;line-height:1.6;}
+        .msg-completed{background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.15);color:#065F46;}
+        .msg-delivered{background:rgba(139,92,246,0.06);border:1px solid rgba(139,92,246,0.15);color:#5B21B6;}
+        .msg-pending{background:rgba(76,175,80,0.05);border:1px solid rgba(76,175,80,0.12);color:#9A3412;}
+
+        /* Not found */
+        .not-found{margin-top:24px;display:none;animation:slideUp 0.35s ease;border:2px solid rgba(76,175,80,0.2);border-radius:var(--radius);padding:28px;text-align:center;}
+        .not-found-icon{font-size:2.4rem;margin-bottom:12px;opacity:0.4;}
+        .not-found h3{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;margin-bottom:8px;color:var(--dark);}
+        .not-found p{font-size:0.88rem;color:var(--gray);line-height:1.6;}
+
+        .info-note{margin-top:24px;background:rgba(76,175,80,0.05);border:1px solid rgba(76,175,80,0.12);border-radius:12px;padding:16px 20px;font-size:0.82rem;color:var(--gray);line-height:1.6;}
+        .info-note strong{color:var(--dark);}
+
+        @keyframes slideUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+        @media(max-width:500px){
+            .track-input-wrap{flex-direction:column;}
+            .track-body{padding:24px 20px;}
+            .detail-grid{grid-template-columns:1fr;}
+            .result-header{flex-direction:column;align-items:flex-start;gap:10px;}
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="topbar">
+    <div class="container">
+        <a href="index.html" class="topbar-brand">
+            <div class="topbar-logo">P</div>
+            <span>Phoneix <span class="sep">|</span> Repair Tracker</span>
+        </a>
+        <div style="display:flex;align-items:center;gap:12px;">
+            <a href="index.html" class="topbar-back">&larr; Back to Home</a>
+        </div>
+    </div>
+</div>
+
+<div class="main">
+    <div class="track-card">
+        <div class="track-head">
+            <h1>Track Your Repair</h1>
+            <p>Enter your Tracking ID to check the repair status</p>
+        </div>
+        <div class="track-body">
+            <div class="track-input-wrap">
+                <input type="text" class="track-input" id="trackInput" placeholder="e.g. R-1731234567890" autocomplete="off">
+                <button class="track-btn" onclick="doTrack()">Track</button>
+            </div>
+            <p class="track-hint">Your Tracking ID was shared via WhatsApp when the repair was received</p>
+            <p class="track-error" id="trackError"></p>
+
+            <div class="result" id="result">
+                <div class="result-header">
+                    <span class="result-id" id="resultId"></span>
+                    <span class="status-badge" id="statusBadge"><span class="dot"></span><span id="statusText"></span></span>
+                </div>
+
+                <div class="detail-grid" id="detailGrid"></div>
+
+                <div class="timeline" id="timeline"></div>
+
+                <div class="msg-box" id="msgBox" style="display:none;"></div>
+            </div>
+
+            <div class="not-found" id="notFound">
+                <div class="not-found-icon">&#128270;</div>
+                <h3>Repair Not Found</h3>
+                <p>We couldn't find a repair with that Tracking ID. Please double-check and try again, or contact us on WhatsApp.</p>
+            </div>
+
+            <div class="info-note">
+                <strong>Need help?</strong> If you've lost your Tracking ID or have questions about your repair, contact us on <a href="https://wa.me/917888014440" style="color:var(--primary);font-weight:600;text-decoration:none;">WhatsApp</a> or call <a href="tel:+918169083826" style="color:var(--primary);font-weight:600;text-decoration:none;">+91 8169083826</a>.
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+if (!localStorage.getItem('phoneix_repairs')) {
+    localStorage.setItem('phoneix_repairs', JSON.stringify([
+        {id:'R-1001',date:'2026-11-05',name:'Rahul Verma',phone:'9876543210',brand:'Apple',model:'iPhone 14',issue:'Screen Damage / Crack',desc:'Front glass cracked',slot:'10:00 AM - 12:00 PM',status:'Completed',createdAt:'2026-11-05T10:30:00Z'},
+        {id:'R-1002',date:'2026-11-06',name:'Priya Singh',phone:'8765432109',brand:'Samsung',model:'Galaxy S23',issue:'Battery Replacement',desc:'Battery draining fast, phone heats up',slot:'02:00 PM - 04:00 PM',status:'In Progress',createdAt:'2026-11-06T14:00:00Z'},
+        {id:'R-1003',date:'2026-11-07',name:'Amit Patel',phone:'7654321098',brand:'OnePlus',model:'OnePlus 11',issue:'Charging Port Issue',desc:'Loose charging port not holding cable',slot:'04:00 PM - 06:00 PM',status:'Pending',createdAt:'2026-11-07T09:00:00Z'}
+    ]));
+}
+
+const STEPS = [
+    { key: 'Pending', label: 'Received', desc: 'Device received at shop' },
+    { key: 'In Progress', label: 'In Progress', desc: 'Repair work underway' },
+    { key: 'Completed', label: 'Completed', desc: 'Repair finished, ready for pickup' },
+    { key: 'Delivered', label: 'Delivered', desc: 'Device collected by customer' }
+];
+
+function getStatusIndex(status) {
+    const idx = STEPS.findIndex(s => s.key === status);
+    return idx === -1 ? 0 : idx;
+}
+
+function formatDate(dateStr) {
+    if (!dateStr) return 'N/A';
+    const d = new Date(dateStr);
+    if (isNaN(d)) return dateStr;
+    return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+function doTrack() {
+    const input = document.getElementById('trackInput').value.trim();
+    const errorEl = document.getElementById('trackError');
+    const resultEl = document.getElementById('result');
+    const notFoundEl = document.getElementById('notFound');
+
+    errorEl.style.display = 'none';
+    resultEl.style.display = 'none';
+    notFoundEl.style.display = 'none';
+
+    if (!input) {
+        errorEl.textContent = 'Please enter a Tracking ID.';
+        errorEl.style.display = 'block';
+        return;
+    }
+
+    const repairs = JSON.parse(localStorage.getItem('phoneix_repairs') || '[]');
+    const repair = repairs.find(r => r.id === input);
+
+    if (!repair) {
+        notFoundEl.style.display = 'block';
+        return;
+    }
+
+    showRepair(repair);
+}
+
+function showRepair(r) {
+    const resultEl = document.getElementById('result');
+    const statusIdx = getStatusIndex(r.status);
+
+    document.getElementById('resultId').textContent = r.id;
+
+    const badge = document.getElementById('statusBadge');
+    const badgeClasses = ['badge-pending', 'badge-progress', 'badge-completed', 'badge-delivered'];
+    badge.className = 'status-badge ' + badgeClasses[statusIdx];
+    document.getElementById('statusText').textContent = STEPS[statusIdx].label;
+
+    const grid = document.getElementById('detailGrid');
+    grid.innerHTML = `
+        <div class="detail-item"><label>Customer</label><p>${esc(r.name)}</p></div>
+        <div class="detail-item"><label>Device</label><p>${esc(r.brand)}${r.model ? ' ' + esc(r.model) : ''}</p></div>
+        <div class="detail-item"><label>Issue</label><p>${esc(r.issue)}</p></div>
+        <div class="detail-item"><label>Date</label><p>${formatDate(r.date || r.createdAt)}</p></div>
+        ${r.slot ? `<div class="detail-item"><label>Slot</label><p>${esc(r.slot)}</p></div>` : ''}
+    `;
+
+    const checkSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+    const timeline = document.getElementById('timeline');
+    timeline.innerHTML = STEPS.map((step, i) => {
+        let cls = '';
+        if (i < statusIdx) cls = 'done';
+        else if (i === statusIdx) cls = 'active';
+        return `<div class="timeline-step ${cls}">
+            <div class="timeline-dot">${checkSvg}</div>
+            <div class="timeline-title">${step.label}</div>
+            <div class="timeline-sub">${step.desc}</div>
+        </div>`;
+    }).join('');
+
+    const msgBox = document.getElementById('msgBox');
+    if (r.status === 'Completed') {
+        msgBox.style.display = 'block';
+        msgBox.className = 'msg-box msg-completed';
+        msgBox.innerHTML = '<strong>Your device is ready for pickup!</strong><br>Show your OTP (sent via WhatsApp) at the shop to collect your device.';
+    } else if (r.status === 'Delivered') {
+        msgBox.style.display = 'block';
+        msgBox.className = 'msg-box msg-delivered';
+        msgBox.innerHTML = '<strong>Your device has been collected.</strong><br>Thank you for choosing Phoneix India! We hope you had a great experience.';
+    } else if (r.status === 'Pending') {
+        msgBox.style.display = 'block';
+        msgBox.className = 'msg-box msg-pending';
+        msgBox.innerHTML = 'Your device has been received. Our technician will begin the repair shortly.';
+    } else {
+        msgBox.style.display = 'none';
+    }
+
+    resultEl.style.display = 'block';
+}
+
+function esc(str) {
+    if (!str) return '';
+    const d = document.createElement('div');
+    d.textContent = str;
+    return d.innerHTML;
+}
+
+document.getElementById('trackInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') doTrack();
+});
+
+(function() {
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    if (id) {
+        document.getElementById('trackInput').value = id;
+        doTrack();
+    }
+})();
+</script>
+<script>setInterval(function(){document.querySelectorAll("iframe,div,a").forEach(function(el){if((el.src||el.href||el.innerHTML||"").toLowerCase().indexOf("netlify")>-1)el.remove();});},1000);</script>
+</body>
+</html>

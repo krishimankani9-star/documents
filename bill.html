@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rekart — Tax Invoice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Inter',sans-serif;background:#F1F5F9;color:#1A1A1A;padding:20px;}
+
+        .bill-page{max-width:820px;margin:0 auto;background:#fff;border-radius:4px;box-shadow:0 4px 24px rgba(0,0,0,0.08);overflow:hidden;position:relative;}
+        .bill-watermark{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:300px;height:300px;opacity:0.15;pointer-events:none;z-index:0;object-fit:contain;}
+
+        /* Tax Invoice Title */
+        .bill-title{text-align:center;padding:20px 40px 0;font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:700;color:#1A1A1A;position:relative;z-index:1;}
+
+        /* Shop Header */
+        .bill-shop{display:flex;align-items:flex-start;gap:16px;padding:16px 40px 16px;border-bottom:2px solid #1A1A1A;position:relative;z-index:1;}
+        .bill-logo{width:56px;height:56px;border-radius:12px;flex-shrink:0;object-fit:contain;}
+        .bill-shop-info{flex:1;}
+        .bill-shop-info h2{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:2px;}
+        .bill-shop-info .shop-address{font-size:0.78rem;color:#64748B;line-height:1.5;}
+        .bill-shop-contact{display:flex;gap:24px;margin-top:6px;font-size:0.82rem;}
+        .bill-shop-contact span{color:#1A1A1A;}
+
+        /* Bill To / Invoice Details */
+        .bill-parties{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #E2E8F0;position:relative;z-index:1;}
+        .bill-party{padding:14px 40px;}
+        .bill-party:first-child{border-right:1px solid #E2E8F0;}
+        .bill-party h4{font-size:0.72rem;text-transform:uppercase;letter-spacing:1px;color:#94A3B8;font-weight:600;margin-bottom:6px;}
+        .bill-party p{font-size:0.88rem;line-height:1.6;}
+        .bill-party strong{font-weight:600;}
+
+        /* Items Table */
+        .bill-table{width:100%;border-collapse:collapse;position:relative;z-index:1;}
+        .bill-table thead{background:#F8FAFC;}
+        .bill-table th{padding:10px 12px;text-align:center;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.3px;color:#64748B;font-weight:600;border:1px solid #E2E8F0;}
+        .bill-table th:nth-child(2){text-align:left;}
+        .bill-table td{padding:10px 12px;border:1px solid #E2E8F0;font-size:0.85rem;text-align:center;vertical-align:top;}
+        .bill-table td:nth-child(2){text-align:left;}
+        .bill-table .item-name{font-weight:600;}
+        .bill-table .item-serial{font-size:0.75rem;color:#94A3B8;margin-top:2px;}
+        .bill-table .total-row td{font-weight:700;background:#F8FAFC;}
+        .bill-table .amount-col{text-align:right;}
+        .bill-table .price-col{text-align:right;}
+
+        /* Totals + Amount in Words */
+        .bill-summary{display:grid;grid-template-columns:1fr 280px;border-bottom:1px solid #E2E8F0;position:relative;z-index:1;}
+        .bill-amount-words{padding:14px 20px;border-right:1px solid #E2E8F0;}
+        .bill-amount-words h4{font-size:0.72rem;text-transform:uppercase;letter-spacing:1px;color:#94A3B8;font-weight:600;margin-bottom:4px;}
+        .bill-amount-words p{font-size:0.88rem;font-weight:600;font-style:italic;}
+        .bill-totals-box{padding:8px 20px;}
+        .bill-total-row{display:flex;justify-content:space-between;padding:5px 0;font-size:0.88rem;color:#64748B;}
+        .bill-total-row.grand{border-top:2px solid #1A1A1A;padding-top:10px;margin-top:4px;font-size:1rem;font-weight:800;color:#1A1A1A;}
+        .bill-total-row.grand span:last-child{color:#4CAF50;}
+
+        /* Payment */
+        .bill-payment{display:grid;grid-template-columns:1fr 280px;border-bottom:1px solid #E2E8F0;position:relative;z-index:1;}
+        .bill-payment-mode{padding:14px 20px;border-right:1px solid #E2E8F0;}
+        .bill-payment-mode h4{font-size:0.72rem;text-transform:uppercase;letter-spacing:1px;color:#94A3B8;font-weight:600;margin-bottom:4px;}
+        .bill-payment-mode p{font-size:0.9rem;font-weight:600;}
+        .bill-payment-details{padding:8px 20px;}
+        .bill-pay-row{display:flex;justify-content:space-between;padding:4px 0;font-size:0.88rem;color:#64748B;}
+        .bill-pay-row.balance{font-weight:700;color:#1A1A1A;}
+
+        /* Terms (full width, description merged) */
+        .bill-terms-section{border-bottom:1px solid #E2E8F0;padding:14px 20px;position:relative;z-index:1;}
+        .bill-terms-section h4{font-size:0.72rem;text-transform:uppercase;letter-spacing:1px;color:#94A3B8;font-weight:600;margin-bottom:8px;}
+        .bill-terms-section ol{font-size:0.75rem;color:#64748B;line-height:1.7;padding-left:16px;}
+        .bill-terms-section .bill-desc-line{font-size:0.78rem;color:#94A3B8;margin-top:10px;padding-top:8px;border-top:1px dashed #E2E8F0;}
+
+        /* Signatory */
+        .bill-signatory{padding:20px 40px;text-align:right;position:relative;z-index:1;}
+        .bill-signatory p.for-label{font-size:0.82rem;color:#64748B;margin-bottom:8px;}
+        .bill-signatory .sig-img{width:100px;height:auto;margin-bottom:4px;display:block;margin-left:auto;}
+        .bill-signatory p.sig-label{font-size:0.82rem;font-weight:600;color:#1A1A1A;border-top:1px solid #CBD5E1;display:inline-block;padding-top:6px;}
+
+        /* Print Button */
+        .print-bar{max-width:820px;margin:16px auto;display:flex;gap:12px;justify-content:flex-end;}
+        .print-btn{padding:12px 28px;background:#4CAF50;color:#fff;border:none;border-radius:10px;font-size:0.92rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.2s;}
+        .print-btn:hover{background:#388E3C;}
+        .back-btn{padding:12px 28px;background:#E2E8F0;color:#1A1A1A;border:none;border-radius:10px;font-size:0.92rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
+        .back-btn:hover{background:#CBD5E1;}
+
+        .no-data{text-align:center;padding:80px 40px;color:#94A3B8;}
+        .no-data h3{font-size:1.2rem;margin-bottom:8px;color:#1A1A1A;}
+
+        .bill-disclaimer{padding:12px 40px;border-bottom:1px solid #E2E8F0;background:rgba(239,68,68,0.03);position:relative;z-index:1;}
+        .bill-disclaimer h4{font-size:0.72rem;text-transform:uppercase;letter-spacing:1px;color:#DC2626;font-weight:600;margin-bottom:6px;}
+        .bill-disclaimer p{font-size:0.82rem;color:#DC2626;line-height:1.6;font-weight:500;}
+        .bill-disclaimer .disclaimer-issues{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;}
+        .bill-disclaimer .disclaimer-issues span{display:inline-block;padding:3px 10px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);border-radius:4px;font-size:0.75rem;font-weight:600;color:#DC2626;}
+
+        .no-warranty-badge{display:inline-block;padding:4px 14px;background:#DC2626;color:#fff;border-radius:4px;font-size:0.78rem;font-weight:700;letter-spacing:0.5px;}
+
+        .edit-btn{padding:12px 28px;background:#2196F3;color:#fff;border:none;border-radius:10px;font-size:0.92rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.2s;}
+        .edit-btn:hover{background:#1976D2;}
+        .save-btn{padding:12px 28px;background:#10B981;color:#fff;border:none;border-radius:10px;font-size:0.92rem;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.2s;}
+        .save-btn:hover{background:#059669;}
+        .cancel-edit-btn{padding:12px 28px;background:#E2E8F0;color:#1A1A1A;border:none;border-radius:10px;font-size:0.92rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.2s;}
+        .cancel-edit-btn:hover{background:#CBD5E1;}
+
+        .edit-field{border:1.5px solid #2196F3;border-radius:6px;padding:6px 10px;font-size:0.88rem;font-family:'Inter',sans-serif;outline:none;width:100%;background:#F0F7FF;}
+        .edit-field:focus{border-color:#1565C0;box-shadow:0 0 0 3px rgba(33,150,243,0.15);}
+        .edit-inline{display:none;}
+        .editing .edit-inline{display:block;}
+        .editing .view-inline{display:none;}
+
+        @media print{
+            body{background:#fff;padding:0;}
+            .bill-page{box-shadow:none;border-radius:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+            .bill-watermark{display:block !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+            .bill-logo,.sig-img{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+            .print-bar{display:none !important;}
+            .edit-inline{display:none !important;}
+            .view-inline{display:inline !important;}
+        }
+        @media(max-width:600px){
+            .bill-shop{flex-direction:column;padding:16px 20px;}
+            .bill-parties,.bill-summary,.bill-payment{grid-template-columns:1fr;}
+            .bill-party:first-child,.bill-amount-words,.bill-payment-mode{border-right:none;border-bottom:1px solid #E2E8F0;}
+            body{padding:10px;}
+            .bill-signatory,.bill-party,.bill-terms-section{padding:14px 20px;}
+        }
+    </style>
+
+</head>
+<body>
+    <div class="print-bar" id="printBar">
+        <a href="admin.html" class="back-btn">&#8592; Back to Admin</a>
+        <button class="edit-btn" id="editBillBtn" onclick="toggleEditMode()">&#9998; Edit Bill</button>
+        <button class="save-btn" id="saveBillBtn" onclick="saveBillEdits()" style="display:none;">&#10004; Save Changes</button>
+        <button class="cancel-edit-btn" id="cancelEditBtn" onclick="cancelEdit()" style="display:none;">Cancel</button>
+        <button class="print-btn" onclick="window.print()">&#128424; Print Invoice</button>
+    </div>
+
+    <div class="bill-page" id="billPage">
+        <div class="no-data" id="noData" style="display:none;">
+            <h3>No sale data found</h3>
+            <p>Open this page from Admin Dashboard → Sales → Bill button.</p>
+        </div>
+    </div>
+
+    <script>
+    const SUPABASE_URL = 'https://jmukucapbhlsysinrivy.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_0EOJbCRxyd4PiKpvE_RF9w_BQ2KVGX1';
+
+    async function cloudGet(key) {
+        try {
+            const res = await fetch(SUPABASE_URL + '/rest/v1/app_data?key=eq.' + key + '&select=data', {
+                headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY }
+            });
+            const rows = await res.json();
+            if (rows && rows.length > 0 && rows[0].data) return rows[0].data;
+        } catch(e) { console.warn('Cloud fetch failed:', e); }
+        return null;
+    }
+
+    const SHOP = {
+        name: 'Phoneix',
+        address: 'SHOP 5, TIRUPATI DARSHAN APARTMENT,\nOPP KOTAK BANK, SANTOSHI MATA ROAD RAMBAUGH,\nKALYAN WEST - 421301',
+        phone: '7888014442',
+        email: 'phoneixindiacare@gmail.com',
+        gstin: '27GHTPM1685M2Z9'
+    };
+
+    function getWarrantyDays(amount) {
+        if (amount > 60000) return 100;
+        if (amount >= 30000) return 60;
+        return 30;
+    }
+
+    function getTerms(amount, isDamaged) {
+        if (isDamaged) {
+            return [
+                'This device is sold in AS-IS / DAMAGED condition.',
+                'NO WARRANTY is applicable on this device.',
+                '365 Days Free Servicing And Lifetime repairing at spare parts costing.',
+                'No Return Policy.',
+                'No Exchange Policy on damaged devices.'
+            ];
+        }
+        const days = getWarrantyDays(amount);
+        return [
+            days + ' Days store warranty just Exclude physical damage, water damage, green line, Update issues, display green, display flicker.',
+            '365 Days Free Servicing And Lifetime repairing at spare parts costing.',
+            'Heating issues below 48% and Battery jump of 2-3% is not considered.',
+            'If the phone is Exchanged within 14 days, 15% deduction will be applicable.',
+            'No Return Policy.'
+        ];
+    }
+
+    function numberToWords(num) {
+        if (num === 0) return 'Zero';
+        const ones = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten',
+            'Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+        const tens = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+        function convert(n) {
+            if (n < 20) return ones[n];
+            if (n < 100) return tens[Math.floor(n/10)] + (n%10 ? ' ' + ones[n%10] : '');
+            if (n < 1000) return ones[Math.floor(n/100)] + ' Hundred' + (n%100 ? ' ' + convert(n%100) : '');
+            if (n < 100000) return convert(Math.floor(n/1000)) + ' Thousand' + (n%1000 ? ' ' + convert(n%1000) : '');
+            if (n < 10000000) return convert(Math.floor(n/100000)) + ' Lakh' + (n%100000 ? ' ' + convert(n%100000) : '');
+            return convert(Math.floor(n/10000000)) + ' Crore' + (n%10000000 ? ' ' + convert(n%10000000) : '');
+        }
+        return convert(Math.round(num)) + ' Rupees only';
+    }
+
+    function formatINR(n) {
+        return '₹ ' + Number(n).toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2});
+    }
+
+    let currentSale = null;
+    let isEditing = false;
+
+    const params = new URLSearchParams(window.location.search);
+    const saleId = params.get('id');
+    const bulkIds = params.get('ids');
+
+    async function loadBill() {
+        if (bulkIds) { return loadBulkBill(); }
+        if (!saleId) { document.getElementById('noData').style.display = 'block'; return; }
+        let sales = JSON.parse(localStorage.getItem('phoneix_sales') || '[]');
+        let sale = sales.find(s => s.id === saleId);
+        if (!sale) {
+            const cloud = await cloudGet('phoneix_sales');
+            if (cloud && Array.isArray(cloud)) {
+                localStorage.setItem('phoneix_sales', JSON.stringify(cloud));
+                sale = cloud.find(s => s.id === saleId);
+            }
+        }
+        if (sale) {
+            currentSale = sale;
+            const amount = Number(sale.amount) || 0;
+            const gstAmount = Number(sale.gstAmount) || 0;
+            const gstApply = sale.gstApply || 'none';
+            const gstRate = Number(sale.gstRate) || 18;
+            const gstType = sale.gstType || 'inside';
+            const subtotal = amount;
+            const total = (gstType === 'extra' && gstApply !== 'none') ? amount + gstAmount : amount;
+            const received = sale.status === 'Paid' ? total : (sale.status === 'Partial' ? Math.round(total/2) : 0);
+            const balance = total - received;
+            const invoiceNo = sale.id.replace('S-','');
+            const isDamaged = sale.damaged === true;
+            const disclaimerIssues = sale.disclaimerIssues || [];
+            const warrantyDays = isDamaged ? 0 : getWarrantyDays(amount);
+
+            let disclaimerHTML = '';
+            if (disclaimerIssues.length > 0) {
+                disclaimerHTML = `
+                <div class="bill-disclaimer">
+                    <h4>&#9888; Device Condition Disclaimer:</h4>
+                    <div class="disclaimer-issues">${disclaimerIssues.map(i => '<span>'+i+'</span>').join('')}</div>
+                    <p>Above mentioned issues were present at the time of sale. Phoneix is NOT responsible for these pre-existing conditions.</p>
+                </div>`;
+            }
+
+            let warrantyBadgeHTML = isDamaged
+                ? '<span class="no-warranty-badge">NO WARRANTY — DAMAGED DEVICE</span>'
+                : '';
+            let warrantyAfterSummaryHTML = isDamaged
+                ? ''
+                : '<div style="padding:8px 40px;font-size:0.82rem;color:#1A1A1A;border-bottom:1px solid #E2E8F0;position:relative;z-index:1;"><strong>' + warrantyDays + ' Days Warranty</strong></div>';
+
+            document.getElementById('billPage').innerHTML = `
+                <img src="logo.png" class="bill-watermark" alt="">
+                <h1 class="bill-title">Tax Invoice</h1>
+
+                <div class="bill-shop">
+                    <img src="logo.png" class="bill-logo" alt="Phoneix">
+                    <div class="bill-shop-info">
+                        <h2>${SHOP.name}</h2>
+                        <div class="shop-address">${SHOP.address.replace(/\n/g,'<br>')}</div>
+                        <div class="bill-shop-contact">
+                            <span><strong>Phone:</strong> ${SHOP.phone}</span>
+                            <span><strong>Email:</strong> ${SHOP.email}</span>
+                            <span><strong>GSTIN:</strong> ${SHOP.gstin}</span>
+                        </div>
+                    </div>
+                </div>
+
+                ${disclaimerHTML}
+
+                <div class="bill-parties">
+                    <div class="bill-party">
+                        <h4>Bill To:</h4>
+                        <p>
+                            <span class="view-inline"><strong>${sale.name}</strong></span>
+                            <input class="edit-field edit-inline" id="edit_name" value="${sale.name}">
+                            <br>Phone: +91
+                            <span class="view-inline">${sale.phone}</span>
+                            <input class="edit-field edit-inline" id="edit_phone" value="${sale.phone}" maxlength="10" style="width:120px;">
+                        </p>
+                    </div>
+                    <div class="bill-party">
+                        <h4>Invoice Details:</h4>
+                        <p><strong>No:</strong> ${invoiceNo}<br><strong>Date:</strong>
+                            <span class="view-inline">${sale.date}</span>
+                            <input type="date" class="edit-field edit-inline" id="edit_date" value="${sale.date}" style="width:160px;">
+                        </p>
+                    </div>
+                </div>
+
+                ${warrantyBadgeHTML ? '<div style="padding:8px 40px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #E2E8F0;position:relative;z-index:1;">' + warrantyBadgeHTML + '</div>' : ''}
+
+                <table class="bill-table">
+                    <thead>
+                        <tr>
+                            <th style="width:30px;">#</th>
+                            <th>Item Name</th>
+                            <th style="width:70px;">HSN/SAC</th>
+                            <th style="width:90px;">IMEI No.</th>
+                            <th style="width:70px;">Ram-Storage</th>
+                            <th style="width:50px;">Qty</th>
+                            <th style="width:40px;">Unit</th>
+                            <th class="price-col" style="width:90px;">Price/Unit (&#8377;)</th>
+                            <th class="amount-col" style="width:90px;">Amount (&#8377;)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td class="item-name">
+                                <span class="view-inline">${sale.device}</span>
+                                <input class="edit-field edit-inline" id="edit_device" value="${sale.device}">
+                                ${sale.serialNo ? '<div class="item-serial">Serial No: '+sale.serialNo+'</div>' : ''}
+                            </td>
+                            <td>${sale.hsn || '-'}</td>
+                            <td style="font-size:0.78rem;">
+                                <span class="view-inline">${sale.imei || '-'}</span>
+                                <input class="edit-field edit-inline" id="edit_imei" value="${sale.imei || ''}" style="width:100%;font-size:0.78rem;">
+                            </td>
+                            <td>
+                                <span class="view-inline">${sale.storage || '-'}</span>
+                                <input class="edit-field edit-inline" id="edit_storage" value="${sale.storage || ''}" style="width:80px;">
+                            </td>
+                            <td>1</td>
+                            <td>Pcs</td>
+                            <td class="price-col">
+                                <span class="view-inline">${formatINR(amount)}</span>
+                                <input type="number" class="edit-field edit-inline" id="edit_amount" value="${amount}" style="width:100px;" oninput="updateBillTotals()">
+                            </td>
+                            <td class="amount-col" id="billItemAmount">${formatINR(amount)}</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td></td>
+                            <td><strong>Total</strong></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td><strong>1</strong></td>
+                            <td></td>
+                            <td></td>
+                            <td class="amount-col" id="billTableTotal"><strong>${formatINR(total)}</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="bill-summary">
+                    <div class="bill-amount-words">
+                        <h4>Invoice Amount In Words:</h4>
+                        <p id="billAmountWords">${numberToWords(total)}</p>
+                    </div>
+                    <div class="bill-totals-box">
+                        <div class="bill-total-row"><span>Sub Total</span><span id="billSubTotal">${formatINR(subtotal)}</span></div>
+                        ${gstApply !== 'none' ? '<div class="bill-total-row"><span>CGST (' + (gstRate/2) + '%)</span><span>' + formatINR(gstAmount/2) + '</span></div><div class="bill-total-row"><span>SGST (' + (gstRate/2) + '%)</span><span>' + formatINR(gstAmount/2) + '</span></div>' + (gstType === 'inside' ? '<div class="bill-total-row" style="font-size:0.75rem;color:#94A3B8;"><span>GST Included in price</span><span></span></div>' : '') : ''}
+                        <div class="bill-total-row grand"><span>Total</span><span id="billGrandTotal">${formatINR(total)}</span></div>
+                    </div>
+                </div>
+
+                ${warrantyAfterSummaryHTML}
+
+                <div class="bill-payment">
+                    <div class="bill-payment-mode">
+                        <h4>Payment Mode:</h4>
+                        <p>
+                            <span class="view-inline">${sale.payment || 'Cash'}</span>
+                            <select class="edit-field edit-inline" id="edit_payment">
+                                ${['Cash','UPI','Card','Bank Transfer'].map(m => '<option'+(m===(sale.payment||'Cash')?' selected':'')+'>'+m+'</option>').join('')}
+                            </select>
+                        </p>
+                    </div>
+                    <div class="bill-payment-details">
+                        <div class="bill-pay-row"><span>Received</span><span id="billReceived">${formatINR(received)}</span></div>
+                        <div class="bill-pay-row balance"><span>Balance</span><span id="billBalance">${formatINR(balance)}</span></div>
+                    </div>
+                </div>
+
+                <div class="bill-terms-section">
+                    <h4>Terms And Conditions:</h4>
+                    <ol>${getTerms(amount, isDamaged).map(t => '<li>'+t+'</li>').join('')}</ol>
+                    ${sale.description ? '<div class="bill-desc-line"><span class="view-inline"><strong>Note:</strong> ' + sale.description + '</span><span class="edit-inline"><strong>Note:</strong> <textarea class="edit-field" id="edit_desc" rows="2" style="resize:vertical;display:inline-block;width:calc(100% - 50px);vertical-align:top;">' + (sale.description || '') + '</textarea></span></div>' : '<div class="bill-desc-line edit-inline"><strong>Note:</strong> <textarea class="edit-field" id="edit_desc" rows="2" style="resize:vertical;display:inline-block;width:calc(100% - 50px);vertical-align:top;"></textarea></div>'}
+                </div>
+
+                <div class="bill-signatory">
+                    <p class="for-label">For ${SHOP.name}:</p>
+                    <img src="signature.jpg" class="sig-img" alt="Signature">
+                    <p class="sig-label">Authorized Signatory</p>
+                </div>
+            `;
+            document.title = 'Invoice ' + invoiceNo + ' — Phoneix';
+        } else {
+            document.getElementById('noData').style.display = 'block';
+        }
+    }
+    async function loadBulkBill() {
+        const ids = bulkIds.split(',');
+        let sales = JSON.parse(localStorage.getItem('phoneix_sales') || '[]');
+        let items = ids.map(id => sales.find(s => s.id === id)).filter(Boolean);
+        if (!items.length) {
+            const cloud = await cloudGet('phoneix_sales');
+            if (cloud && Array.isArray(cloud)) {
+                localStorage.setItem('phoneix_sales', JSON.stringify(cloud));
+                sales = cloud;
+                items = ids.map(id => sales.find(s => s.id === id)).filter(Boolean);
+            }
+        }
+        if (!items.length) { document.getElementById('noData').style.display = 'block'; return; }
+
+        const first = items[0];
+        let grandSubtotal = 0, grandGstAmount = 0, grandTotal = 0;
+        items.forEach(s => {
+            const amt = Number(s.amount) || 0;
+            const gstAmt = Number(s.gstAmount) || 0;
+            const gstApply = s.gstApply || 'none';
+            const gstType = s.gstType || 'inside';
+            grandSubtotal += amt;
+            grandGstAmount += (gstApply !== 'none') ? gstAmt : 0;
+            grandTotal += (gstType === 'extra' && gstApply !== 'none') ? amt + gstAmt : amt;
+        });
+
+        const received = first.status === 'Paid' ? grandTotal : (first.status === 'Partial' ? Math.round(grandTotal/2) : 0);
+        const balance = grandTotal - received;
+        const invoiceNo = 'BULK-' + first.id.replace('S-','');
+        const warrantyDays = getWarrantyDays(grandTotal);
+
+        const itemRows = items.map((s, i) => {
+            const amt = Number(s.amount) || 0;
+            return `<tr>
+                <td>${i+1}</td>
+                <td class="item-name">${s.device}${s.serialNo ? '<div class="item-serial">Serial No: '+s.serialNo+'</div>' : ''}</td>
+                <td>${s.hsn || '-'}</td>
+                <td style="font-size:0.78rem;">${s.imei || '-'}</td>
+                <td>${s.storage || '-'}</td>
+                <td>1</td>
+                <td>Pcs</td>
+                <td class="price-col">${formatINR(amt)}</td>
+                <td class="amount-col">${formatINR(amt)}</td>
+            </tr>`;
+        }).join('');
+
+        const hasGst = items.some(s => (s.gstApply || 'none') !== 'none');
+        const avgGstRate = items.length ? (items.reduce((a,s) => a + (Number(s.gstRate) || 18), 0) / items.length) : 18;
+        const allInside = items.every(s => (s.gstType || 'inside') === 'inside');
+
+        document.getElementById('billPage').innerHTML = `
+            <img src="logo.png" class="bill-watermark" alt="">
+            <h1 class="bill-title">Tax Invoice</h1>
+            <div class="bill-shop">
+                <img src="logo.png" class="bill-logo" alt="Phoneix">
+                <div class="bill-shop-info">
+                    <h2>${SHOP.name}</h2>
+                    <div class="shop-address">${SHOP.address.replace(/\n/g,'<br>')}</div>
+                    <div class="bill-shop-contact">
+                        <span><strong>Phone:</strong> ${SHOP.phone}</span>
+                        <span><strong>Email:</strong> ${SHOP.email}</span>
+                        <span><strong>GSTIN:</strong> ${SHOP.gstin}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bill-parties">
+                <div class="bill-party">
+                    <h4>Bill To:</h4>
+                    <p><strong>${first.name}</strong><br>Phone: +91 ${first.phone}</p>
+                </div>
+                <div class="bill-party">
+                    <h4>Invoice Details:</h4>
+                    <p><strong>No:</strong> ${invoiceNo}<br><strong>Date:</strong> ${first.date}<br><strong>Items:</strong> ${items.length} devices</p>
+                </div>
+            </div>
+            <table class="bill-table">
+                <thead>
+                    <tr>
+                        <th style="width:30px;">#</th>
+                        <th>Item Name</th>
+                        <th style="width:70px;">HSN/SAC</th>
+                        <th style="width:90px;">IMEI No.</th>
+                        <th style="width:70px;">Ram-Storage</th>
+                        <th style="width:50px;">Qty</th>
+                        <th style="width:40px;">Unit</th>
+                        <th class="price-col" style="width:90px;">Price/Unit (&#8377;)</th>
+                        <th class="amount-col" style="width:90px;">Amount (&#8377;)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${itemRows}
+                    <tr class="total-row">
+                        <td></td><td><strong>Total</strong></td><td></td><td></td><td></td>
+                        <td><strong>${items.length}</strong></td><td></td><td></td>
+                        <td class="amount-col"><strong>${formatINR(grandTotal)}</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="bill-summary">
+                <div class="bill-amount-words">
+                    <h4>Invoice Amount In Words:</h4>
+                    <p>${numberToWords(grandTotal)}</p>
+                </div>
+                <div class="bill-totals-box">
+                    <div class="bill-total-row"><span>Sub Total</span><span>${formatINR(grandSubtotal)}</span></div>
+                    ${hasGst ? '<div class="bill-total-row"><span>CGST (' + (avgGstRate/2) + '%)</span><span>' + formatINR(grandGstAmount/2) + '</span></div><div class="bill-total-row"><span>SGST (' + (avgGstRate/2) + '%)</span><span>' + formatINR(grandGstAmount/2) + '</span></div>' + (allInside ? '<div class="bill-total-row" style="font-size:0.75rem;color:#94A3B8;"><span>GST Included in price</span><span></span></div>' : '') : ''}
+                    <div class="bill-total-row grand"><span>Total</span><span>${formatINR(grandTotal)}</span></div>
+                </div>
+            </div>
+            <div style="padding:8px 40px;font-size:0.82rem;color:#1A1A1A;border-bottom:1px solid #E2E8F0;position:relative;z-index:1;"><strong>${warrantyDays} Days Warranty</strong></div>
+            <div class="bill-payment">
+                <div class="bill-payment-mode">
+                    <h4>Payment Mode:</h4>
+                    <p>${first.payment || 'Cash'}</p>
+                </div>
+                <div class="bill-payment-details">
+                    <div class="bill-pay-row"><span>Received</span><span>${formatINR(received)}</span></div>
+                    <div class="bill-pay-row balance"><span>Balance</span><span>${formatINR(balance)}</span></div>
+                </div>
+            </div>
+            <div class="bill-terms-section">
+                <h4>Terms And Conditions:</h4>
+                <ol>${getTerms(grandTotal, false).map(t => '<li>'+t+'</li>').join('')}</ol>
+            </div>
+            <div class="bill-signatory">
+                <p class="for-label">For ${SHOP.name}:</p>
+                <img src="signature.jpg" class="sig-img" alt="Signature">
+                <p class="sig-label">Authorized Signatory</p>
+            </div>
+        `;
+        document.title = 'Invoice ' + invoiceNo + ' — Phoneix';
+        document.getElementById('editBillBtn').style.display = 'none';
+    }
+
+    loadBill();
+
+    function toggleEditMode() {
+        isEditing = true;
+        document.getElementById('billPage').classList.add('editing');
+        document.getElementById('editBillBtn').style.display = 'none';
+        document.getElementById('saveBillBtn').style.display = '';
+        document.getElementById('cancelEditBtn').style.display = '';
+    }
+
+    function cancelEdit() {
+        isEditing = false;
+        document.getElementById('billPage').classList.remove('editing');
+        document.getElementById('editBillBtn').style.display = '';
+        document.getElementById('saveBillBtn').style.display = 'none';
+        document.getElementById('cancelEditBtn').style.display = 'none';
+    }
+
+    function updateBillTotals() {
+        const newAmount = Number(document.getElementById('edit_amount').value) || 0;
+        const gstAmt = Number(currentSale && currentSale.gstAmount) || 0;
+        const gstType = currentSale && currentSale.gstType || 'inside';
+        const gstApply = currentSale && currentSale.gstApply || 'none';
+        const newTotal = (gstType === 'extra' && gstApply !== 'none') ? newAmount + gstAmt : newAmount;
+        document.getElementById('billItemAmount').textContent = formatINR(newAmount);
+        document.getElementById('billTableTotal').innerHTML = '<strong>' + formatINR(newTotal) + '</strong>';
+        document.getElementById('billSubTotal').textContent = formatINR(newAmount);
+        document.getElementById('billGrandTotal').textContent = formatINR(newTotal);
+        document.getElementById('billAmountWords').textContent = numberToWords(newTotal);
+    }
+
+    async function saveBillEdits() {
+        if (!currentSale) return;
+        const newAmount = document.getElementById('edit_amount').value;
+        currentSale.name = document.getElementById('edit_name').value;
+        currentSale.phone = document.getElementById('edit_phone').value;
+        currentSale.date = document.getElementById('edit_date').value;
+        currentSale.device = document.getElementById('edit_device').value;
+        currentSale.imei = document.getElementById('edit_imei').value;
+        currentSale.storage = document.getElementById('edit_storage').value;
+        currentSale.amount = newAmount;
+        currentSale.payment = document.getElementById('edit_payment').value;
+        currentSale.description = document.getElementById('edit_desc') ? document.getElementById('edit_desc').value : (currentSale.description || '');
+        currentSale.updatedAt = new Date().toISOString();
+
+        let sales = JSON.parse(localStorage.getItem('phoneix_sales') || '[]');
+        const idx = sales.findIndex(s => s.id === currentSale.id);
+        if (idx !== -1) {
+            sales[idx] = currentSale;
+            localStorage.setItem('phoneix_sales', JSON.stringify(sales));
+            try {
+                await fetch(SUPABASE_URL + '/rest/v1/app_data?key=eq.phoneix_sales', {
+                    method: 'PATCH',
+                    headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+                    body: JSON.stringify({ data: sales })
+                });
+            } catch(e) {}
+        }
+        cancelEdit();
+        loadBill();
+    }
+    </script>
+<script>setInterval(function(){document.querySelectorAll("iframe,div,a").forEach(function(el){if((el.src||el.href||el.innerHTML||"").toLowerCase().indexOf("netlify")>-1)el.remove();});},1000);</script>
+</body>
+</html>
